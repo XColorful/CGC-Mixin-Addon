@@ -85,6 +85,13 @@ dependencies {
     annotationProcessor "${mixin_annotation}"
 
     compileOnly fg.deobf("${customgun_maven}")
+
+    // 兼容模组编译期依赖（坐标见 gradle.properties）
+    compileOnly fg.deobf("${sophisticated_core}")
+    compileOnly fg.deobf("${sophisticated_backpacks}")
+    compileOnly fg.deobf("${create_storage}")
+    compileOnly fg.deobf("${curios}")
+
 }
 
 tasks.named('jar', Jar).configure {

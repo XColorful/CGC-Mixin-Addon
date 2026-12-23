@@ -316,3 +316,4 @@
 - 2026-12-23：按第二轮测试反馈修复弹药盒创造物品栏收集、Tooltip 增减颜色、解放模式满背包退配件；更新测试清单与资产合规说明。
 - 2026-12-23：修复测试目录 jar 无法启动：此前复制的是 `:forge-compat:jar` 的未重混淆产物，运行时 `CgcmNetwork` 报 `NoSuchMethodError: ResourceLocation.tryBuild`；已改为复制 `:forge-compat:reobfJar` 产物（用户手动编译的 181588 字节 jar）并同步更新两个仓库的 ai-generation 规范。
 - 2026-12-23：用户反馈客户端满背包卸配件已可掉落物品；但背包无空间时仍能吸取物品。检查 Addon 源码（core/forge/client/forgeclient）没有任何拾取/吸入逻辑，未篡改原版捡物，暂归为 ItemPhysic 等外部模组问题，不修改代码。
+- 2026-12-23：模组兼容改为编译期依赖直连方案（对齐 TaCZ addon）：Sophisticated Backpacks/Core、Create Storage、Curios 兼容类通过 `*CompatInner` 直接调用公开 API，移除反射；依赖坐标按 CGC 写法写入 `gradle.properties`，`core` 与 `forge-compat` 的 `build.gradle` 统一使用 `compileOnly`，未添加运行/测试依赖。`:forge-compat:compileJava` 与 `:forge-compat:reobfJar` 编译通过，未做游戏内运行时验证。

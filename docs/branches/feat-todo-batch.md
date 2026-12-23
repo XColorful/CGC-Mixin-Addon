@@ -187,11 +187,11 @@
 
 - [ ] `core` 模块去除平台侧 import（如 `net.minecraftforge.*` 的配置、事件、能力/`IItemHandler`、网络、ModList 等），平台实现迁移到 `forge` / `forgeclient` 适配层或改用 CGC 抽象
 - [ ] 基础设施复用 CGC：网络消息与注册/发送改走 CGC `IMessage` / `INetworkAdapter` / `NetworkHandler` / `SendUtils`，移除 Addon 自建的 `SimpleChannel`、`NetworkRegistry` 与独立协议号
-- [ ] Forge 侧 Mixin 目录迁移到 `forge-compat/src/main/java/dev/xcolorful/cgcmixin/addon/forge/mixin/`（通用）与 `.../forgeclient/mixin/`（客户端），同步修正 Mixin 配置的 `package` 与 refmap/资源归属
-- [ ] 排查其余基础设施（配置注册、模组兼容检测、事件订阅等）是否可复用 CGC 现有抽象
+- [ ] 平台侧代码（含 Mixin）按 CGC 现有平台层布局整理到 `forge` / `forgeclient` 包下，不放在 `core` 或非平台包
+- [ ] 实现时先对照 CGC 已有结构与基础设施（网络、配置、事件/注册、模组兼容检测等），能直接复用或照搬的不要自行另建
 - [ ] 重构完成后重新编译并更新上表相关测试项与测试状态
 
 ## 备注 / 变更日志
 
 - 2026-12-23：建立本分支记录文档，回填 13 个功能提交、待测试项、测试状态与 PR 进度。
-- 2026-12-23：记录用户 review 意见：core 禁止平台侧 import、基础设施优先复用 CGC、修正 Forge 侧 Mixin 目录；已同步更新 ai-generation 规范。
+- 2026-12-23：记录用户 review 意见：core 禁止平台侧 import、实现前优先参考/复用 CGC 现有结构与基础设施（含平台层目录与 Mixin 布局）；已同步更新 ai-generation 规范。

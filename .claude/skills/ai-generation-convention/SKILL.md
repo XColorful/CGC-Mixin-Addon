@@ -1,6 +1,6 @@
 ---
 name: ai-generation-convention
-description: 涉及 CGC Mixin Addon 仓库的任何修改都必须先阅读的规范：AI 生成代码标记与汇报、core/平台模块边界、复用 CGC 基础设施、Mixin 目录约定、审核反馈响应、提交署名
+description: 涉及 CGC Mixin Addon 仓库的任何修改都必须先阅读的规范：AI 生成代码标记与汇报、core/平台模块边界、优先参考与复用 CGC 结构与基建、审核反馈响应、提交署名
 ---
 
 ## 目的
@@ -33,22 +33,14 @@ description: 涉及 CGC Mixin Addon 仓库的任何修改都必须先阅读的�
 - 平台能力通过接口/适配器暴露给 `core`，不把平台类型泄漏到 `core` 的字段、方法签名或公开 API
 - 新增平台 API 用法时按项目规则报告，由用户决定是否需要兼容封装
 
-## 基础设施复用
+## 优先参考并复用 CGC
 
-- 基础设施优先复用 CGC 已有抽象与入口，不要在 Addon 内平行重造：
-  - 网络：新增消息实现 CGC `IMessage<T>`，注册与发送复用 CGC `INetworkAdapter` / `NetworkHandler` / `SendUtils` 等通道；不要自建 `SimpleChannel`、`NetworkRegistry`、独立协议号或平行网络注册表
-  - 配置：优先复用 CGC `IModConfigSpecBuilder` / `IModConfigSpec` 或现有配置入口，再考虑平台层实现
-  - 其他：模组加载检测、事件/注册、兼容访问等先查 CGC 公开 API 与兼容封装
-- 只有 CGC 没有等价能力时才在平台层实现适配器；若 CGC 抽象缺失或与需求冲突，先记录并询问，不要自行在 core 或 Addon 内另建一套基础设施
-
-## Mixin 目录约定
-
-- Forge 侧 Mixin 类必须放在平台侧包内：
-  - 通用 Mixin：`forge-compat/src/main/java/dev/xcolorful/cgcmixin/addon/forge/mixin/`
-  - 客户端 Mixin：`forge-compat/src/main/java/dev/xcolorful/cgcmixin/addon/forgeclient/mixin/`
-- 不要把 Mixin 放在 `core` 模块，也不要放在 `dev.xcolorful.cgcmixin.addon.mixin` / `dev.xcolorful.cgcmixin.addon.client.mixin` 等裸包路径
-- Mixin 配置（`*.mixins.json`）归平台模块管理，`package` 与上述目录对应（`dev.xcolorful.cgcmixin.addon.forge.mixin` / `dev.xcolorful.cgcmixin.addon.forgeclient.mixin`）
-- Mixin 内只保留注入与转发，业务逻辑放在 `core`，通过参数或接口调用
+- 实现功能前先检查 CGC 本体与文档：是否已有同类结构可直接参考（照着 CGC 的既有写法与目录布局做）或现有基础设施可直接复用
+  - 网络：优先使用 CGC 的 `IMessage<T>`、`INetworkAdapter`、`NetworkHandler`、`SendUtils` 等既有通道与注册方式，不要在 Addon 内另建 `SimpleChannel`、`NetworkRegistry`、独立协议号或平行网络注册表
+  - 配置：优先复用 CGC `IModConfigSpecBuilder` / `IModConfigSpec` 或现有配置入口
+  - 其他：平台层包结构、模组加载检测、事件/注册、兼容访问等，都先对照 CGC 现有实现
+- 平台侧代码（如 Forge 入口、事件、注册与 Mixin）按 CGC 的模块/包结构组织到 `forge` / `forgeclient` 适配层，不放进 `core`；不要脱离 CGC 既有布局自行发明一套平行结构
+- 只有 CGC 没有等价能力时才在平台层实现适配器；若 CGC 抽象缺失或与需求冲突，先记录并询问，不要自行在 core 或 Addon 内另建基础设施
 
 ## 工作规范
 
@@ -56,7 +48,7 @@ description: 涉及 CGC Mixin Addon 仓库的任何修改都必须先阅读的�
 - 新增类型或方法添加 `PureAiGenerated`，并配套添加 `NeedHumanReview`；对已有代码的修补遵循注解内的标记规则
 - 所有代码均按 AI 生成处理，统一添加 AI 标记
 - 开工前按需加载项目既有 convention skill/文档
-- 提交前自查：core 是否引入平台 import、是否重复造 CGC 已有基础设施、平台 Mixin 目录与配置 package 是否正确
+- 提交前自查：core 是否引入平台 import、是否先查过并复用/照搬 CGC 已有结构与基础设施、平台侧代码是否按 CGC 布局放在 `forge` / `forgeclient`
 
 任务完成后：
 - 说明更新内容

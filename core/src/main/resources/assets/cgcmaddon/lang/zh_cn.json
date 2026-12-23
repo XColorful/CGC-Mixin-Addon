@@ -1,5 +1,18 @@
 {
   "key.categories.cgcmaddon": "CGC Mixin Addon",
   "key.cgcmaddon.switch_gun.desc": "快速切枪",
-  "tooltip.cgcmaddon.ammo_box": "Shift+右键收集全部弹药"
+  "tooltip.cgcmaddon.ammo_box": "Shift+右键收集全部弹药",
+  "tooltip.cgcmaddon.attachment.ads": "开镜时间",
+  "tooltip.cgcmaddon.attachment.rpm": "射速",
+  "tooltip.cgcmaddon.attachment.effective_range": "有效射程",
+  "tooltip.cgcmaddon.attachment.weight": "重量",
+  "tooltip.cgcmaddon.attachment.armor_ignore": "穿甲",
+  "tooltip.cgcmaddon.attachment.aim_inaccuracy": "瞄准散布",
+  "tooltip.cgcmaddon.attachment.sneak_inaccuracy": "潜行散布",
+  "tooltip.cgcmaddon.attachment.prone_inaccuracy": "趴下散布",
+  "tooltip.cgcmaddon.attachment.other_inaccuracy": "腰射散布",
+  "tooltip.cgcmaddon.attachment.bullet_speed": "弹速",
+  "tooltip.cgcmaddon.attachment.headshot_multiplier": "爆头倍率",
+  "tooltip.cgcmaddon.attachment.pierce_count": "穿透数",
+  "tooltip.cgcmaddon.attachment.knockback_strength": "击退"
 }

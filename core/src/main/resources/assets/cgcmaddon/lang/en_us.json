@@ -1,5 +1,18 @@
 {
   "key.categories.cgcmaddon": "CGC Mixin Addon",
   "key.cgcmaddon.switch_gun.desc": "Quick swap gun",
-  "tooltip.cgcmaddon.ammo_box": "Shift R-Click to collect all."
+  "tooltip.cgcmaddon.ammo_box": "Shift R-Click to collect all.",
+  "tooltip.cgcmaddon.attachment.ads": "ADS Time",
+  "tooltip.cgcmaddon.attachment.rpm": "RPM",
+  "tooltip.cgcmaddon.attachment.effective_range": "Effective Range",
+  "tooltip.cgcmaddon.attachment.weight": "Weight",
+  "tooltip.cgcmaddon.attachment.armor_ignore": "Armor Ignore",
+  "tooltip.cgcmaddon.attachment.aim_inaccuracy": "Aim Inaccuracy",
+  "tooltip.cgcmaddon.attachment.sneak_inaccuracy": "Sneak Inaccuracy",
+  "tooltip.cgcmaddon.attachment.prone_inaccuracy": "Prone Inaccuracy",
+  "tooltip.cgcmaddon.attachment.other_inaccuracy": "Hipfire Inaccuracy",
+  "tooltip.cgcmaddon.attachment.bullet_speed": "Bullet Speed",
+  "tooltip.cgcmaddon.attachment.headshot_multiplier": "Headshot Multiplier",
+  "tooltip.cgcmaddon.attachment.pierce_count": "Pierce Count",
+  "tooltip.cgcmaddon.attachment.knockback_strength": "Knockback"
 }

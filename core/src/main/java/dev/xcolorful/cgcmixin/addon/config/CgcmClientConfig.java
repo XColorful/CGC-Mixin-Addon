@@ -19,6 +19,7 @@ public final class CgcmClientConfig {
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> MELEE_WEAPON_LIST;
     public static final ForgeConfigSpec.BooleanValue SHOW_ITEM_RELATION;
     public static final ForgeConfigSpec.BooleanValue SHOW_ITEM_RELATION_IN_SOPHISTICATED_STORAGE;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_ATTACHMENT_DETAIL;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -46,6 +47,13 @@ public final class CgcmClientConfig {
                 .define("enableShootWhileReloading", true);
 
         builder.pop();
+        builder.push("Attachment Setting");
+
+        ENABLE_ATTACHMENT_DETAIL = builder
+                .comment("Show detailed attachment stat changes for the gun held in the main hand.")
+                .define("enableAttachmentDetail", true);
+
+        builder.pop();
         builder.push("Other Setting");
 
         SHOW_ITEM_RELATION = builder
@@ -70,6 +78,12 @@ public final class CgcmClientConfig {
     @NeedHumanReview
     public static boolean enableShootWhileReloading() {
         return ENABLE_SHOOT_WHILE_RELOADING.get();
+    }
+
+    @PureAiGenerated
+    @NeedHumanReview
+    public static boolean enableAttachmentDetail() {
+        return ENABLE_ATTACHMENT_DETAIL.get();
     }
 
     @PureAiGenerated

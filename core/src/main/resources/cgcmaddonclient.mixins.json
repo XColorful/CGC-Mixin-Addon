@@ -11,7 +11,8 @@
     "shooter.LocalShooterShootReloadMixin",
     "gui.InventoryScreenMixin",
     "shooter.LocalShooterShootMeleeMixin",
-    "gui.AbstractContainerScreenMixin"
+    "gui.AbstractContainerScreenMixin",
+    "gui.tooltip.ClientAttachmentTooltipMixin"
   ],
   "injectors": {
     "defaultRequire": 1

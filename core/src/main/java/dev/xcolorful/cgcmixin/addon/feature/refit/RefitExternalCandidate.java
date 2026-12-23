@@ -9,8 +9,8 @@ import net.minecraft.world.item.ItemStack;
 /**
  * 改装界面外部候选配件（展示副本 + 来源定位 + 预期配件身份）。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public record RefitExternalCandidate(ItemStack displayStack, ResourceLocation attachmentId,
                                      AttachmentCategory category, RefitSourceLocator locator) {
 

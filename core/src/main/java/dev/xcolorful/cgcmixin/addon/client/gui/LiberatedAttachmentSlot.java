@@ -17,8 +17,8 @@ import java.util.function.Consumer;
 /**
  * 解放目录中的候选配件槽位（不依赖玩家物品栏真实槽位）。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public class LiberatedAttachmentSlot extends Button implements IStackTooltip {
 
     private final ItemStack stack;
@@ -28,8 +28,8 @@ public class LiberatedAttachmentSlot extends Button implements IStackTooltip {
         this.stack = stack.copy();
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public ItemStack getStack() {
         return stack;
     }

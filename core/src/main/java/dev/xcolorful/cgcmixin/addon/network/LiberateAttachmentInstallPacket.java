@@ -14,8 +14,8 @@ import java.util.function.Supplier;
 /**
  * 解放模式下客户端按配件 ID 请求安装。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class LiberateAttachmentInstallPacket {
 
     private final ResourceLocation attachmentId;
@@ -29,16 +29,16 @@ public final class LiberateAttachmentInstallPacket {
         this.category = category;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void encode(LiberateAttachmentInstallPacket message, FriendlyByteBuf buffer) {
         buffer.writeResourceLocation(message.attachmentId);
         buffer.writeInt(message.gunSlotIndex);
         buffer.writeEnum(message.category);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static LiberateAttachmentInstallPacket decode(FriendlyByteBuf buffer) {
         return new LiberateAttachmentInstallPacket(
                 buffer.readResourceLocation(),
@@ -47,8 +47,8 @@ public final class LiberateAttachmentInstallPacket {
         );
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void handle(LiberateAttachmentInstallPacket message, Supplier<NetworkEvent.Context> contextSupplier) {
         NetworkEvent.Context context = contextSupplier.get();
         context.enqueueWork(() -> {

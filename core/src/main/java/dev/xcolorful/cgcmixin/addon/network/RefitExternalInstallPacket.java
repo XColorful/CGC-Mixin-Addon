@@ -14,8 +14,8 @@ import java.util.function.Supplier;
 /**
  * 客户端按来源定位器请求从外部来源安装配件。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class RefitExternalInstallPacket {
 
     private final ResourceLocation attachmentId;
@@ -37,8 +37,8 @@ public final class RefitExternalInstallPacket {
         this.gunSlotIndex = gunSlotIndex;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void encode(RefitExternalInstallPacket message, FriendlyByteBuf buffer) {
         buffer.writeResourceLocation(message.attachmentId);
         buffer.writeEnum(message.category);
@@ -49,8 +49,8 @@ public final class RefitExternalInstallPacket {
         buffer.writeVarInt(message.gunSlotIndex);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static RefitExternalInstallPacket decode(FriendlyByteBuf buffer) {
         return new RefitExternalInstallPacket(
                 buffer.readResourceLocation(),
@@ -63,8 +63,8 @@ public final class RefitExternalInstallPacket {
         );
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void handle(RefitExternalInstallPacket message, Supplier<NetworkEvent.Context> contextSupplier) {
         NetworkEvent.Context context = contextSupplier.get();
         context.enqueueWork(() -> {

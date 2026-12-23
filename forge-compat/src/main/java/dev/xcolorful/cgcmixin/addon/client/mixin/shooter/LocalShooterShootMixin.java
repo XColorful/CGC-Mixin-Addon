@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mixin(value = LocalShooterShoot.class, remap = false)
 public abstract class LocalShooterShootMixin extends LocalShooterAspect {
 
@@ -20,8 +20,8 @@ public abstract class LocalShooterShootMixin extends LocalShooterAspect {
         super(null, null);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = "shoot()Ldev/xcolorful/customgun/core/api/entity/ShootResult;", at = @At("HEAD"))
     private void cgcmaddon$prepareSlideShot(CallbackInfoReturnable<ShootResult> cir) {
         SlideShootService.prepareClientShot(this.localShooter);

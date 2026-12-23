@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mixin(value = LocalShooterShoot.class, remap = false)
 public abstract class LocalShooterShootReloadMixin extends LocalShooterAspect {
 
@@ -29,16 +29,16 @@ public abstract class LocalShooterShootReloadMixin extends LocalShooterAspect {
         super(null, null);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = TARGET_SHOOT, at = @At("HEAD"))
     private void cgcmaddon$beforeShoot(CallbackInfoReturnable<ShootResult> cir) {
         this.cgcmaddon$interruptReloadForCurrentShot =
                 ClientShootWhileReloadService.canInterruptForImmediateShot(this.localShooter);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Redirect(
             method = TARGET_SHOOT,
             at = @At(
@@ -51,8 +51,8 @@ public abstract class LocalShooterShootReloadMixin extends LocalShooterAspect {
         return property.clientStateLock(operation);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Redirect(
             method = "_shouldForceDisableShoot()Z",
             at = @At(
@@ -65,8 +65,8 @@ public abstract class LocalShooterShootReloadMixin extends LocalShooterAspect {
         return stateType.isReloading();
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(
             method = TARGET_SHOOT,
             at = @At(
@@ -81,8 +81,8 @@ public abstract class LocalShooterShootReloadMixin extends LocalShooterAspect {
         this.cgcmaddon$interruptReloadForCurrentShot = false;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = TARGET_SHOOT, at = @At("RETURN"))
     private void cgcmaddon$afterShoot(CallbackInfoReturnable<ShootResult> cir) {
         this.cgcmaddon$interruptReloadForCurrentShot = false;

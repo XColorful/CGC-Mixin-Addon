@@ -10,8 +10,8 @@ import net.minecraft.world.level.GameRules;
 /**
  * Addon 自有游戏规则。必须在世界创建前完成注册。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class RuleRegistry {
 
     public static final GameRules.Key<GameRules.BooleanValue> LIBERATE_ATTACHMENT = GameRules.register(
@@ -23,8 +23,8 @@ public final class RuleRegistry {
     private RuleRegistry() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void bootstrap() {
         // 触发类初始化并完成游戏规则注册
     }

@@ -9,16 +9,16 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.server.ServerLifecycleHooks;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mod.EventBusSubscriber(modid = CgcmAddon.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ServerConfigSyncEvents {
 
     private ServerConfigSyncEvents() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @SubscribeEvent
     public static void onCommonConfigReloaded(ModConfigEvent.Reloading event) {
         if (event.getConfig().getSpec() != CgcmConfig.COMMON_SPEC) return;

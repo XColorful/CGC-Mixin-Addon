@@ -17,16 +17,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.function.Consumer;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mixin(value = C2SMessageShooterRefit_unload.class, remap = false)
 public abstract class RefitUnloadMessageMixin {
 
     @Shadow @Final private int gunSlotIndex;
     @Shadow @Final private AttachmentCategory attachmentCategory;
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(
             method = "handle(Ljava/util/function/Consumer;Ldev/xcolorful/customgun/core/api/network/message/IMessage$NetworkContext;)V",
             at = @At("HEAD"),

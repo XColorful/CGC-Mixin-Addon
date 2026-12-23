@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mixin(value = LocalShooterShoot.class, remap = false)
 public abstract class LocalShooterShootMeleeMixin extends LocalShooterAspect {
 
@@ -21,8 +21,8 @@ public abstract class LocalShooterShootMeleeMixin extends LocalShooterAspect {
         super(null, null);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = "shoot()Ldev/xcolorful/customgun/core/api/entity/ShootResult;", at = @At("HEAD"), cancellable = true)
     private void cgcmaddon$interceptMeleeGunShoot(CallbackInfoReturnable<ShootResult> cir) {
         if (!MeleeGunService.isMeleeGun(this.localShooter.getMainHandItem())) return;

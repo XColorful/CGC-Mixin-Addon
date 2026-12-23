@@ -22,8 +22,8 @@ import java.util.UUID;
 /**
  * 每 10 tick 检查一次携带的精妙背包内容，有变化时同步快照给客户端。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mod.EventBusSubscriber(modid = CgcmAddon.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class SophisticatedBackpackSyncEvents {
 
@@ -34,8 +34,8 @@ public final class SophisticatedBackpackSyncEvents {
     private SophisticatedBackpackSyncEvents() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
@@ -55,8 +55,8 @@ public final class SophisticatedBackpackSyncEvents {
         CgcmNetwork.sendToClient(player, new SophisticatedBackpackSyncPacket(copies));
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @SubscribeEvent
     public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         UUID uuid = event.getEntity().getUUID();

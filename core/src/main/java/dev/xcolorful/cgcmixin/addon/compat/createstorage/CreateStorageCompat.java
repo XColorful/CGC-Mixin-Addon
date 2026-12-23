@@ -25,8 +25,8 @@ import java.util.function.Predicate;
  * Create Storage（fxntstorage）可选依赖边界，通过反射访问其背包 API，不引入编译期依赖。
  * 仅支持 1.2.7 并校验 API 结构，不匹配时禁用整个兼容。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class CreateStorageCompat {
 
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -56,15 +56,15 @@ public final class CreateStorageCompat {
     private CreateStorageCompat() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean isInstalled() {
         ModList modList = ModList.get();
         return modList != null && modList.isLoaded(MOD_ID);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean isVersionSupported() {
         ModList modList = ModList.get();
         if (modList == null) return false;
@@ -73,15 +73,15 @@ public final class CreateStorageCompat {
                 .orElse(false);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean isSupported() {
         if (!probed) probe();
         return supported;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean isUsable() {
         return isInstalled() && isVersionSupported() && isSupported() && !broken;
     }
@@ -144,8 +144,8 @@ public final class CreateStorageCompat {
     /**
      * 只读遍历玩家物品栏与 Curios 槽位中的随身背包物品栏；读取失败时安全降级。
      */
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean visitBackpacks(Player player, Predicate<IItemHandler> visitor) {
         if (player == null || visitor == null || !isUsable()) return false;
         try {
@@ -159,8 +159,8 @@ public final class CreateStorageCompat {
     /**
      * 变更遍历；失败向上抛出，由调用方保留已确认数量并停止请求。
      */
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean mutateBackpacks(Player player, Predicate<IItemHandler> visitor) {
         if (player == null || visitor == null || !isUsable()) return false;
         try {

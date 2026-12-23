@@ -19,15 +19,15 @@ import net.minecraft.world.item.ItemStack;
 /**
  * 弹药盒批量收集：把玩家物品栏中所有可用于该弹药盒的弹药移入弹药盒。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class AmmoBoxCollectService {
 
     private AmmoBoxCollectService() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void collect(ServerPlayer player, int slotIndex) {
         if (slotIndex < 0 || slotIndex >= player.inventoryMenu.slots.size()) return;
 

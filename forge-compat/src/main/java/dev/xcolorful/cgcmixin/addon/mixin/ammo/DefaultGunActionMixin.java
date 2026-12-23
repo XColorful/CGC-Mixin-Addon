@@ -15,13 +15,13 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mixin(value = _DefaultGunAction.class, remap = false)
 public abstract class DefaultGunActionMixin {
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Redirect(
             method = "startBolt",
             at = @At(
@@ -33,8 +33,8 @@ public abstract class DefaultGunActionMixin {
         return ExternalAmmoService.hasInventoryAmmo(iGun, livingEntity, gunItem);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Redirect(
             method = "tickBolt",
             at = @At(
@@ -46,8 +46,8 @@ public abstract class DefaultGunActionMixin {
         return ExternalAmmoService.boltBarrelAmmo(iGun, livingEntity, gunItem);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Redirect(
             method = "_defaultReloadFeed",
             at = @At(
@@ -59,8 +59,8 @@ public abstract class DefaultGunActionMixin {
         return ExternalAmmoService.boltBarrelAmmo(iGun, livingEntity, gunItem);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = "consumeFeedFromPlayer", at = @At("RETURN"), cancellable = true)
     private static void cgcmaddon$consumeExternalFeed(IGun iGun, ItemStack gunItem, ILivingShooter iLivingShooter,
                                                       LivingEntity livingShooter, int neededAmount,

@@ -13,15 +13,15 @@ import java.util.List;
 /**
  * 近战枪械：配置列表中的 GunId 视为近战武器，开火动作替换为近战动作。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class MeleeGunService {
 
     private MeleeGunService() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean isMeleeGun(ItemStack itemStack) {
         if (itemStack.isEmpty()) return false;
         IGun gun = IGunGetter.fromItemStack(itemStack);

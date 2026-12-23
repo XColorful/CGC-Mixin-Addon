@@ -9,15 +9,15 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
 public final class ClientDebugCommand {
 
     private ClientDebugCommand() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("cgcmaddonclient")
                 .then(Commands.literal("debug")
@@ -25,8 +25,8 @@ public final class ClientDebugCommand {
                                 .executes(context -> status(context.getSource())))));
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     private static int status(CommandSourceStack source) {
         String message = "cgcmaddon client status"
                 + " synced{fastSwap=" + ClientSyncedConfig.enableFastSwapGun()

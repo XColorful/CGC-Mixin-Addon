@@ -38,8 +38,8 @@ import java.util.function.Function;
 /**
  * 配件 Tooltip 属性差值：比较主手枪械在卸下同类型配件与安装悬停配件前后的结构化修饰缓存。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class AttachmentTooltipDiffService {
 
     private static final double EPSILON = 1.0E-6D;
@@ -47,8 +47,8 @@ public final class AttachmentTooltipDiffService {
     private AttachmentTooltipDiffService() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public record DiffLine(Component text, int color) {
     }
 
@@ -106,8 +106,8 @@ public final class AttachmentTooltipDiffService {
     /**
      * @return 需要追加到配件 Tooltip 的差值行；无法计算或没有差异时返回空列表
      */
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static List<DiffLine> calculate(ItemStack heldGun, ItemStack candidateAttachment) {
         List<DiffLine> lines = new ArrayList<>();
         if (heldGun == null || heldGun.isEmpty() || candidateAttachment == null || candidateAttachment.isEmpty()) {

@@ -18,8 +18,8 @@ import org.slf4j.Logger;
 /**
  * Create Storage 随身背包中的兼容弹药来源。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class CreateStorageAmmoSource implements ExternalAmmoSource {
 
     private static final Logger LOGGER = LogUtils.getLogger();

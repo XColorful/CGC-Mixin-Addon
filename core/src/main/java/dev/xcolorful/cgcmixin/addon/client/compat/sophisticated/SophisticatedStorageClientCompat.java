@@ -16,8 +16,8 @@ import java.lang.reflect.Method;
 /**
  * 精妙存储 / 精妙背包界面的相关物品高亮。可选依赖，通过反射调用其界面结构，不引入编译期依赖。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class SophisticatedStorageClientCompat {
 
     private static final int RELATION_HIGHLIGHT_COLOR = 0x80FFA500;
@@ -26,16 +26,16 @@ public final class SophisticatedStorageClientCompat {
     private SophisticatedStorageClientCompat() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean isLoaded() {
         ModList modList = ModList.get();
         return modList != null
                 && (modList.isLoaded("sophisticatedbackpacks") || modList.isLoaded("sophisticatedstorage"));
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean isStorageScreen(AbstractContainerScreen<?> screen) {
         return screen != null && isStorageClass(screen.getClass());
     }
@@ -48,8 +48,8 @@ public final class SophisticatedStorageClientCompat {
         return false;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void renderItemRelations(ContainerScreenEvent.Render.Foreground event) {
         if (!isLoaded() || !CgcmClientConfig.showItemRelationInSophisticatedStorage()) return;
 

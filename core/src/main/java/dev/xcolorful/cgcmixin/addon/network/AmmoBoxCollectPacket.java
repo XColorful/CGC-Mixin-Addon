@@ -12,8 +12,8 @@ import java.util.function.Supplier;
 /**
  * 弹药盒批量收集请求：携带弹药盒所在槽位索引。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class AmmoBoxCollectPacket {
 
     private final int index;
@@ -22,20 +22,20 @@ public final class AmmoBoxCollectPacket {
         this.index = index;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void encode(AmmoBoxCollectPacket message, FriendlyByteBuf buffer) {
         buffer.writeVarInt(message.index);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static AmmoBoxCollectPacket decode(FriendlyByteBuf buffer) {
         return new AmmoBoxCollectPacket(buffer.readVarInt());
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void handle(AmmoBoxCollectPacket message, Supplier<NetworkEvent.Context> contextSupplier) {
         NetworkEvent.Context context = contextSupplier.get();
         context.enqueueWork(() -> {

@@ -12,16 +12,16 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mod.EventBusSubscriber(modid = CgcmAddon.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class ServerEvent {
 
     private ServerEvent() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void sendServerConfig(ServerPlayer player) {
         CgcmNetwork.sendToClient(player, new ServerFeatureConfigSyncPacket(
                 CgcmConfig.enableFastSwapGun(),
@@ -30,8 +30,8 @@ public final class ServerEvent {
         ));
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @SubscribeEvent
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
@@ -39,8 +39,8 @@ public final class ServerEvent {
         }
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @SubscribeEvent
     public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
@@ -48,8 +48,8 @@ public final class ServerEvent {
         }
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @SubscribeEvent
     public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {

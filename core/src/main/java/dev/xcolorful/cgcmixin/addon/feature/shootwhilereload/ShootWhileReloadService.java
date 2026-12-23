@@ -16,15 +16,15 @@ import net.minecraft.world.item.ItemStack;
 /**
  * 服务端权威的换弹中断：射击通过全部校验后才结束换弹状态。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class ShootWhileReloadService {
 
     private ShootWhileReloadService() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean canInterruptForImmediateServerShot(LivingEntity shooter) {
         if (!CgcmConfig.enableShootWhileReloading() || shooter == null) return false;
         ILivingShooter iLivingShooter = ILivingShooterGetter.cgc$fromLivingEntity(shooter);
@@ -38,8 +38,8 @@ public final class ShootWhileReloadService {
         return gun != null && !gun.useInventoryAmmo(gunStack);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void commitReloadCancellation(LivingEntity shooter) {
         if (shooter == null) return;
         ILivingShooter iLivingShooter = ILivingShooterGetter.cgc$fromLivingEntity(shooter);

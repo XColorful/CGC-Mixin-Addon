@@ -12,16 +12,16 @@ import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mod.EventBusSubscriber(modid = CgcmAddon.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class ClientSyncedConfigEvents {
 
     private ClientSyncedConfigEvents() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         ClientSyncedConfig.resetToSafeDefaults();

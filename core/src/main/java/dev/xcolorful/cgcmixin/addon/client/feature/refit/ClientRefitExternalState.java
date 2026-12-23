@@ -15,8 +15,8 @@ import java.util.List;
 /**
  * 客户端改装界面外部候选快照与刷新节流。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class ClientRefitExternalState {
 
     private static final int REFRESH_INTERVAL_TICKS = 10;
@@ -30,14 +30,14 @@ public final class ClientRefitExternalState {
     private ClientRefitExternalState() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static List<RefitExternalCandidate> getCandidates() {
         return candidates;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void apply(int requestId, List<RefitExternalCandidate> received) {
         if (requestId != 0 && requestId < lastAcceptedRequestId) return;
         if (requestId > lastAcceptedRequestId) lastAcceptedRequestId = requestId;
@@ -63,8 +63,8 @@ public final class ClientRefitExternalState {
         return true;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void tick() {
         Minecraft mc = Minecraft.getInstance();
         Screen screen = mc.screen;
@@ -85,8 +85,8 @@ public final class ClientRefitExternalState {
         CgcmNetwork.sendToServer(new RefitSourceRefreshRequestPacket(++requestSequence));
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void reset() {
         candidates = List.of();
         requestSequence = 0;

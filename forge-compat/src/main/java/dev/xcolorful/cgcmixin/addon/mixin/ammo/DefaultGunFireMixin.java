@@ -12,13 +12,13 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mixin(value = _DefaultGunFire.class, remap = false)
 public abstract class DefaultGunFireMixin {
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Redirect(
             method = "doGunFire",
             at = @At(

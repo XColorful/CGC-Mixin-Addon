@@ -17,8 +17,8 @@ import org.slf4j.Logger;
  * Curios 槽位中的兼容弹药来源。
  * 消耗遇到异常时保留已确认数量并停止本次请求，不转向下一个来源。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class CuriosAmmoSource implements ExternalAmmoSource {
 
     private static final Logger LOGGER = LogUtils.getLogger();

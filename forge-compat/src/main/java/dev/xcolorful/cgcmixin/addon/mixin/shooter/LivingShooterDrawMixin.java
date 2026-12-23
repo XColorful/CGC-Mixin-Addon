@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.function.Supplier;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mixin(value = LivingShooterDraw.class, remap = false)
 public abstract class LivingShooterDrawMixin extends LivingShooterAspect {
 
@@ -21,8 +21,8 @@ public abstract class LivingShooterDrawMixin extends LivingShooterAspect {
         super(null, null);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = "draw(Ljava/util/function/Supplier;)V", at = @At("HEAD"))
     private void cgcmaddon$fastSwapDrawStart(Supplier<net.minecraft.world.item.ItemStack> gunItemSupplier, CallbackInfo ci) {
         if (FastSwapService.serverPolicyEnabled() && this.shooterProperty != null) {

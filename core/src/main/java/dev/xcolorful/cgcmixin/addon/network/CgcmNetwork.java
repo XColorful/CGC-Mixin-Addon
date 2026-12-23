@@ -13,8 +13,8 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class CgcmNetwork {
 
     private static final String PROTOCOL = "5";
@@ -29,8 +29,8 @@ public final class CgcmNetwork {
     private CgcmNetwork() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void register() {
         CHANNEL.registerMessage(nextMessageId++,
                 ServerFeatureConfigSyncPacket.class,
@@ -82,20 +82,20 @@ public final class CgcmNetwork {
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void sendToClient(ServerPlayer player, Object packet) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void sendToServer(Object packet) {
         CHANNEL.sendToServer(packet);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     static <T> void handleClientbound(T message, Supplier<NetworkEvent.Context> contextSupplier, Runnable handler) {
         NetworkEvent.Context context = contextSupplier.get();
         context.enqueueWork(handler);

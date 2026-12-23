@@ -6,8 +6,8 @@ import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
 /**
  * 客户端镜像当前连接服务端下发的策略。未收到同步包前保持关闭（fail-closed）。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class ClientSyncedConfig {
 
     private static volatile boolean enableFastSwapGun = false;
@@ -17,34 +17,34 @@ public final class ClientSyncedConfig {
     private ClientSyncedConfig() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void apply(boolean fastSwapGun, boolean shootWhileReloading, boolean liberateAttachment) {
         enableFastSwapGun = fastSwapGun;
         enableShootWhileReloading = shootWhileReloading;
         ClientSyncedConfig.liberateAttachment = liberateAttachment;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean liberateAttachment() {
         return liberateAttachment;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean enableFastSwapGun() {
         return enableFastSwapGun;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean enableShootWhileReloading() {
         return enableShootWhileReloading;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void resetToSafeDefaults() {
         enableFastSwapGun = false;
         enableShootWhileReloading = false;

@@ -13,16 +13,16 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mixin(value = GunItemRenderer.class, remap = false)
 public abstract class GunItemRendererMixin {
 
     @Shadow
     public abstract LuaAnimStateMachine<?> getStateMachine(ItemStack gunItem);
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = "getPutAwayTime", at = @At("HEAD"), cancellable = true)
     private void cgcmaddon$fastSwapPutAwayTime(ItemStack gunItem, CallbackInfoReturnable<Long> cir) {
         if (FastSwapService.clientPolicyEnabled()) {
@@ -30,8 +30,8 @@ public abstract class GunItemRendererMixin {
         }
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = "tryExit", at = @At("HEAD"), cancellable = true)
     private void cgcmaddon$fastSwapSkipPutAway(ItemStack gunItem, long putAwayTime, CallbackInfo ci) {
         if (!FastSwapService.clientPolicyEnabled()) return;

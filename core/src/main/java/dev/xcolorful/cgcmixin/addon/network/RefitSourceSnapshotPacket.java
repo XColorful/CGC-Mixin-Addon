@@ -19,8 +19,8 @@ import java.util.function.Supplier;
 /**
  * 服务端向客户端同步改装界面外部配件候选快照。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class RefitSourceSnapshotPacket {
 
     private final int requestId;
@@ -31,8 +31,8 @@ public final class RefitSourceSnapshotPacket {
         this.candidates = candidates;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void encode(RefitSourceSnapshotPacket message, FriendlyByteBuf buffer) {
         buffer.writeVarInt(message.requestId);
         int size = Math.min(RefitExternalSourceServiceLimit.MAX_CANDIDATES, message.candidates.size());
@@ -49,8 +49,8 @@ public final class RefitSourceSnapshotPacket {
         }
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static RefitSourceSnapshotPacket decode(FriendlyByteBuf buffer) {
         int requestId = buffer.readVarInt();
         int size = Math.min(RefitExternalSourceServiceLimit.MAX_CANDIDATES, buffer.readVarInt());
@@ -72,8 +72,8 @@ public final class RefitSourceSnapshotPacket {
         return new RefitSourceSnapshotPacket(requestId, candidates);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void handle(RefitSourceSnapshotPacket message, Supplier<NetworkEvent.Context> contextSupplier) {
         CgcmNetwork.handleClientbound(message, contextSupplier,
                 () -> ClientRefitExternalState.apply(message.requestId, message.candidates));

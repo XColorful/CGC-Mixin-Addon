@@ -24,8 +24,8 @@ import java.util.function.Predicate;
  * 精妙背包（Sophisticated Backpacks）可选依赖边界。
  * 通过反射调用其普通背包 API，不引入编译期依赖；结构不符时仅禁用精妙兼容。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class SophisticatedBackpacksCompat {
 
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -49,22 +49,22 @@ public final class SophisticatedBackpacksCompat {
     private SophisticatedBackpacksCompat() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean isInstalled() {
         ModList modList = ModList.get();
         return modList != null && modList.isLoaded(MOD_ID);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean isSupported() {
         if (!probed) probe();
         return supported;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean isUsable() {
         return isInstalled() && isSupported() && !broken;
     }
@@ -144,8 +144,8 @@ public final class SophisticatedBackpacksCompat {
     /**
      * 只读遍历玩家携带的精妙背包物品栏；读取失败时安全降级。
      */
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean visitInventoryBackpacks(Player player, Predicate<IItemHandler> visitor) {
         if (player == null || visitor == null || !isUsable()) return false;
         try {
@@ -159,8 +159,8 @@ public final class SophisticatedBackpacksCompat {
     /**
      * 变更遍历玩家携带的精妙背包物品栏；失败向上抛出，由调用方保留已确认数量并停止请求。
      */
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean mutateInventoryBackpacks(Player player, Predicate<IItemHandler> visitor) {
         if (player == null || visitor == null || !isUsable()) return false;
         try {
@@ -179,8 +179,8 @@ public final class SophisticatedBackpacksCompat {
         }
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static List<ItemStack> collectInventoryStacks(Player player) {
         List<ItemStack> stacks = new ArrayList<>();
         visitInventoryBackpacks(player, handler -> {

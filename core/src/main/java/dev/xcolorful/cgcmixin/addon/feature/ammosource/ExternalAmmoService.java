@@ -21,8 +21,8 @@ import java.util.List;
  * 外部弹药来源统一查询与消耗入口。
  * 优先级：精妙系列 -> Create Storage -> Curios。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class ExternalAmmoService {
 
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -34,8 +34,8 @@ public final class ExternalAmmoService {
         return List.of(SophisticatedBackpacksAmmoSource.INSTANCE, CreateStorageAmmoSource.INSTANCE, CuriosAmmoSource.INSTANCE);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean hasAmmo(@Nullable LivingEntity livingEntity, ItemStack gunItem) {
         if (livingEntity == null || gunItem == null || gunItem.isEmpty()) return false;
         for (ExternalAmmoSource source : sources()) {
@@ -48,8 +48,8 @@ public final class ExternalAmmoService {
         return false;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static int countAmmo(@Nullable LivingEntity livingEntity, ItemStack gunItem) {
         if (livingEntity == null || gunItem == null || gunItem.isEmpty()) return 0;
         long total = 0;
@@ -64,8 +64,8 @@ public final class ExternalAmmoService {
         return (int) total;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static int consumeAmmo(@Nullable LivingEntity livingEntity, ItemStack gunItem, int requested) {
         if (livingEntity == null || gunItem == null || gunItem.isEmpty() || requested <= 0) return 0;
         int total = 0;
@@ -87,8 +87,8 @@ public final class ExternalAmmoService {
         return Math.min(requested, total);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static int inventoryAmmoCount(IGun iGun, @Nullable LivingEntity livingEntity, ItemStack gunItem) {
         int vanilla = iGun.getInventoryAmmoCount(livingEntity, gunItem);
         if (livingEntity == null || gunItem == null || gunItem.isEmpty()) return vanilla;
@@ -98,8 +98,8 @@ public final class ExternalAmmoService {
         return (int) Math.min(Integer.MAX_VALUE, (long) vanilla + extra);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean hasInventoryAmmo(IGun iGun, @Nullable LivingEntity livingEntity, ItemStack gunItem) {
         if (iGun.hasInventoryAmmo(livingEntity, gunItem)) return true;
         if (livingEntity == null || gunItem == null || gunItem.isEmpty()) return false;
@@ -107,8 +107,8 @@ public final class ExternalAmmoService {
         return hasAmmo(livingEntity, gunItem);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static int consumableAmmoCount(IGun iGun, @Nullable LivingEntity livingEntity, ItemStack gunItem,
                                           BoltType boltType) {
         int vanilla = iGun.getConsumableAmmoCount(livingEntity, gunItem, boltType);
@@ -120,8 +120,8 @@ public final class ExternalAmmoService {
         return (int) Math.min(Integer.MAX_VALUE, (long) vanilla + extra);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static int consumeAmmoOnce(IGun iGun, @Nullable LivingEntity livingEntity, ItemStack gunItem,
                                       BoltType boltType) {
         int vanilla = iGun.consumeAmmoOnce(livingEntity, gunItem, boltType);
@@ -130,8 +130,8 @@ public final class ExternalAmmoService {
         return consumeAmmo(livingEntity, gunItem, 1);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static int consumeAmmoOnce(IGun iGun, @Nullable LivingEntity livingEntity, ItemStack gunItem) {
         int vanilla = iGun.consumeAmmoOnce(livingEntity, gunItem);
         if (vanilla > 0 || livingEntity == null || gunItem == null || gunItem.isEmpty()) return vanilla;
@@ -139,8 +139,8 @@ public final class ExternalAmmoService {
         return consumeAmmo(livingEntity, gunItem, 1);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static int boltBarrelAmmo(IGun iGun, @Nullable LivingEntity livingEntity, ItemStack gunItem) {
         int vanilla = iGun.boltBarrelAmmo(livingEntity, gunItem);
         if (vanilla > 0 || livingEntity == null || gunItem == null || gunItem.isEmpty()) return vanilla;
@@ -149,8 +149,8 @@ public final class ExternalAmmoService {
         return boltBarrelAmmo(iGun, livingEntity, gunItem, boltType);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static int boltBarrelAmmo(IGun iGun, @Nullable LivingEntity livingEntity, ItemStack gunItem,
                                      BoltType boltType) {
         int vanilla = iGun.boltBarrelAmmo(livingEntity, gunItem, boltType);

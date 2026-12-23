@@ -16,15 +16,15 @@ import net.minecraft.world.item.ItemStack;
 /**
  * 物品使用关系判定：枪械 ↔ 适用配件 / 匹配弹药 / 匹配弹药盒。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class ItemRelationHelper {
 
     private ItemRelationHelper() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean areRelated(ItemStack first, ItemStack second) {
         try {
             return isRelatedToGun(first, second) || isRelatedToGun(second, first);

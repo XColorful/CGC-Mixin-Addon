@@ -21,27 +21,27 @@ import java.util.List;
 /**
  * 解放模式客户端：构建候选目录与发送配件 ID 安装请求。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class LiberatedRefitClientService {
 
     private LiberatedRefitClientService() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean isLiberated() {
         return ClientSyncedConfig.liberateAttachment();
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static List<ItemStack> getCandidates(IGun iGun, ItemStack gunItem, AttachmentCategory category) {
         return LiberateAttachmentService.buildCandidates(iGun, gunItem, category);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void onCandidatePressed(ItemStack candidate, Inventory inventory, AttachmentCategory category) {
         if (candidate == null || candidate.isEmpty() || category == null) return;
         IAttachment iAttachment = IAttachmentGetter.fromItemStack(candidate);

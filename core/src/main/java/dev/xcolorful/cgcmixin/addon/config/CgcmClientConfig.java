@@ -10,8 +10,8 @@ import java.util.List;
 /**
  * 客户端本地的功能偏好配置。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class CgcmClientConfig {
 
     public static final ForgeConfigSpec CLIENT_SPEC;
@@ -74,26 +74,26 @@ public final class CgcmClientConfig {
     private CgcmClientConfig() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean enableShootWhileReloading() {
         return ENABLE_SHOOT_WHILE_RELOADING.get();
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean enableAttachmentDetail() {
         return ENABLE_ATTACHMENT_DETAIL.get();
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean showItemRelation() {
         return SHOW_ITEM_RELATION.get();
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean showItemRelationInSophisticatedStorage() {
         return SHOW_ITEM_RELATION.get() && SHOW_ITEM_RELATION_IN_SOPHISTICATED_STORAGE.get();
     }

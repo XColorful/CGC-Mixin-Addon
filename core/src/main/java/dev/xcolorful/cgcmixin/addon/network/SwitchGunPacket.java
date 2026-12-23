@@ -13,8 +13,8 @@ import java.util.function.Supplier;
 /**
  * 快速切枪请求：服务端将目标槽位与当前选中槽位交换，不改变选中槽位。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class SwitchGunPacket {
 
     private final int slot;
@@ -23,20 +23,20 @@ public final class SwitchGunPacket {
         this.slot = slot;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void encode(SwitchGunPacket message, FriendlyByteBuf buffer) {
         buffer.writeVarInt(message.slot);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static SwitchGunPacket decode(FriendlyByteBuf buffer) {
         return new SwitchGunPacket(buffer.readVarInt());
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void handle(SwitchGunPacket message, Supplier<NetworkEvent.Context> contextSupplier) {
         NetworkEvent.Context context = contextSupplier.get();
         context.enqueueWork(() -> {

@@ -7,8 +7,8 @@ import net.minecraftforge.common.ForgeConfigSpec;
 /**
  * 服务端权威的游戏规则配置。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class CgcmConfig {
 
     public static final ForgeConfigSpec COMMON_SPEC;
@@ -56,26 +56,26 @@ public final class CgcmConfig {
     private CgcmConfig() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean enableFastSwapGun() {
         return ENABLE_FAST_SWAP_GUN.get();
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean enableContainerReader() {
         return ENABLE_CONTAINER_READER.get();
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static int containerScanRadius() {
         return CONTAINER_SCAN_RADIUS.get();
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean enableShootWhileReloading() {
         return ENABLE_SHOOT_WHILE_RELOADING.get();
     }

@@ -15,8 +15,8 @@ import java.util.function.Supplier;
 /**
  * 服务端向客户端同步玩家携带的精妙背包内容快照。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class SophisticatedBackpackSyncPacket {
 
     private static final int MAX_STACKS = 1024;
@@ -27,8 +27,8 @@ public final class SophisticatedBackpackSyncPacket {
         this.stacks = stacks;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void encode(SophisticatedBackpackSyncPacket message, FriendlyByteBuf buffer) {
         int size = Math.min(MAX_STACKS, message.stacks.size());
         buffer.writeVarInt(size);
@@ -38,8 +38,8 @@ public final class SophisticatedBackpackSyncPacket {
         }
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static SophisticatedBackpackSyncPacket decode(FriendlyByteBuf buffer) {
         int size = Math.min(MAX_STACKS, buffer.readVarInt());
         List<ItemStack> stacks = new ArrayList<>(size);
@@ -50,8 +50,8 @@ public final class SophisticatedBackpackSyncPacket {
         return new SophisticatedBackpackSyncPacket(stacks);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void handle(SophisticatedBackpackSyncPacket message, Supplier<NetworkEvent.Context> contextSupplier) {
         CgcmNetwork.handleClientbound(message, contextSupplier,
                 () -> ClientSophisticatedBackpackCache.apply(message.stacks));

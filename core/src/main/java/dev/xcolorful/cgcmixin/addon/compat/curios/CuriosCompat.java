@@ -18,8 +18,8 @@ import java.util.function.Predicate;
  * 只使用 CuriosApi.getCuriosInventory(LivingEntity)、ICuriosItemHandler.getCurios()、
  * ICurioStacksHandler.getStacks()；结构不符时仅禁用 Curios 弹药来源。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class CuriosCompat {
 
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -41,22 +41,22 @@ public final class CuriosCompat {
     private CuriosCompat() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean isInstalled() {
         ModList modList = ModList.get();
         return modList != null && modList.isLoaded(MOD_ID);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean isSupported() {
         if (!probed) probe();
         return supported;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean isUsable() {
         return isInstalled() && isSupported() && !linkageBroken;
     }
@@ -92,8 +92,8 @@ public final class CuriosCompat {
     /**
      * 只读遍历；链接失败时安全降级为不可用。
      */
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean visitHandlers(LivingEntity entity, Predicate<IItemHandlerModifiable> visitor) {
         if (entity == null || visitor == null || !isUsable()) return false;
         try {
@@ -110,8 +110,8 @@ public final class CuriosCompat {
     /**
      * 变更遍历；链接或反射失败原样抛给调用方，由调用方保留已确认数量后停止本次请求。
      */
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean mutateHandlers(LivingEntity entity, Predicate<IItemHandlerModifiable> visitor) {
         if (entity == null || visitor == null || !isUsable()) return false;
         try {

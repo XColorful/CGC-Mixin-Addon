@@ -8,16 +8,16 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mod.EventBusSubscriber(modid = CgcmAddon.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class ForgeCommandRegistry {
 
     private ForgeCommandRegistry() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @SubscribeEvent
     public static void onServerCommandsRegister(RegisterCommandsEvent event) {
         AddonDebugCommand.register(event.getDispatcher());

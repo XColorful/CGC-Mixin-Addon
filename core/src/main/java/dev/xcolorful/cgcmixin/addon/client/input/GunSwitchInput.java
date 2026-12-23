@@ -20,8 +20,8 @@ import java.util.Optional;
 /**
  * TAB + 滚轮快速切枪：按住按键时收集物品栏中的枪械列表，滚轮按列表循环请求服务端交换槽位。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class GunSwitchInput {
 
     private static List<String> storedGunIds = List.of();
@@ -29,14 +29,14 @@ public final class GunSwitchInput {
     private GunSwitchInput() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void reset() {
         storedGunIds = List.of();
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void storeGunList(InputEvent.Key event) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.screen != null
@@ -60,8 +60,8 @@ public final class GunSwitchInput {
         }
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void switchGun(InputEvent.MouseScrollingEvent event) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.screen != null || !KeyBindings.SWITCH_GUN_KEY.isDown()) return;

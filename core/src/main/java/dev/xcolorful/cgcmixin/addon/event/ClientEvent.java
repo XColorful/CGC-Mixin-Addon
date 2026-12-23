@@ -17,30 +17,30 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mod.EventBusSubscriber(modid = CgcmAddon.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class ClientEvent {
 
     private ClientEvent() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @SubscribeEvent
     public static void storeGunList(InputEvent.Key event) {
         GunSwitchInput.storeGunList(event);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @SubscribeEvent
     public static void switchGun(InputEvent.MouseScrollingEvent event) {
         GunSwitchInput.switchGun(event);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase == TickEvent.Phase.END) {
@@ -48,15 +48,15 @@ public final class ClientEvent {
         }
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @SubscribeEvent
     public static void renderSophisticatedItemRelations(ContainerScreenEvent.Render.Foreground event) {
         SophisticatedStorageClientCompat.renderItemRelations(event);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @SubscribeEvent
     public static void onItemTooltip(ItemTooltipEvent event) {
         if (IAmmoBoxGetter.fromItemStack(event.getItemStack()) != null) {

@@ -24,15 +24,15 @@ import java.util.Locale;
 /**
  * 客户端换弹中开火：只绕过换弹状态锁并播放本地取消换弹动画，不发送取消换弹包、不自行扣弹。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class ClientShootWhileReloadService {
 
     private ClientShootWhileReloadService() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean canInterruptForImmediateShot(LocalPlayer player) {
         if (!CgcmClientConfig.enableShootWhileReloading()
                 || !ClientSyncedConfig.enableShootWhileReloading()) {
@@ -55,8 +55,8 @@ public final class ClientShootWhileReloadService {
         return gun.getMagAmmoCountWithBarrel(gunStack, gunIndexInstance.getGunData().getBoltType()) > 0;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean playLocalReloadInterruptAnimation(LocalPlayer player) {
         if (player == null) return false;
         ILivingShooter iLivingShooter = ILivingShooterGetter.cgc$fromLivingEntity(player);

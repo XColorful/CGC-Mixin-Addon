@@ -14,13 +14,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mixin(InventoryScreen.class)
 public abstract class InventoryScreenMixin {
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
     private void cgcmaddon$collectAmmoBox(Slot slot, int slotId, int mouseButton, ClickType clickType, CallbackInfo ci) {
         if (!Screen.hasShiftDown() || mouseButton != 1 || slot == null) return;

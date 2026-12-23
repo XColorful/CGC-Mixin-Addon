@@ -18,8 +18,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mixin(AbstractContainerScreen.class)
 public abstract class AbstractContainerScreenMixin {
 
@@ -40,8 +40,8 @@ public abstract class AbstractContainerScreenMixin {
     @Unique
     private boolean cgcmaddon$isSophisticatedStorageScreen;
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = "render", at = @At("HEAD"))
     private void cgcmaddon$captureRelationHoveredSlot(GuiGraphics guiGraphics, int mouseX, int mouseY,
                                                       float partialTick, CallbackInfo ci) {
@@ -62,8 +62,8 @@ public abstract class AbstractContainerScreenMixin {
         }
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = "renderSlot", at = @At("RETURN"))
     private void cgcmaddon$renderRelationHighlight(GuiGraphics guiGraphics, Slot slot, CallbackInfo ci) {
         if (this.cgcmaddon$isSophisticatedStorageScreen) return;

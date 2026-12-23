@@ -38,8 +38,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.ArrayList;
 import java.util.List;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mixin(value = GunRefitScreen.class, remap = false)
 public abstract class GunRefitScreenLiberateMixin extends NoBackgroundScreen {
 
@@ -50,8 +50,8 @@ public abstract class GunRefitScreenLiberateMixin extends NoBackgroundScreen {
         super(Component.empty());
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = "_addInventoryAttachmentButtons", at = @At("HEAD"), cancellable = true)
     private void cgcmaddon$addAttachmentButtons(LocalPlayer localPlayer, IGun iGun, ItemStack gunItem,
                                                 CallbackInfo ci) {

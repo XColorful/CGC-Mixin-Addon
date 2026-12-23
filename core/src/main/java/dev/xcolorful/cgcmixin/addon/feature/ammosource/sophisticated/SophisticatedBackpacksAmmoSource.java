@@ -21,8 +21,8 @@ import java.util.List;
 /**
  * 玩家携带的精妙背包中的兼容弹药来源。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class SophisticatedBackpacksAmmoSource implements ExternalAmmoSource {
 
     private static final Logger LOGGER = LogUtils.getLogger();

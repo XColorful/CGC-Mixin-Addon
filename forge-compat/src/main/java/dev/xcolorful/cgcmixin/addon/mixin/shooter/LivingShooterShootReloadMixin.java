@@ -16,8 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.function.Supplier;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mixin(value = LivingShooterShoot.class, remap = false)
 public abstract class LivingShooterShootReloadMixin extends LivingShooterAspect {
 
@@ -31,8 +31,8 @@ public abstract class LivingShooterShootReloadMixin extends LivingShooterAspect 
         super(null, null);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = TARGET_SHOOT, at = @At("HEAD"))
     private void cgcmaddon$beginReloadInterruptShot(Supplier<Float> pitch, Supplier<Float> yaw,
                                                     long clientFromBaseToCurrentTimeMs, float chargeProgress,
@@ -41,8 +41,8 @@ public abstract class LivingShooterShootReloadMixin extends LivingShooterAspect 
                 ShootWhileReloadService.canInterruptForImmediateServerShot(this.livingShooter);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Redirect(
             method = "_shouldForceDisableShoot()Z",
             at = @At(
@@ -55,8 +55,8 @@ public abstract class LivingShooterShootReloadMixin extends LivingShooterAspect 
         return stateType.isReloading();
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(
             method = TARGET_SHOOT,
             at = @At(
@@ -73,8 +73,8 @@ public abstract class LivingShooterShootReloadMixin extends LivingShooterAspect 
         this.cgcmaddon$interruptReloadForCurrentShot = false;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = TARGET_SHOOT, at = @At("RETURN"))
     private void cgcmaddon$finishReloadInterruptShot(Supplier<Float> pitch, Supplier<Float> yaw,
                                                      long clientFromBaseToCurrentTimeMs, float chargeProgress,

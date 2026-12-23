@@ -13,16 +13,16 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mixin(value = AnimateGeoItemRenderer.class, remap = false)
 public abstract class AnimateGeoItemRendererMixin {
 
     @Shadow
     public abstract LuaAnimStateMachine<?> getStateMachine(ItemStack itemStack);
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = "getPutAwayTime", at = @At("HEAD"), cancellable = true)
     private void cgcmaddon$fastSwapPutAwayTime(ItemStack stack, CallbackInfoReturnable<Long> cir) {
         if (FastSwapService.clientPolicyEnabled()) {
@@ -30,8 +30,8 @@ public abstract class AnimateGeoItemRendererMixin {
         }
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(method = "tryExit", at = @At("HEAD"), cancellable = true)
     private void cgcmaddon$fastSwapSkipPutAway(ItemStack itemStack, long putAwayTime, CallbackInfo ci) {
         if (!FastSwapService.clientPolicyEnabled()) return;

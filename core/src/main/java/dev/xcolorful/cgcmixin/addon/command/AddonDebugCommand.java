@@ -30,15 +30,15 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
 public final class AddonDebugCommand {
 
     private AddonDebugCommand() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("cgcmaddon")
                 .then(Commands.literal("debug")
@@ -73,8 +73,8 @@ public final class AddonDebugCommand {
                                                                         BoolArgumentType.getBool(context, "infinite"))))))))));
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     private static int status(CommandContext<CommandSourceStack> context)
             throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
@@ -95,8 +95,8 @@ public final class AddonDebugCommand {
         return 1;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     private static int sync(CommandContext<CommandSourceStack> context)
             throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
@@ -108,8 +108,8 @@ public final class AddonDebugCommand {
         return 1;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     private static int slide(CommandContext<CommandSourceStack> context)
             throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
@@ -127,8 +127,8 @@ public final class AddonDebugCommand {
         return 1;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     private static int giveAmmo(CommandContext<CommandSourceStack> context, int count)
             throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
@@ -149,8 +149,8 @@ public final class AddonDebugCommand {
         return 1;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     private static int giveAmmoBox(CommandContext<CommandSourceStack> context,
                                    int count, int level, boolean infinite)
             throws CommandSyntaxException {
@@ -179,8 +179,8 @@ public final class AddonDebugCommand {
         return 1;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     private static void giveItem(ServerPlayer player, ItemStack stack) {
         if (!player.addItem(stack)) {
             player.drop(stack, false);

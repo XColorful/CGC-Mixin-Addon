@@ -6,8 +6,8 @@ import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
 /**
  * 外部配件来源定位器。仅作为客户端提示，服务端安装时会重新解析并校验。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public record RefitSourceLocator(int kind, int ordinal, String key, int slot) {
 
     public static final int KIND_SOPHISTICATED_BACKPACK = 0;

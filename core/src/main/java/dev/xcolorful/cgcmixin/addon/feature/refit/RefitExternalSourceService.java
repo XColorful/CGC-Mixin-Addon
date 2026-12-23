@@ -44,8 +44,8 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * 改装界面外部配件来源（随身精妙背包 / Create Storage 背包 / 附近通用容器）的服务端解析与安装。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class RefitExternalSourceService {
 
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -56,16 +56,16 @@ public final class RefitExternalSourceService {
     private RefitExternalSourceService() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void handleRefreshRequest(ServerPlayer player, int requestId) {
         if (player == null) return;
         LAST_REQUEST_IDS.put(player.getUUID(), requestId);
         sendSnapshot(player, requestId);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void sendSnapshot(ServerPlayer player, int requestId) {
         List<RefitExternalCandidate> candidates;
         try {
@@ -77,8 +77,8 @@ public final class RefitExternalSourceService {
         CgcmNetwork.sendToClient(player, new RefitSourceSnapshotPacket(requestId, candidates));
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static List<RefitExternalCandidate> collectCandidates(ServerPlayer player) {
         ItemStack gunItem = player.getMainHandItem();
         @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
@@ -199,8 +199,8 @@ public final class RefitExternalSourceService {
         }
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void install(ServerPlayer player, ResourceLocation expectedAttachmentId,
                                AttachmentCategory expectedCategory, RefitSourceLocator locator,
                                int gunSlotIndex) {

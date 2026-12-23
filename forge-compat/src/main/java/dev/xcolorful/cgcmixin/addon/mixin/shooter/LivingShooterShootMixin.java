@@ -13,8 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.function.Supplier;
 
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 @Mixin(value = LivingShooterShoot.class, remap = false)
 public abstract class LivingShooterShootMixin extends LivingShooterAspect {
 
@@ -22,8 +22,8 @@ public abstract class LivingShooterShootMixin extends LivingShooterAspect {
         super(null, null);
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     @Inject(
             method = "shoot(Ljava/util/function/Supplier;Ljava/util/function/Supplier;JF)Ldev/xcolorful/customgun/core/api/entity/ShootResult;",
             at = @At("HEAD")

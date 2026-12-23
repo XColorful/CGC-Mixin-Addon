@@ -10,8 +10,8 @@ import java.util.List;
 /**
  * 客户端保存服务端同步来的携带精妙背包内容快照，用于 HUD 与射击前弹药判定。
  */
-@PureAiGenerated
 @NeedHumanReview
+@PureAiGenerated
 public final class ClientSophisticatedBackpackCache {
 
     private static volatile boolean initialized;
@@ -20,8 +20,8 @@ public final class ClientSophisticatedBackpackCache {
     private ClientSophisticatedBackpackCache() {
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void apply(List<ItemStack> received) {
         List<ItemStack> copies = new ArrayList<>(received.size());
         for (ItemStack stack : received) {
@@ -31,21 +31,21 @@ public final class ClientSophisticatedBackpackCache {
         initialized = true;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static void reset() {
         stacks = List.of();
         initialized = false;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static boolean isInitialized() {
         return initialized;
     }
 
-    @PureAiGenerated
     @NeedHumanReview
+    @PureAiGenerated
     public static List<ItemStack> getStacks() {
         return stacks;
     }

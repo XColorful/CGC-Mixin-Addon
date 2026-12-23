@@ -3,6 +3,7 @@ package dev.xcolorful.cgcmixin.addon.feature.ammosource;
 import com.mojang.logging.LogUtils;
 import dev.xcolorful.cgcmixin.addon.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.addon.feature.ammosource.createstorage.CreateStorageAmmoSource;
 import dev.xcolorful.cgcmixin.addon.feature.ammosource.curios.CuriosAmmoSource;
 import dev.xcolorful.cgcmixin.addon.feature.ammosource.sophisticated.SophisticatedBackpacksAmmoSource;
 import dev.xcolorful.customgun.core.api.item.IGun;
@@ -30,7 +31,7 @@ public final class ExternalAmmoService {
     }
 
     private static List<ExternalAmmoSource> sources() {
-        return List.of(SophisticatedBackpacksAmmoSource.INSTANCE, CuriosAmmoSource.INSTANCE);
+        return List.of(SophisticatedBackpacksAmmoSource.INSTANCE, CreateStorageAmmoSource.INSTANCE, CuriosAmmoSource.INSTANCE);
     }
 
     @PureAiGenerated

@@ -1,32 +1,11 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.0
+> wiki 版本：`0.0.0`.1
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
-## 配置
-
-### 双端配置（`cgcmaddon-common.toml`，服务端权威）
-
-| 配置项 | 默认值 | 说明 |
-| --- | --- | --- |
-| `Gameplay.enableFastSwapGun` | `true` | 取消切枪时的收枪动画与后摇等待 |
-| `Gameplay.enableShootWhileReloading` | `true` | 允许在换弹中仍有可发射弹药时开火并中断换弹 |
-| `Gameplay.enableContainerReader` | `true` | 允许改装界面读取附近容器中的配件 |
-| `Gameplay.containerScanRadius` | `3` | 附近容器扫描水平半径（0–16，仅扫描 Y-1 至 Y+1） |
-
-服务端策略会同步到客户端，客户端在收到同步前保持关闭状态。
-
-### 客户端配置（`cgcmaddon-client.toml`）
-
-| 配置项 | 默认值 | 说明 |
-| --- | --- | --- |
-| `Melee Setting.MeleeWeaponList` | `["tacz:type_82", "tacz:type_83"]` | 未瞄准开火时按近战处理的枪械 GunId 列表 |
-| `Gun Setting.enableShootWhileReloading` | `true` | 客户端本地允许换弹时开火（仍需服务端开启） |
-| `Attachment Setting.enableAttachmentDetail` | `true` | 主手持枪时在配件 Tooltip 显示属性差值 |
-| `Other Setting.enableShowItemRelation` | `true` | 容器界面悬停物品时高亮相关物品 |
-| `Other Setting.enableShowItemRelationInSophisticatedStorage` | `true` | 精妙背包/精妙存储界面启用高亮（仍需总开关开启） |
+配置项见[通用配置](https://github.com/XColorful/CGC-Mixin-Addon/wiki/Common-config)与[客户端配置](https://github.com/XColorful/CGC-Mixin-Addon/wiki/Client-config)。
 
 ## 功能列表
 
@@ -48,37 +27,15 @@
 
 ## 兼容性说明
 
-- 网络协议号随版本变化，服务端与客户端必须同时更新本模组
 - 外部弹药扣除顺序：原版背包 → 精妙背包 → Create Storage → Curios
 - 第三方模组未安装或 API 结构不符时仅禁用对应兼容，不影响其他功能
 
 # English
-> wiki version: `0.0.0`.0
+> wiki version: `0.0.0`.1
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
-## Configuration
-
-### Common configuration (`cgcmaddon-common.toml`, server authoritative)
-
-| Option | Default | Description |
-| --- | --- | --- |
-| `Gameplay.enableFastSwapGun` | `true` | Skip the put-away animation and delay before the next draw |
-| `Gameplay.enableShootWhileReloading` | `true` | Allow firing to interrupt a reload while the gun still has fireable ammunition |
-| `Gameplay.enableContainerReader` | `true` | Allow the refit screen to read attachments from nearby containers |
-| `Gameplay.containerScanRadius` | `3` | Horizontal scan radius for nearby containers (0–16, only Y-1 to Y+1) |
-
-Server policies are synchronized to clients; clients remain disabled until synchronization is received.
-
-### Client configuration (`cgcmaddon-client.toml`)
-
-| Option | Default | Description |
-| --- | --- | --- |
-| `Melee Setting.MeleeWeaponList` | `["tacz:type_82", "tacz:type_83"]` | Gun IDs treated as melee weapons when firing while not aiming |
-| `Gun Setting.enableShootWhileReloading` | `true` | Client-side toggle for shooting while reloading (server-side toggle still required) |
-| `Attachment Setting.enableAttachmentDetail` | `true` | Show attachment stat changes in tooltips while holding a gun in the main hand |
-| `Other Setting.enableShowItemRelation` | `true` | Highlight related items while hovering in container screens |
-| `Other Setting.enableShowItemRelationInSophisticatedStorage` | `true` | Enable highlighting in Sophisticated Backpacks/Storage screens (master toggle still required) |
+See [Common config](https://github.com/XColorful/CGC-Mixin-Addon/wiki/Common-config#English) and [Client config](https://github.com/XColorful/CGC-Mixin-Addon/wiki/Client-config#English) for configuration options.
 
 ## Features
 
@@ -100,6 +57,5 @@ Server policies are synchronized to clients; clients remain disabled until synch
 
 ## Compatibility notes
 
-- The network protocol version changes between releases; the mod must be updated on both server and client
 - External ammo consumption order: vanilla inventory → Sophisticated Backpacks → Create Storage → Curios
 - When a third-party mod is missing or its API structure does not match, only that integration is disabled

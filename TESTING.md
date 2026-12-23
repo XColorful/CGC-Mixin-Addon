@@ -50,7 +50,7 @@
 
 ### F18 弹药盒批量收集（`e20972d`）
 
-- [ ] 用 `/cgcmaddon debug give-ammo-box <ammo> 0` 与 `/cgcmaddon debug give-ammo <ammo>` 准备物品；物品栏界面（生存或创造模式）对弹药盒 SHIFT + 右键可从背包收集匹配弹药
+- [ ] 用 `/cgcmaddon debug give-ammo-box <ammo> 0` 与 `/cgcmaddon debug give-ammo <ammo>` 准备物品；物品栏中已有的弹药盒（生存模式背包/快捷栏，或创造模式物品栏「物品栏」页的背包/快捷栏；创造模式物品栏标签里的图标不算）SHIFT + 右键可从背包收集匹配弹药
 - [ ] 只收集匹配弹药类型的弹药；跳过其他弹药盒与不匹配物品
 - [ ] 全类型 + 无限供弹创造弹药盒与普通弹药盒逻辑正确，容量随弹药盒等级（`give-ammo-box` 的 `level`）与配置扩容
 - [ ] 收集后物品栏/光标/容器菜单同步正常，有放入音效

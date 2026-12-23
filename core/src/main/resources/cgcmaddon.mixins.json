@@ -5,7 +5,8 @@
   "refmap": "cgcmaddon.refmap.json",
   "mixins": [
     "shooter.LivingShooterShootMixin",
-    "shooter.LivingShooterDrawMixin"
+    "shooter.LivingShooterDrawMixin",
+    "shooter.LivingShooterShootReloadMixin"
   ],
   "injectors": {
     "defaultRequire": 1

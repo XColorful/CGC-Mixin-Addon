@@ -22,7 +22,7 @@ public final class ServerEvent {
     @PureAiGenerated
     @NeedHumanReview
     public static void sendServerConfig(ServerPlayer player) {
-        CgcmNetwork.sendToClient(player, new ServerFeatureConfigSyncPacket(CgcmConfig.enableFastSwapGun()));
+        CgcmNetwork.sendToClient(player, new ServerFeatureConfigSyncPacket(CgcmConfig.enableFastSwapGun(), CgcmConfig.enableShootWhileReloading()));
     }
 
     @PureAiGenerated

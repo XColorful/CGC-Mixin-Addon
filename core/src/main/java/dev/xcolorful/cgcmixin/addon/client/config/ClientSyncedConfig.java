@@ -11,14 +11,16 @@ import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
 public final class ClientSyncedConfig {
 
     private static volatile boolean enableFastSwapGun = false;
+    private static volatile boolean enableShootWhileReloading = false;
 
     private ClientSyncedConfig() {
     }
 
     @PureAiGenerated
     @NeedHumanReview
-    public static void apply(boolean fastSwapGun) {
+    public static void apply(boolean fastSwapGun, boolean shootWhileReloading) {
         enableFastSwapGun = fastSwapGun;
+        enableShootWhileReloading = shootWhileReloading;
     }
 
     @PureAiGenerated
@@ -29,7 +31,14 @@ public final class ClientSyncedConfig {
 
     @PureAiGenerated
     @NeedHumanReview
+    public static boolean enableShootWhileReloading() {
+        return enableShootWhileReloading;
+    }
+
+    @PureAiGenerated
+    @NeedHumanReview
     public static void resetToSafeDefaults() {
         enableFastSwapGun = false;
+        enableShootWhileReloading = false;
     }
 }

@@ -15,7 +15,7 @@ import java.util.function.Supplier;
 @NeedHumanReview
 public final class CgcmNetwork {
 
-    private static final String PROTOCOL = "1";
+    private static final String PROTOCOL = "2";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             java.util.Objects.requireNonNull(net.minecraft.resources.ResourceLocation.tryBuild("cgcmaddon", "sync_data")),
             () -> PROTOCOL,

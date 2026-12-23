@@ -16,27 +16,30 @@ import java.util.function.Supplier;
 public final class ServerFeatureConfigSyncPacket {
 
     private final boolean enableFastSwapGun;
+    private final boolean enableShootWhileReloading;
 
-    public ServerFeatureConfigSyncPacket(boolean enableFastSwapGun) {
+    public ServerFeatureConfigSyncPacket(boolean enableFastSwapGun, boolean enableShootWhileReloading) {
         this.enableFastSwapGun = enableFastSwapGun;
+        this.enableShootWhileReloading = enableShootWhileReloading;
     }
 
     @PureAiGenerated
     @NeedHumanReview
     public static void encode(ServerFeatureConfigSyncPacket message, FriendlyByteBuf buffer) {
         buffer.writeBoolean(message.enableFastSwapGun);
+        buffer.writeBoolean(message.enableShootWhileReloading);
     }
 
     @PureAiGenerated
     @NeedHumanReview
     public static ServerFeatureConfigSyncPacket decode(FriendlyByteBuf buffer) {
-        return new ServerFeatureConfigSyncPacket(buffer.readBoolean());
+        return new ServerFeatureConfigSyncPacket(buffer.readBoolean(), buffer.readBoolean());
     }
 
     @PureAiGenerated
     @NeedHumanReview
     public static void handle(ServerFeatureConfigSyncPacket message, Supplier<NetworkEvent.Context> contextSupplier) {
         CgcmNetwork.handleClientbound(message, contextSupplier,
-                () -> ClientSyncedConfig.apply(message.enableFastSwapGun));
+                () -> ClientSyncedConfig.apply(message.enableFastSwapGun, message.enableShootWhileReloading));
     }
 }

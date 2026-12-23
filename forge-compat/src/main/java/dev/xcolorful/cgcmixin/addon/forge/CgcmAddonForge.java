@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.addon.forge;
 
 import dev.xcolorful.cgcmixin.addon.CgcmAddon;
+import dev.xcolorful.cgcmixin.addon.config.CgcmClientConfig;
 import dev.xcolorful.cgcmixin.addon.config.CgcmConfig;
 import dev.xcolorful.cgcmixin.addon.forgeclient.CgcmAddonForgeClient;
 import dev.xcolorful.cgcmixin.addon.network.CgcmNetwork;
@@ -20,6 +21,7 @@ public class CgcmAddonForge {
 
         CgcmNetwork.register();
         context.registerConfig(ModConfig.Type.COMMON, CgcmConfig.COMMON_SPEC, "cgcmaddon-common.toml");
+        context.registerConfig(ModConfig.Type.CLIENT, CgcmClientConfig.CLIENT_SPEC, "cgcmaddon-client.toml");
 
         CgcmAddon.init();
 

@@ -7,7 +7,8 @@
     "shooter.LocalShooterShootMixin",
     "shooter.LocalShooterDrawMixin",
     "renderer.GunItemRendererMixin",
-    "renderer.AnimateGeoItemRendererMixin"
+    "renderer.AnimateGeoItemRendererMixin",
+    "shooter.LocalShooterShootReloadMixin"
   ],
   "injectors": {
     "defaultRequire": 1

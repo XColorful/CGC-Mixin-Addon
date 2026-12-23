@@ -9,7 +9,9 @@
     "shooter.LivingShooterShootReloadMixin",
     "ammo.DefaultGunActionMixin",
     "ammo.DefaultGunAttackMixin",
-    "ammo.DefaultGunFireMixin"
+    "ammo.DefaultGunFireMixin",
+    "refit.RefitInstallMessageMixin",
+    "refit.RefitUnloadMessageMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -14,7 +14,8 @@
     "gui.AbstractContainerScreenMixin",
     "gui.tooltip.ClientAttachmentTooltipMixin",
     "ammo.GunHudBuilderMixin",
-    "ammo.LocalShooterShootAmmoMixin"
+    "ammo.LocalShooterShootAmmoMixin",
+    "gui.GunRefitScreenLiberateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

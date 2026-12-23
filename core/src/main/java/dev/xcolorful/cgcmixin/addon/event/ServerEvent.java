@@ -5,6 +5,7 @@ import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.addon.config.CgcmConfig;
 import dev.xcolorful.cgcmixin.addon.network.CgcmNetwork;
 import dev.xcolorful.cgcmixin.addon.network.ServerFeatureConfigSyncPacket;
+import dev.xcolorful.cgcmixin.addon.rule.RuleRegistry;
 import dev.xcolorful.cgcmixin.addon.CgcmAddon;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -22,7 +23,11 @@ public final class ServerEvent {
     @PureAiGenerated
     @NeedHumanReview
     public static void sendServerConfig(ServerPlayer player) {
-        CgcmNetwork.sendToClient(player, new ServerFeatureConfigSyncPacket(CgcmConfig.enableFastSwapGun(), CgcmConfig.enableShootWhileReloading()));
+        CgcmNetwork.sendToClient(player, new ServerFeatureConfigSyncPacket(
+                CgcmConfig.enableFastSwapGun(),
+                CgcmConfig.enableShootWhileReloading(),
+                player.level().getGameRules().getBoolean(RuleRegistry.LIBERATE_ATTACHMENT)
+        ));
     }
 
     @PureAiGenerated

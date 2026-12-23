@@ -17,10 +17,13 @@ public final class ServerFeatureConfigSyncPacket {
 
     private final boolean enableFastSwapGun;
     private final boolean enableShootWhileReloading;
+    private final boolean liberateAttachment;
 
-    public ServerFeatureConfigSyncPacket(boolean enableFastSwapGun, boolean enableShootWhileReloading) {
+    public ServerFeatureConfigSyncPacket(boolean enableFastSwapGun, boolean enableShootWhileReloading,
+                                         boolean liberateAttachment) {
         this.enableFastSwapGun = enableFastSwapGun;
         this.enableShootWhileReloading = enableShootWhileReloading;
+        this.liberateAttachment = liberateAttachment;
     }
 
     @PureAiGenerated
@@ -28,18 +31,20 @@ public final class ServerFeatureConfigSyncPacket {
     public static void encode(ServerFeatureConfigSyncPacket message, FriendlyByteBuf buffer) {
         buffer.writeBoolean(message.enableFastSwapGun);
         buffer.writeBoolean(message.enableShootWhileReloading);
+        buffer.writeBoolean(message.liberateAttachment);
     }
 
     @PureAiGenerated
     @NeedHumanReview
     public static ServerFeatureConfigSyncPacket decode(FriendlyByteBuf buffer) {
-        return new ServerFeatureConfigSyncPacket(buffer.readBoolean(), buffer.readBoolean());
+        return new ServerFeatureConfigSyncPacket(buffer.readBoolean(), buffer.readBoolean(), buffer.readBoolean());
     }
 
     @PureAiGenerated
     @NeedHumanReview
     public static void handle(ServerFeatureConfigSyncPacket message, Supplier<NetworkEvent.Context> contextSupplier) {
         CgcmNetwork.handleClientbound(message, contextSupplier,
-                () -> ClientSyncedConfig.apply(message.enableFastSwapGun, message.enableShootWhileReloading));
+                () -> ClientSyncedConfig.apply(message.enableFastSwapGun, message.enableShootWhileReloading,
+                        message.liberateAttachment));
     }
 }

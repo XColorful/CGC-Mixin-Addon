@@ -4,6 +4,10 @@ import dev.xcolorful.cgcmixin.addon.CgcmAddon;
 import dev.xcolorful.cgcmixin.addon.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.addon.client.input.GunSwitchInput;
+import dev.xcolorful.customgun.core.api.item.ammobox.IAmmoBoxGetter;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -29,5 +33,14 @@ public final class ClientEvent {
     @SubscribeEvent
     public static void switchGun(InputEvent.MouseScrollingEvent event) {
         GunSwitchInput.switchGun(event);
+    }
+
+    @PureAiGenerated
+    @NeedHumanReview
+    @SubscribeEvent
+    public static void onItemTooltip(ItemTooltipEvent event) {
+        if (IAmmoBoxGetter.fromItemStack(event.getItemStack()) != null) {
+            event.getToolTip().add(Component.translatable("tooltip.cgcmaddon.ammo_box").withStyle(ChatFormatting.GRAY));
+        }
     }
 }

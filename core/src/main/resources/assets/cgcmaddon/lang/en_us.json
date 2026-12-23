@@ -1,4 +1,5 @@
 {
   "key.categories.cgcmaddon": "CGC Mixin Addon",
-  "key.cgcmaddon.switch_gun.desc": "Quick swap gun"
+  "key.cgcmaddon.switch_gun.desc": "Quick swap gun",
+  "tooltip.cgcmaddon.ammo_box": "Shift R-Click to collect all."
 }

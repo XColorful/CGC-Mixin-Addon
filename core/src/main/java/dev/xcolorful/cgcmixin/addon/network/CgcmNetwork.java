@@ -44,6 +44,12 @@ public final class CgcmNetwork {
                 SwitchGunPacket::decode,
                 SwitchGunPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(nextMessageId++,
+                AmmoBoxCollectPacket.class,
+                AmmoBoxCollectPacket::encode,
+                AmmoBoxCollectPacket::decode,
+                AmmoBoxCollectPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     @PureAiGenerated

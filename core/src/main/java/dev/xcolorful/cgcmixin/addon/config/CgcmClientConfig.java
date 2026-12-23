@@ -17,6 +17,8 @@ public final class CgcmClientConfig {
     public static final ForgeConfigSpec CLIENT_SPEC;
     public static final ForgeConfigSpec.BooleanValue ENABLE_SHOOT_WHILE_RELOADING;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> MELEE_WEAPON_LIST;
+    public static final ForgeConfigSpec.BooleanValue SHOW_ITEM_RELATION;
+    public static final ForgeConfigSpec.BooleanValue SHOW_ITEM_RELATION_IN_SOPHISTICATED_STORAGE;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -44,6 +46,20 @@ public final class CgcmClientConfig {
                 .define("enableShootWhileReloading", true);
 
         builder.pop();
+        builder.push("Other Setting");
+
+        SHOW_ITEM_RELATION = builder
+                .comment("Highlight related items while hovering over an item in container screens.")
+                .define("enableShowItemRelation", true);
+
+        SHOW_ITEM_RELATION_IN_SOPHISTICATED_STORAGE = builder
+                .comment(
+                        "Highlight related items in Sophisticated Backpacks and Sophisticated Storage screens.",
+                        "This also requires enableShowItemRelation."
+                )
+                .define("enableShowItemRelationInSophisticatedStorage", true);
+
+        builder.pop();
         CLIENT_SPEC = builder.build();
     }
 
@@ -54,5 +70,17 @@ public final class CgcmClientConfig {
     @NeedHumanReview
     public static boolean enableShootWhileReloading() {
         return ENABLE_SHOOT_WHILE_RELOADING.get();
+    }
+
+    @PureAiGenerated
+    @NeedHumanReview
+    public static boolean showItemRelation() {
+        return SHOW_ITEM_RELATION.get();
+    }
+
+    @PureAiGenerated
+    @NeedHumanReview
+    public static boolean showItemRelationInSophisticatedStorage() {
+        return SHOW_ITEM_RELATION.get() && SHOW_ITEM_RELATION_IN_SOPHISTICATED_STORAGE.get();
     }
 }

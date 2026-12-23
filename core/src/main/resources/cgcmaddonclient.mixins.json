@@ -10,7 +10,8 @@
     "renderer.AnimateGeoItemRendererMixin",
     "shooter.LocalShooterShootReloadMixin",
     "gui.InventoryScreenMixin",
-    "shooter.LocalShooterShootMeleeMixin"
+    "shooter.LocalShooterShootMeleeMixin",
+    "gui.AbstractContainerScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -13,7 +13,8 @@ import dev.xcolorful.customgun.core.resource.instance.data.AmmoIndexInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.inventory.Slot;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -28,35 +29,37 @@ public final class AmmoBoxCollectService {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static void collect(ServerPlayer player, int slotIndex) {
-        if (slotIndex < 0 || slotIndex >= player.inventoryMenu.slots.size()) return;
+    public static void collect(ServerPlayer player, int inventorySlot) {
+        Inventory inventory = player.getInventory();
+        if (inventorySlot < 0 || inventorySlot >= inventory.getContainerSize()) return;
 
-        Slot ammoBoxSlot = player.inventoryMenu.getSlot(slotIndex);
-        ItemStack ammoBox = ammoBoxSlot.getItem();
+        ItemStack ammoBox = inventory.getItem(inventorySlot);
         IAmmoBox box = IAmmoBoxGetter.fromItemStack(ammoBox);
         if (box == null) return;
 
         boolean collected = false;
-        for (Slot slot : player.inventoryMenu.slots) {
-            if (slot == ammoBoxSlot || !slot.hasItem()) continue;
-            if (collectFromSlot(box, ammoBox, slot, player)) {
+        for (int index = 0; index < inventory.getContainerSize(); index++) {
+            if (index == inventorySlot) continue;
+            ItemStack slotItem = inventory.getItem(index);
+            if (slotItem.isEmpty()) continue;
+            if (collectFromStack(box, ammoBox, slotItem, index, inventory)) {
                 collected = true;
             }
         }
 
         if (collected) {
-            ammoBoxSlot.setChanged();
+            inventory.setChanged();
             player.inventoryMenu.broadcastChanges();
             if (player.containerMenu != player.inventoryMenu) {
                 player.containerMenu.broadcastChanges();
             }
-            player.playSound(SoundEvents.BUNDLE_INSERT, 0.8F,
+            player.playNotifySound(SoundEvents.BUNDLE_INSERT, SoundSource.PLAYERS, 0.8F,
                     0.8F + player.level().getRandom().nextFloat() * 0.4F);
         }
     }
 
-    private static boolean collectFromSlot(IAmmoBox box, ItemStack ammoBox, Slot slot, ServerPlayer player) {
-        ItemStack slotItem = slot.getItem();
+    private static boolean collectFromStack(IAmmoBox box, ItemStack ammoBox, ItemStack slotItem,
+                                            int slotIndex, Inventory inventory) {
         if (slotItem.getItem() instanceof IAmmoBox) return false;
         IAmmo ammo = IAmmoGetter.fromItemStack(slotItem);
         if (ammo == null) return false;
@@ -91,11 +94,12 @@ public final class AmmoBoxCollectService {
         int needCount = (int) Math.min(Integer.MAX_VALUE, maxSize - boxAmmoCount);
         if (needCount <= 0) return false;
 
-        ItemStack taken = slot.safeTake(slotItem.getCount(), needCount, player);
+        int takeCount = Math.min(slotItem.getCount(), needCount);
+        ItemStack taken = slotItem.split(takeCount);
         if (taken.isEmpty()) return false;
 
+        inventory.setItem(slotIndex, slotItem.isEmpty() ? ItemStack.EMPTY : slotItem);
         box.setAmmoCount(ammoBox, boxAmmoCount + taken.getCount());
-        slot.setChanged();
         return true;
     }
 }

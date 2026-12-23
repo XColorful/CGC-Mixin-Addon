@@ -29,7 +29,7 @@ public abstract class CreativeModeInventoryScreenMixin {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null || slot.container != player.getInventory()) return;
         if (IAmmoBoxGetter.fromItemStack(slot.getItem()) == null) return;
-        CgcmNetwork.sendToServer(new AmmoBoxCollectPacket(slotId));
+        CgcmNetwork.sendToServer(new AmmoBoxCollectPacket(slot.getSlotIndex()));
         ci.cancel();
     }
 }

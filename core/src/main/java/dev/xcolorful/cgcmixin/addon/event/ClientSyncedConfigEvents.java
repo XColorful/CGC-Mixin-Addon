@@ -4,6 +4,7 @@ import dev.xcolorful.cgcmixin.addon.CgcmAddon;
 import dev.xcolorful.cgcmixin.addon.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.addon.client.config.ClientSyncedConfig;
+import dev.xcolorful.cgcmixin.addon.client.input.GunSwitchInput;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -22,5 +23,6 @@ public final class ClientSyncedConfigEvents {
     @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         ClientSyncedConfig.resetToSafeDefaults();
+        GunSwitchInput.reset();
     }
 }

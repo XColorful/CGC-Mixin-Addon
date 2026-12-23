@@ -4,11 +4,13 @@ import dev.xcolorful.cgcmixin.addon.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.addon.client.config.ClientSyncedConfig;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
+import java.util.Optional;
 import java.util.function.Supplier;
 
 @PureAiGenerated
@@ -34,7 +36,14 @@ public final class CgcmNetwork {
                 ServerFeatureConfigSyncPacket.class,
                 ServerFeatureConfigSyncPacket::encode,
                 ServerFeatureConfigSyncPacket::decode,
-                ServerFeatureConfigSyncPacket::handle);
+                ServerFeatureConfigSyncPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(nextMessageId++,
+                SwitchGunPacket.class,
+                SwitchGunPacket::encode,
+                SwitchGunPacket::decode,
+                SwitchGunPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     @PureAiGenerated

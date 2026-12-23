@@ -4,7 +4,8 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "cgcmaddon.refmap.json",
   "mixins": [
-    "shooter.LivingShooterShootMixin"
+    "shooter.LivingShooterShootMixin",
+    "shooter.LivingShooterDrawMixin"
   ],
   "injectors": {
     "defaultRequire": 1

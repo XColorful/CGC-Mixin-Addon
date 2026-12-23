@@ -1,7 +1,7 @@
 package dev.xcolorful.cgcmixin.addon.client.config;
 
-import dev.xcolorful.cgcmixin.addon.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
 
 /**
  * 客户端镜像当前连接服务端下发的策略。未收到同步包前保持关闭（fail-closed）。

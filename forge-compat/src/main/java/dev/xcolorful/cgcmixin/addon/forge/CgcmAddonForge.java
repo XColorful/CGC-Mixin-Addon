@@ -1,10 +1,10 @@
 package dev.xcolorful.cgcmixin.addon.forge;
 
 import dev.xcolorful.cgcmixin.addon.CgcmAddon;
-import dev.xcolorful.cgcmixin.addon.config.CgcmClientConfig;
-import dev.xcolorful.cgcmixin.addon.config.CgcmConfig;
+import dev.xcolorful.cgcmixin.addon.client.config.CgcmClientConfig;
+import dev.xcolorful.cgcmixin.addon.core.config.CgcmConfig;
 import dev.xcolorful.cgcmixin.addon.forgeclient.CgcmAddonForgeClient;
-import dev.xcolorful.cgcmixin.addon.network.CgcmNetwork;
+import dev.xcolorful.cgcmixin.addon.core.network.CgcmNetwork;
 import dev.xcolorful.customgun.core.api.common.McSide;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.common.Mod;

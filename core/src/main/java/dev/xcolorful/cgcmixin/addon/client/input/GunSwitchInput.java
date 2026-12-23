@@ -1,9 +1,9 @@
 package dev.xcolorful.cgcmixin.addon.client.input;
 
-import dev.xcolorful.cgcmixin.addon.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.addon.network.CgcmNetwork;
-import dev.xcolorful.cgcmixin.addon.network.SwitchGunPacket;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.addon.core.network.CgcmNetwork;
+import dev.xcolorful.cgcmixin.addon.core.network.SwitchGunPacket;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import net.minecraft.client.Minecraft;

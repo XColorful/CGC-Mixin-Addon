@@ -1,10 +1,10 @@
 package dev.xcolorful.cgcmixin.addon.client.feature.refit;
 
-import dev.xcolorful.cgcmixin.addon.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.addon.feature.refit.RefitExternalCandidate;
-import dev.xcolorful.cgcmixin.addon.network.CgcmNetwork;
-import dev.xcolorful.cgcmixin.addon.network.RefitSourceRefreshRequestPacket;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.addon.core.feature.refit.RefitExternalCandidate;
+import dev.xcolorful.cgcmixin.addon.core.network.CgcmNetwork;
+import dev.xcolorful.cgcmixin.addon.core.network.RefitSourceRefreshRequestPacket;
 import dev.xcolorful.customgun.client.api.gui.screen.refit.IGunRefitScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;

@@ -1,11 +1,11 @@
 package dev.xcolorful.cgcmixin.addon.client.feature.liberatedrefit;
 
-import dev.xcolorful.cgcmixin.addon.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.addon.client.config.ClientSyncedConfig;
-import dev.xcolorful.cgcmixin.addon.feature.liberatedrefit.LiberateAttachmentService;
-import dev.xcolorful.cgcmixin.addon.network.CgcmNetwork;
-import dev.xcolorful.cgcmixin.addon.network.LiberateAttachmentInstallPacket;
+import dev.xcolorful.cgcmixin.addon.core.feature.liberatedrefit.LiberateAttachmentService;
+import dev.xcolorful.cgcmixin.addon.core.network.CgcmNetwork;
+import dev.xcolorful.cgcmixin.addon.core.network.LiberateAttachmentInstallPacket;
 import dev.xcolorful.customgun.client.api.sound.attachment.AttachmentSoundType;
 import dev.xcolorful.customgun.client.sound.SoundPlayManager;
 import dev.xcolorful.customgun.core.api.item.IAttachment;

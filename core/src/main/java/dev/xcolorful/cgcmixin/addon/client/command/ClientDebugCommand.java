@@ -1,10 +1,10 @@
 package dev.xcolorful.cgcmixin.addon.client.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import dev.xcolorful.cgcmixin.addon.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.addon.client.config.ClientSyncedConfig;
-import dev.xcolorful.cgcmixin.addon.config.CgcmClientConfig;
+import dev.xcolorful.cgcmixin.addon.client.config.CgcmClientConfig;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;

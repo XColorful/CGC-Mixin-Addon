@@ -1,8 +1,8 @@
 package dev.xcolorful.cgcmixin.addon.forgeclient;
 
 import dev.xcolorful.cgcmixin.addon.CgcmAddon;
-import dev.xcolorful.cgcmixin.addon.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.addon.client.command.ClientDebugCommand;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;

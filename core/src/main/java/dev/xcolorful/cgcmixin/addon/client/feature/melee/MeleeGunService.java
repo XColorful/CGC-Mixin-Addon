@@ -1,8 +1,8 @@
 package dev.xcolorful.cgcmixin.addon.client.feature.melee;
 
-import dev.xcolorful.cgcmixin.addon.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.addon.config.CgcmClientConfig;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.addon.client.config.CgcmClientConfig;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import net.minecraft.resources.ResourceLocation;

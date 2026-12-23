@@ -1,7 +1,7 @@
 package dev.xcolorful.cgcmixin.addon.client.gui;
 
-import dev.xcolorful.cgcmixin.addon.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.client.api.minecraft.texture.CustomTexture;
 import dev.xcolorful.customgun.client.gui.screen.refit.IStackTooltip;
 import dev.xcolorful.customgun.client.util.ClientGuiUtils;

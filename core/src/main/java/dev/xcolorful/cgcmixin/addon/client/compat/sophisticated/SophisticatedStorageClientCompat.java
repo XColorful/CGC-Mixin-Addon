@@ -1,9 +1,9 @@
 package dev.xcolorful.cgcmixin.addon.client.compat.sophisticated;
 
-import dev.xcolorful.cgcmixin.addon.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.addon.config.CgcmClientConfig;
-import dev.xcolorful.cgcmixin.addon.feature.itemrelation.ItemRelationHelper;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.addon.client.config.CgcmClientConfig;
+import dev.xcolorful.cgcmixin.addon.core.feature.itemrelation.ItemRelationHelper;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;

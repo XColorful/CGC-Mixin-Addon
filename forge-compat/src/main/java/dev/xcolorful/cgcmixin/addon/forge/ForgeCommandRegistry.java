@@ -1,9 +1,9 @@
 package dev.xcolorful.cgcmixin.addon.forge;
 
 import dev.xcolorful.cgcmixin.addon.CgcmAddon;
-import dev.xcolorful.cgcmixin.addon.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.addon.command.AddonDebugCommand;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.addon.core.command.AddonDebugCommand;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;

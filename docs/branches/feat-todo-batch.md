@@ -12,11 +12,31 @@
 - 范围：`TODO.md` 中「可接入 CGC（待办）」的全部 13 项
 - 提交数：13 个（每项功能 1 个 commit）
 - 编译验证：每个 commit 前执行 `JAVA_HOME="E:/Software/Minecraft/JDK/jdk-17" ./gradlew :forge-compat:compileJava --offline`，均为 `BUILD SUCCESSFUL`
-- 运行时验证：**未进行**（未启动客户端/服务端，未实际进入游戏验证）
+- 运行时验证：2026-12-23 用户完成首轮游戏内测试（客户端 + 专用服务端），日志已检查；发现 2 个 Mixin 注入失败并已修复，修复后待重测。已通过的手动项见 `TESTING.md` 中 `[x]`，日志侧验证见下节日志验证记录
 - 新增 AI 标记：`@PureAiGenerated` 231 处、`@NeedHumanReview` 231 处（统计范围 `bd75949..HEAD`）
 - 网络协议：Addon 通道协议号提升至 `"5"`；客户端与服务端必须同时更新模组
 - 推送状态：未 push
 - PR 状态：未创建 PR，等待人工审查与运行测试
+
+## 架构整理与日志验证记录（2026-12-23）
+
+### 架构整理
+
+- `core` 模块按 CGC 结构拆分：通用/服务端/共享代码位于 `dev.xcolorful.cgcmixin.addon.core.*`（`api`、`command`、`compat`、`config`、`event`、`feature`、`network`、`rule`），客户端代码位于 `dev.xcolorful.cgcmixin.addon.client.*`（`command`、`compat`、`config`、`event`、`feature`、`gui`、`input`），根包仅保留 `CgcmAddon`
+- `forge-compat` 通用 Mixin 移至 `dev.xcolorful.cgcmixin.addon.forge.mixin.*`，客户端 Mixin 移至 `dev.xcolorful.cgcmixin.addon.forgeclient.mixin.*`；`cgcmaddon.mixins.json` / `cgcmaddonclient.mixins.json` 的 `package` 已同步更新
+- `ai-generation-convention` skill 已补充上述包结构与 `core.api.annotation` 包名说明
+- 整理后 `:forge-compat:compileJava --offline` 为 `BUILD SUCCESSFUL`
+
+### 日志检查结果（日志由 Agent 检查，对应条目不再列入 TESTING.md）
+
+- 日志位置：客户端 `D:\Temp-File\debug.log`；专用服务端 `E:\Software\Minecraft\1.20.1test\logs\debug.log` / `latest.log`
+- 专用服务端启动：`cgcmaddon-0.0.0-forge-1.20.1.jar` 正常加载，生成/读取 `cgcmaddon-common.toml`，服务端 Mixin 配置注册无异常，无 addon 相关崩溃（日志中的 `tacz:workbench_*` advancement/recipe 错误与 `customgun:null` particle 警告属于旧包资源，与本模组无关）
+- 连接与配置同步：客户端与服务端连接握手正常；服务端日志出现 `[cgcmaddon-debug] cgcmaddon config sync sent to XiaoColorful`、`cgcmaddon status` 输出与 `slide` 标签切换结果，客户端收到配置同步
+- 日志中发现 2 个 Mixin 注入失败（已修复，待重测验证）：
+  1. `cgcmaddonclient.mixins.json:gui.tooltip.ClientAttachmentTooltipMixin`：`@Inject` handler descriptor 不匹配（缺少 `CallbackInfo` 参数），已补 `CallbackInfo ci`（F11）
+  2. `cgcmaddonclient.mixins.json:ammo.LocalShooterShootAmmoMixin`：`@Redirect` handler 的 `static` 修饰符与实例目标不匹配，已改为实例方法（F14）
+- 兼容状态：日志 `status` 显示 `curios=false, sophisticatedBackpacks=false, createStorage=false`，F22/F23/F24 未安装对应模组，相关兼容测试搁置
+- 仍待复测的日志侧项：修复后的 2 个 Mixin 注入成功、所有其余新增 Mixin 无警告、断线 fail-closed 重置、客户端资源索引就绪
 
 ## 提交记录
 
@@ -189,7 +209,7 @@
 
 - [ ] `core` 模块去除平台侧 import（如 `net.minecraftforge.*` 的配置、事件、能力/`IItemHandler`、网络、ModList 等），平台实现迁移到 `forge` / `forgeclient` 适配层或改用 CGC 抽象
 - [ ] 基础设施复用 CGC：网络消息与注册/发送改走 CGC `IMessage` / `INetworkAdapter` / `NetworkHandler` / `SendUtils`，移除 Addon 自建的 `SimpleChannel`、`NetworkRegistry` 与独立协议号
-- [ ] 平台侧代码（含 Mixin）按 CGC 现有平台层布局整理到 `forge` / `forgeclient` 包下，不放在 `core` 或非平台包
+- [x] 平台侧代码（含 Mixin）按 CGC 现有平台层布局整理到 `forge` / `forgeclient` 包下，不放在 `core` 或非平台包（已整理 `forge.mixin` / `forgeclient.mixin`）
 - [ ] 实现时先对照 CGC 已有结构与基础设施（网络、配置、事件/注册、模组兼容检测等），能直接复用或照搬的不要自行另建
 - [ ] 重构完成后重新编译并更新上表相关测试项与测试状态
 
@@ -198,3 +218,4 @@
 - 2026-12-23：建立本分支记录文档，回填 13 个功能提交、待测试项、测试状态与 PR 进度。
 - 2026-12-23：记录用户 review 意见：core 禁止平台侧 import、实现前优先参考/复用 CGC 现有结构与基础设施（含平台层目录与 Mixin 布局）；已同步更新 ai-generation 规范。
 - 2026-12-23：更新 ai-generation 规范（Wiki 维护与同步、游戏测试流程约定）；初始化 `docs/wiki/` 与本地 `.wiki` 仓库（CC-BY-SA-4.0）；新增测试 debug 指令（`/cgcmaddon debug ...` 与 `/cgcmaddonclient debug status`）；新增根目录 `TESTING.md` 主测试清单。
+- 2026-12-23：完成 core/client 与 forge/forgeclient 包结构整理；修复日志发现的两处 Mixin 注入失败；TESTING.md 重写为仅列手动测试项，原测试组改为三级标题，F20/F22/F23/F24 及模组兼容相关项移至末尾搁置；移除协议/启动/Mixin 注入等日志侧项目。

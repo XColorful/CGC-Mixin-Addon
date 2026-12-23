@@ -13,5 +13,6 @@ public class CgcmAddon {
         if (initialized) return;
 
         initialized = true;
+        dev.xcolorful.cgcmixin.addon.core.rule.RuleRegistry.bootstrap();
     }
 }

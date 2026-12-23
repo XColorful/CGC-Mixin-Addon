@@ -5,6 +5,7 @@ TaCZ addon（基线为 TaCZ 1.2.0-hotfix2）功能统计与 CGC 接入评估。
 状态说明：
 
 - **待办**：尚未在 CGC Mixin Addon 实现；CGC 侧具备对应结构，可通过 CGC 公开 API/事件或 Mixin CGC 内部实现接入。
+- **待测试**：已在分支实现，等待人工审查与运行测试；测试项、测试状态与 PR 进度见 `docs/branches/<分支名>.md`（当前：[feat/todo-batch](docs/branches/feat-todo-batch.md)）。
 - **CGC 已内置**：CGC 本体已提供等价功能，无需迁移。
 - **阻塞**：不能直接接到 CGC，已在文档中留下说明，暂不研究适配方式。
 - **不适用**：仅服务于 TaCZ 版本适配，不属于 CGC 迁移范围。
@@ -30,32 +31,32 @@ TaCZ addon（基线为 TaCZ 1.2.0-hotfix2）功能统计与 CGC 接入评估。
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F09 | [liberateAttachment 游戏规则](docs/todo/F09-liberate-attachment.md) | 待办 | 开启后任何枪械可与所有适用配件交互，无视玩家物品栏 |
-| F10 | [改装界面外部配件来源](docs/todo/F10-refit-external-sources.md) | 待办 | 改装界面读取随身精妙背包、附近容器与存储网络配件，直接安装替换 |
-| F11 | [配件 Tooltip 属性差值](docs/todo/F11-attachment-tooltip-detail.md) | 待办 | 主手持枪时，在配件 Tooltip 中显示属性变化差值 |
+| F09 | [liberateAttachment 游戏规则](docs/todo/F09-liberate-attachment.md) | 待测试 | 开启后任何枪械可与所有适用配件交互，无视玩家物品栏 |
+| F10 | [改装界面外部配件来源](docs/todo/F10-refit-external-sources.md) | 待测试 | 改装界面读取随身精妙背包、附近容器与存储网络配件，直接安装替换 |
+| F11 | [配件 Tooltip 属性差值](docs/todo/F11-attachment-tooltip-detail.md) | 待测试 | 主手持枪时，在配件 Tooltip 中显示属性变化差值 |
 | F12 | [配件 Tooltip 支持枪械数量上限](docs/todo/F12-attachment-tooltip-gun-limit.md) | 阻塞 | 限制配件 Tooltip 中显示的支持枪械数量 |
 
 ## 其他玩法
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F13 | [近战枪械](docs/todo/F13-melee-gun.md) | 待办 | 配置指定 GunId 的枪械，开火动作替换为近战 |
-| F14 | [换弹时开火](docs/todo/F14-shoot-while-reload.md) | 待办 | 换弹中仍有可立即发射弹药时，可直接开火并中断换弹 |
-| F15 | [TAB + 滚轮快速切枪](docs/todo/F15-quick-swap-gun.md) | 待办 | 按住可配置按键滚动滚轮，切换物品栏中的其他枪械 |
-| F16 | [取消收枪后摇](docs/todo/F16-fast-swap.md) | 待办 | 取消切枪时的收枪动画与后摇等待 |
+| F13 | [近战枪械](docs/todo/F13-melee-gun.md) | 待测试 | 配置指定 GunId 的枪械，开火动作替换为近战 |
+| F14 | [换弹时开火](docs/todo/F14-shoot-while-reload.md) | 待测试 | 换弹中仍有可立即发射弹药时，可直接开火并中断换弹 |
+| F15 | [TAB + 滚轮快速切枪](docs/todo/F15-quick-swap-gun.md) | 待测试 | 按住可配置按键滚动滚轮，切换物品栏中的其他枪械 |
+| F16 | [取消收枪后摇](docs/todo/F16-fast-swap.md) | 待测试 | 取消切枪时的收枪动画与后摇等待 |
 | F17 | [第三人称瞄准自动切第一人称](docs/todo/F17-aim-camera.md) | CGC 已内置 | 第三人称瞄准时自动切换到第一人称，停止瞄准后恢复（含越肩视角兼容） |
-| F18 | [弹药盒批量收集](docs/todo/F18-ammo-box-collect.md) | 待办 | 物品栏内对弹药盒 SHIFT+右键，批量收集可用弹药 |
-| F19 | [容器界面相关物品高亮](docs/todo/F19-item-relation-highlight.md) | 待办 | 悬停枪械 / 弹药 / 弹药盒 / 配件时，高亮存在使用关系的其他物品 |
-| F20 | [滑铲开火](docs/todo/F20-slide-shoot.md) | 待办 | 实体带有 `slide` 标签时，射击前清零冲刺时间以允许开火 |
+| F18 | [弹药盒批量收集](docs/todo/F18-ammo-box-collect.md) | 待测试 | 物品栏内对弹药盒 SHIFT+右键，批量收集可用弹药 |
+| F19 | [容器界面相关物品高亮](docs/todo/F19-item-relation-highlight.md) | 待测试 | 悬停枪械 / 弹药 / 弹药盒 / 配件时，高亮存在使用关系的其他物品 |
+| F20 | [滑铲开火](docs/todo/F20-slide-shoot.md) | 待测试 | 实体带有 `slide` 标签时，射击前清零冲刺时间以允许开火 |
 | F21 | [moveslikemafuyu 爬行禁用](docs/todo/F21-no-crawl-compat.md) | 阻塞 | 加载 moveslikemafuyu 时取消 TaCZ 的爬行 tick |
 
 ## 弹药来源与模组兼容
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F22 | [精妙系列兼容](docs/todo/F22-sophisticated-compat.md) | 待办 | 精妙背包 / 精妙存储作为弹药来源、取料来源与存储网络来源，参与 HUD 与实际消耗 |
-| F23 | [Create Storage 兼容](docs/todo/F23-createstorage-compat.md) | 待办 | Create Storage 1.2.7 随身背包、胸甲槽与 Curios 背包作为弹药与材料来源 |
-| F24 | [Curios 弹药来源](docs/todo/F24-curios-compat.md) | 待办 | Curios 槽位中的兼容弹药参与检测与消耗 |
+| F22 | [精妙系列兼容](docs/todo/F22-sophisticated-compat.md) | 待测试 | 精妙背包 / 精妙存储作为弹药来源、取料来源与存储网络来源，参与 HUD 与实际消耗 |
+| F23 | [Create Storage 兼容](docs/todo/F23-createstorage-compat.md) | 待测试 | Create Storage 1.2.7 随身背包、胸甲槽与 Curios 背包作为弹药与材料来源 |
+| F24 | [Curios 弹药来源](docs/todo/F24-curios-compat.md) | 待测试 | Curios 槽位中的兼容弹药参与检测与消耗 |
 | F25 | [Beyond Integration 兼容](docs/todo/F25-beyond-compat.md) | 阻塞 | 兼容 Beyond Integration 的联网弹药缓存、HUD 计数、消耗与开火守卫 |
 
 ## 基础设施 / 其他

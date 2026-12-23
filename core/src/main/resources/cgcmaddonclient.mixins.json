@@ -1,9 +1,23 @@
 {
-  "package": "dev.xcolorful.cgcmixin.addon.client.mixin",
+  "package": "dev.xcolorful.cgcmixin.addon.forgeclient.mixin",
   "minVersion": "0.8",
   "compatibilityLevel": "JAVA_17",
   "refmap": "cgcmaddon.refmap.json",
-  "client": [],
+  "client": [
+    "shooter.LocalShooterShootMixin",
+    "shooter.LocalShooterDrawMixin",
+    "renderer.GunItemRendererMixin",
+    "renderer.AnimateGeoItemRendererMixin",
+    "shooter.LocalShooterShootReloadMixin",
+    "gui.InventoryScreenMixin",
+    "gui.CreativeModeInventoryScreenMixin",
+    "shooter.LocalShooterShootMeleeMixin",
+    "gui.AbstractContainerScreenMixin",
+    "gui.tooltip.ClientAttachmentTooltipMixin",
+    "ammo.GunHudBuilderMixin",
+    "ammo.LocalShooterShootAmmoMixin",
+    "gui.GunRefitScreenLiberateMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

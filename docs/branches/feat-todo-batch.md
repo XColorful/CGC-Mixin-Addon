@@ -281,6 +281,7 @@
 - [x] 规则变化后所有在线玩家客户端状态同步（含在改装界面内实时刷新）
 - [x] 开启规则后改装界面显示公共配件索引中的全部兼容候选（按类别过滤、不含 `hideInGame`）
 - [x] 关闭规则时原生安装/卸配件流程不受影响；开启时拒绝原生虚拟槽位安装请求
+- [x] 开启规则后卸配件由 Addon 服务端处理，背包满时掉落、界面刷新（2026-12-23 晚：创造模式满背包可正常掉落）
 ## PR 进度
 
 - [ ] 人工审查新增 `@NeedHumanReview`（231 处）与 `@PureAiGenerated` 代码
@@ -307,3 +308,5 @@
 - 2026-12-23：更新 ai-generation 规范（Wiki 维护与同步、游戏测试流程约定）；初始化 `docs/wiki/` 与本地 `.wiki` 仓库（CC-BY-SA-4.0）；新增测试 debug 指令（`/cgcmaddon debug ...` 与 `/cgcmaddonclient debug status`）；新增根目录 `TESTING.md` 主测试清单。
 - 2026-12-23：完成 core/client 与 forge/forgeclient 包结构整理；修复日志发现的两处 Mixin 注入失败；TESTING.md 重写为仅列手动测试项，原测试组改为三级标题，F20/F22/F23/F24 及模组兼容相关项移至末尾搁置；移除协议/启动/Mixin 注入等日志侧项目。
 - 2026-12-23：按第二轮测试反馈修复弹药盒创造物品栏收集、Tooltip 增减颜色、解放模式满背包退配件；更新测试清单与资产合规说明。
+- 2026-12-23：修复测试目录 jar 无法启动：此前复制的是 `:forge-compat:jar` 的未重混淆产物，运行时 `CgcmNetwork` 报 `NoSuchMethodError: ResourceLocation.tryBuild`；已改为复制 `:forge-compat:reobfJar` 产物（用户手动编译的 181588 字节 jar）并同步更新两个仓库的 ai-generation 规范。
+- 2026-12-23：用户反馈客户端满背包卸配件已可掉落物品；但背包无空间时仍能吸取物品。检查 Addon 源码（core/forge/client/forgeclient）没有任何拾取/吸入逻辑，未篡改原版捡物，暂归为 ItemPhysic 等外部模组问题，不修改代码。

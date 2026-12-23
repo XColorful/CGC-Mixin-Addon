@@ -1,0 +1,25 @@
+package dev.xcolorful.cgcmixin.addon.forge;
+
+import dev.xcolorful.cgcmixin.addon.CgcmAddon;
+import dev.xcolorful.cgcmixin.addon.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.addon.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.addon.command.AddonDebugCommand;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+@PureAiGenerated
+@NeedHumanReview
+@Mod.EventBusSubscriber(modid = CgcmAddon.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+public final class ForgeCommandRegistry {
+
+    private ForgeCommandRegistry() {
+    }
+
+    @PureAiGenerated
+    @NeedHumanReview
+    @SubscribeEvent
+    public static void onServerCommandsRegister(RegisterCommandsEvent event) {
+        AddonDebugCommand.register(event.getDispatcher());
+    }
+}

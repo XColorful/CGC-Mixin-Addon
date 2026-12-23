@@ -2,6 +2,8 @@
 
 > 本文件保存 `feat/todo-batch` 分支的处理记录、待测试项、测试状态与 PR 进度。
 > 后续测试与 PR 进展请直接更新本文件，不要只留在对话记录中。
+> 游戏内测试主清单见根目录 [TESTING.md](../../TESTING.md)（可直接勾选）；本文件的测试项为分支备份记录。
+> Wiki 位于 `docs/wiki/` 并已同步到本地 `../CGC-Mixin-Addon.wiki/`（CC-BY-SA-4.0）。
 
 ## 基本信息
 
@@ -195,3 +197,4 @@
 
 - 2026-12-23：建立本分支记录文档，回填 13 个功能提交、待测试项、测试状态与 PR 进度。
 - 2026-12-23：记录用户 review 意见：core 禁止平台侧 import、实现前优先参考/复用 CGC 现有结构与基础设施（含平台层目录与 Mixin 布局）；已同步更新 ai-generation 规范。
+- 2026-12-23：更新 ai-generation 规范（Wiki 维护与同步、游戏测试流程约定）；初始化 `docs/wiki/` 与本地 `.wiki` 仓库（CC-BY-SA-4.0）；新增测试 debug 指令（`/cgcmaddon debug ...` 与 `/cgcmaddonclient debug status`）；新增根目录 `TESTING.md` 主测试清单。

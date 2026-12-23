@@ -14,6 +14,8 @@ public final class CgcmConfig {
     public static final ForgeConfigSpec COMMON_SPEC;
     public static final ForgeConfigSpec.BooleanValue ENABLE_FAST_SWAP_GUN;
     public static final ForgeConfigSpec.BooleanValue ENABLE_SHOOT_WHILE_RELOADING;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_CONTAINER_READER;
+    public static final ForgeConfigSpec.IntValue CONTAINER_SCAN_RADIUS;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -33,6 +35,20 @@ public final class CgcmConfig {
                 )
                 .define("enableShootWhileReloading", true);
 
+        ENABLE_CONTAINER_READER = builder
+                .comment(
+                        "Allow the refit screen to read attachments from nearby containers.",
+                        "Turning this off does not disable carried backpacks."
+                )
+                .define("enableContainerReader", true);
+
+        CONTAINER_SCAN_RADIUS = builder
+                .comment(
+                        "Horizontal radius around the player for nearby container scanning.",
+                        "Only loaded positions from Y-1 through Y+1 are inspected."
+                )
+                .defineInRange("containerScanRadius", 3, 0, 16);
+
         builder.pop();
         COMMON_SPEC = builder.build();
     }
@@ -44,6 +60,18 @@ public final class CgcmConfig {
     @NeedHumanReview
     public static boolean enableFastSwapGun() {
         return ENABLE_FAST_SWAP_GUN.get();
+    }
+
+    @PureAiGenerated
+    @NeedHumanReview
+    public static boolean enableContainerReader() {
+        return ENABLE_CONTAINER_READER.get();
+    }
+
+    @PureAiGenerated
+    @NeedHumanReview
+    public static int containerScanRadius() {
+        return CONTAINER_SCAN_RADIUS.get();
     }
 
     @PureAiGenerated

@@ -17,7 +17,7 @@ import java.util.function.Supplier;
 @NeedHumanReview
 public final class CgcmNetwork {
 
-    private static final String PROTOCOL = "4";
+    private static final String PROTOCOL = "5";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             java.util.Objects.requireNonNull(net.minecraft.resources.ResourceLocation.tryBuild("cgcmaddon", "sync_data")),
             () -> PROTOCOL,
@@ -61,6 +61,24 @@ public final class CgcmNetwork {
                 LiberateAttachmentInstallPacket::encode,
                 LiberateAttachmentInstallPacket::decode,
                 LiberateAttachmentInstallPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(nextMessageId++,
+                RefitSourceRefreshRequestPacket.class,
+                RefitSourceRefreshRequestPacket::encode,
+                RefitSourceRefreshRequestPacket::decode,
+                RefitSourceRefreshRequestPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(nextMessageId++,
+                RefitSourceSnapshotPacket.class,
+                RefitSourceSnapshotPacket::encode,
+                RefitSourceSnapshotPacket::decode,
+                RefitSourceSnapshotPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(nextMessageId++,
+                RefitExternalInstallPacket.class,
+                RefitExternalInstallPacket::encode,
+                RefitExternalInstallPacket::decode,
+                RefitExternalInstallPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 

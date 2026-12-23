@@ -16,7 +16,7 @@
 - 新增 AI 标记：`@PureAiGenerated` 231 处、`@NeedHumanReview` 231 处（统计范围 `bd75949..HEAD`）
 - 网络协议：Addon 通道协议号提升至 `"5"`；客户端与服务端必须同时更新模组
 - 推送状态：已推送 `feat/todo-batch` 至 origin
-- PR 状态：已创建 PR https://github.com/XColorful/CGC-Mixin-Addon/pull/1（目标分支 `core1.20.1`）
+- PR 状态：已合并 https://github.com/XColorful/CGC-Mixin-Addon/pull/1（合并提交 `c161bdd`，已合入 `core1.20.1`）
 
 ## 架构整理与日志验证记录（2026-12-23）
 
@@ -295,7 +295,7 @@
 - [ ] 修复测试发现的问题并重新编译验证
 - [x] `git push` 当前分支
 - [x] 创建 PR，目标分支 `core1.20.1`，PR 链接：https://github.com/XColorful/CGC-Mixin-Addon/pull/1
-- [ ] PR 合并状态：待合并
+- [x] PR 合并状态：已合并（`c161bdd`）
 
 ## 审查反馈与待修改项
 

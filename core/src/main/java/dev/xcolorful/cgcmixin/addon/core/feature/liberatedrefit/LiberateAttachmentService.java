@@ -115,9 +115,7 @@ public final class LiberateAttachmentService {
         ItemStack oldAttachment = iGun.getAttachment(gunItem, category);
         if (!iGun.installAttachment(gunItem, candidate)) return;
 
-        if (!oldAttachment.isEmpty() && !inventory.add(oldAttachment)) {
-            player.drop(oldAttachment, false);
-        }
+        returnAttachmentOrDrop(player, inventory, oldAttachment);
         if (category == AttachmentCategory.MAGAZINE) {
             iGun.unloadAmmo(player, gunItem);
         }
@@ -161,9 +159,7 @@ public final class LiberateAttachmentService {
         if (!iGun.installAttachment(gunItem, attachmentItem)) return;
         inventory.setItem(attachmentSlotIndex, ItemStack.EMPTY);
 
-        if (!oldAttachment.isEmpty() && !inventory.add(oldAttachment)) {
-            player.drop(oldAttachment, false);
-        }
+        returnAttachmentOrDrop(player, inventory, oldAttachment);
         if (attachmentCategory == AttachmentCategory.MAGAZINE) {
             iGun.unloadAmmo(player, gunItem);
         }
@@ -193,9 +189,7 @@ public final class LiberateAttachmentService {
         ItemStack attachmentItem = iGun.getAttachment(gunItem, category);
         if (attachmentItem.isEmpty()) return;
 
-        if (!inventory.add(attachmentItem)) {
-            player.drop(attachmentItem, false);
-        }
+        returnAttachmentOrDrop(player, inventory, attachmentItem);
         iGun.removeAttachment(gunItem, category);
 
         if (category == AttachmentCategory.MAGAZINE) {
@@ -204,5 +198,13 @@ public final class LiberateAttachmentService {
         ShooterGunModifierManager.postChangeEvent(player, gunItem);
         player.inventoryMenu.broadcastChanges();
         SendUtils.sendMessageToPlayer(player, new S2CMessageShooterRefit_refresh());
+    }
+
+    private static void returnAttachmentOrDrop(ServerPlayer player, Inventory inventory, ItemStack attachment) {
+        if (attachment.isEmpty()) return;
+        // 创造模式下 Inventory#add 会在满背包时静默丢弃溢出物品并返回 true，先判空位再添加
+        if (inventory.getFreeSlot() == -1 || !inventory.add(attachment)) {
+            player.drop(attachment, false);
+        }
     }
 }

@@ -48,6 +48,8 @@
 - 以上修复仅通过编译，待下一轮游戏内复测
 - 2026-12-23 晚复测反馈：生存模式弹药盒 SHIFT + 右键通过；创造模式失败，原因是创造物品栏槽位的 `Slot.index` 不可靠且服务端按菜单槽位查找，改为客户端发送 `slot.getSlotIndex()`（创造物品栏 SlotWrapper 已代理到目标槽位）、服务端按 `Inventory` 索引收集；存入音效改为 `ServerPlayer#playNotifySound`（原 `playSound` 因排除自身而听不到，使用原版 `SoundEvents.BUNDLE_INSERT`，不新增资产）
 - 2026-12-23 晚：按用户要求把根 `TESTING.md` 中所有已勾选 `[x]` 项移出，只保留待测试项；已测试状态保存在本节与上方“已测试通过项”
+- 2026-12-23 晚复测反馈：解放模式满背包退配件仍未掉落（无掉落物）。原因是创造模式下 `Inventory#add` 对满背包溢出会静默清空物品并返回 true，`!inventory.add` 分支不会触发掉落；已改为先检查 `getFreeSlot()`，满时直接 `player.drop`，并同步修复解放安装替换与 F10 外部来源替换的旧配件返还路径
+- 2026-12-23 晚：两个仓库 `ai-generation-convention` 补充规则：根 `TESTING.md` 中已勾选通过的条目需移出并归档到分支文档，根清单只保留未测试项
 
 ## 提交记录
 

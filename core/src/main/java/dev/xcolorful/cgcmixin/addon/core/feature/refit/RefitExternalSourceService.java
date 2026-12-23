@@ -350,7 +350,8 @@ public final class RefitExternalSourceService {
 
         if (!oldAttachment.isEmpty()) {
             Inventory inventory = player.getInventory();
-            if (!inventory.add(oldAttachment)) {
+            // 创造模式下 Inventory#add 会在满背包时静默丢弃溢出物品并返回 true，先判空位再添加
+            if (inventory.getFreeSlot() == -1 || !inventory.add(oldAttachment)) {
                 player.drop(oldAttachment, false);
             }
         }

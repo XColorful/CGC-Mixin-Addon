@@ -10,6 +10,7 @@
     "renderer.AnimateGeoItemRendererMixin",
     "shooter.LocalShooterShootReloadMixin",
     "gui.InventoryScreenMixin",
+    "gui.CreativeModeInventoryScreenMixin",
     "shooter.LocalShooterShootMeleeMixin",
     "gui.AbstractContainerScreenMixin",
     "gui.tooltip.ClientAttachmentTooltipMixin",

@@ -47,6 +47,9 @@ public final class AmmoBoxCollectService {
         if (collected) {
             ammoBoxSlot.setChanged();
             player.inventoryMenu.broadcastChanges();
+            if (player.containerMenu != player.inventoryMenu) {
+                player.containerMenu.broadcastChanges();
+            }
             player.playSound(SoundEvents.BUNDLE_INSERT, 0.8F,
                     0.8F + player.level().getRandom().nextFloat() * 0.4F);
         }

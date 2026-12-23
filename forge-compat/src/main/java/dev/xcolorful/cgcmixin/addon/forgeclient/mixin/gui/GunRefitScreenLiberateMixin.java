@@ -14,6 +14,7 @@ import dev.xcolorful.customgun.client.api.minecraft.texture.CustomTexture;
 import dev.xcolorful.customgun.client.api.sound.attachment.AttachmentSoundType;
 import dev.xcolorful.customgun.client.gui.screen.GunRefitScreen;
 import dev.xcolorful.customgun.client.gui.screen.NoBackgroundScreen;
+import dev.xcolorful.customgun.client.gui.screen.refit.AttachmentCategorySlot;
 import dev.xcolorful.customgun.client.gui.screen.refit.InventoryAttachmentSlot;
 import dev.xcolorful.customgun.client.gui.screen.refit.RefitTurnPageButton;
 import dev.xcolorful.customgun.client.gui.screen.refit.RefitUnloadButton;
@@ -23,6 +24,7 @@ import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.attachment.AttachmentCategory;
 import dev.xcolorful.customgun.core.api.item.attachment.IAttachmentGetter;
 import dev.xcolorful.customgun.core.network.message.shooter.C2SMessageShooterRefit_install;
+import dev.xcolorful.customgun.core.network.message.shooter.C2SMessageShooterRefit_unload;
 import dev.xcolorful.customgun.core.util.InventoryUtils;
 import dev.xcolorful.customgun.core.util.SendUtils;
 import net.minecraft.client.player.LocalPlayer;
@@ -48,6 +50,22 @@ public abstract class GunRefitScreenLiberateMixin extends NoBackgroundScreen {
 
     protected GunRefitScreenLiberateMixin() {
         super(Component.empty());
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Inject(method = "_onUnloadButtonPress", at = @At("HEAD"), cancellable = true)
+    private void cgcmaddon$allowUnloadWhenInventoryFull(LocalPlayer localPlayer, Inventory inventory,
+                                                        AttachmentCategorySlot button, CallbackInfo ci) {
+        if (!LiberatedRefitClientService.isLiberated()) return;
+        ItemStack attachmentItem = button.getAttachmentItem();
+        if (attachmentItem.isEmpty()) return;
+
+        SoundPlayManager.get().playerRefitSound(attachmentItem, localPlayer, AttachmentSoundType.UNINSTALL_SOUND);
+        int selectSlot = InventoryUtils.getSelectedSlot(inventory);
+        SendUtils.sendMessageToServer(new C2SMessageShooterRefit_unload(selectSlot,
+                RefitScreenTransformState.get().getCurrentTransformType()));
+        ci.cancel();
     }
 
     @NeedHumanReview

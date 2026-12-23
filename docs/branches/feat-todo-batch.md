@@ -38,6 +38,15 @@
 - 兼容状态：日志 `status` 显示 `curios=false, sophisticatedBackpacks=false, createStorage=false`，F22/F23/F24 未安装对应模组，相关兼容测试搁置
 - 仍待复测的日志侧项：修复后的 2 个 Mixin 注入成功、所有其余新增 Mixin 无警告、断线 fail-closed 重置、客户端资源索引就绪
 
+### 第二轮测试反馈与修复（2026-12-23 晚）
+
+- 弹药盒 SHIFT + 右键在创造模式物品栏无效：补充 `CreativeModeInventoryScreenMixin`（仅拦截玩家物品栏槽位，创造物品标签槽位不参与），并保留生存 `InventoryScreenMixin`；`AmmoBoxCollectService` 同步当前菜单
+- 配件 Tooltip 属性差值全部显示灰色：`AttachmentTooltipDiffService` 原本对整行应用 `GRAY` 样式，现改为属性名灰色、数值按增减分别使用绿色 `#55FF55` / 红色 `#FF5555`
+- 解放模式退配件背包满时客户端阻止发送：`GunRefitScreenLiberateMixin` 拦截 `_onUnloadButtonPress`，在解放模式下跳过 `getFreeSlot() == -1` 直接发送卸配件消息，由服务端 `handleNativeUnload` 掉落配件
+- 测试清单：移除无法手动复现的“服务端关闭保持原版收枪”等仅配置翻转项；日志已验证的配置同步项勾选；补偿 TACZ 官包整数属性示例（`oem_barrel_cannon` 的 `rpm.addend=-115`、`ammo_mod_he`/`ammo_mod_fmj`）
+- 资产审计：两个仓库均未包含 `.ogg`/`.wav`/贴图/模型等原项目资产，仅有项目作者自制的 `logo.png`（非原项目美术资产），后续不引入新的美术或音效资产；README 与 ai-generation skill 补充“不包含原美术、音效等资产”约束
+- 以上修复仅通过编译，待下一轮游戏内复测
+
 ## 提交记录
 
 | 顺序 | commit | 编号 | 功能 | 主要新增/修改 |
@@ -219,3 +228,4 @@
 - 2026-12-23：记录用户 review 意见：core 禁止平台侧 import、实现前优先参考/复用 CGC 现有结构与基础设施（含平台层目录与 Mixin 布局）；已同步更新 ai-generation 规范。
 - 2026-12-23：更新 ai-generation 规范（Wiki 维护与同步、游戏测试流程约定）；初始化 `docs/wiki/` 与本地 `.wiki` 仓库（CC-BY-SA-4.0）；新增测试 debug 指令（`/cgcmaddon debug ...` 与 `/cgcmaddonclient debug status`）；新增根目录 `TESTING.md` 主测试清单。
 - 2026-12-23：完成 core/client 与 forge/forgeclient 包结构整理；修复日志发现的两处 Mixin 注入失败；TESTING.md 重写为仅列手动测试项，原测试组改为三级标题，F20/F22/F23/F24 及模组兼容相关项移至末尾搁置；移除协议/启动/Mixin 注入等日志侧项目。
+- 2026-12-23：按第二轮测试反馈修复弹药盒创造物品栏收集、Tooltip 增减颜色、解放模式满背包退配件；更新测试清单与资产合规说明。

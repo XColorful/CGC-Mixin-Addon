@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.1
+> wiki 版本：`0.0.0`.2
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -18,7 +18,7 @@
 | F14 | 换弹时开火 | 换弹中仍有可立即发射弹药时，开火中断换弹并立即射击 |
 | F15 | TAB + 滚轮快速切枪 | 按住可配置按键时滚动滚轮，在物品栏中的枪械之间切换 |
 | F16 | 取消收枪后摇 | 服务端与客户端均开启 `enableFastSwapGun` 时跳过收枪动画与延迟 |
-| F18 | 弹药盒批量收集 | 物品栏界面对弹药盒 SHIFT + 右键批量收集背包内匹配弹药；支持无限供弹与容量随等级/配置扩容 |
+| F18 | 弹药盒批量收集 | 生存或创造模式物品栏界面对弹药盒 SHIFT + 右键批量收集背包内匹配弹药；支持无限供弹与容量随等级/配置扩容 |
 | F19 | 容器界面相关物品高亮 | 悬停枪械、弹药、弹药盒或配件时高亮存在使用关系的物品；精妙系列界面走独立配置 |
 | F20 | 滑铲开火 | 实体带有 `slide` 标签时，射击前清零疾跑时间以允许开火 |
 | F22 | 精妙系列兼容 | 需安装 Sophisticated Backpacks；其背包作为弹药来源、改装界面来源，并同步 HUD 备弹 |
@@ -31,7 +31,7 @@
 - 第三方模组未安装或 API 结构不符时仅禁用对应兼容，不影响其他功能
 
 # English
-> wiki version: `0.0.0`.1
+> wiki version: `0.0.0`.2
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
@@ -48,7 +48,7 @@ See [Common config](https://github.com/XColorful/CGC-Mixin-Addon/wiki/Common-con
 | F14 | Shoot while reloading | Shooting interrupts a tactical reload when the gun still has immediately fireable ammunition |
 | F15 | TAB + scroll wheel quick gun switch | Hold the configurable key and scroll the wheel to switch between guns in the inventory |
 | F16 | Fast swap | Skip the put-away animation and delay when both server and client enable `enableFastSwapGun` |
-| F18 | Ammo box batch collection | SHIFT + right-click an ammo box in the inventory screen to collect matching ammo from the inventory; supports infinite feed and capacity scaling by box level/config |
+| F18 | Ammo box batch collection | SHIFT + right-click an ammo box in the survival or creative inventory screen to collect matching ammo from the inventory; supports infinite feed and capacity scaling by box level/config |
 | F19 | Container item relation highlight | Highlight related items while hovering guns, ammo, ammo boxes or attachments; Sophisticated screens use a separate option |
 | F20 | Slide shooting | Entities with the `slide` tag have their sprint time cleared before firing |
 | F22 | Sophisticated compatibility | Requires Sophisticated Backpacks; backpack ammo counts toward HUD reserve and can be consumed, and backpacks are external refit sources |

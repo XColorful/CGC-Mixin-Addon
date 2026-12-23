@@ -27,6 +27,8 @@ import dev.xcolorful.customgun.core.resource.instance.data.GunIndexInstance;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -156,9 +158,11 @@ public final class AttachmentTooltipDiffService {
             if (formatted == null) continue;
 
             int color = delta > 0 ? 0x55FF55 : 0xFF5555;
-            MutableComponent line = Component.translatable("tooltip.cgcmaddon.attachment." + stat.key())
-                    .append(Component.literal(" " + formatted))
-                    .withStyle(ChatFormatting.GRAY);
+            MutableComponent line = Component.empty()
+                    .append(Component.translatable("tooltip.cgcmaddon.attachment." + stat.key())
+                            .withStyle(ChatFormatting.GRAY))
+                    .append(Component.literal(" " + formatted)
+                            .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(color))));
             lines.add(new DiffLine(line, color));
         }
         return lines;

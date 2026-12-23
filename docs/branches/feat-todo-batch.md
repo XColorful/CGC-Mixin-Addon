@@ -15,8 +15,8 @@
 - 运行时验证：2026-12-23 用户完成首轮游戏内测试（客户端 + 专用服务端），日志已检查；发现 2 个 Mixin 注入失败并已修复，修复后待重测。已通过的手动项见 `TESTING.md` 中 `[x]`，日志侧验证见下节日志验证记录
 - 新增 AI 标记：`@PureAiGenerated` 231 处、`@NeedHumanReview` 231 处（统计范围 `bd75949..HEAD`）
 - 网络协议：Addon 通道协议号提升至 `"5"`；客户端与服务端必须同时更新模组
-- 推送状态：未 push
-- PR 状态：未创建 PR，等待人工审查与运行测试
+- 推送状态：已推送 `feat/todo-batch` 至 origin
+- PR 状态：已创建 PR https://github.com/XColorful/CGC-Mixin-Addon/pull/1（目标分支 `core1.20.1`）
 
 ## 架构整理与日志验证记录（2026-12-23）
 
@@ -293,9 +293,9 @@
 - [ ] 人工审查新增 `@NeedHumanReview`（231 处）与 `@PureAiGenerated` 代码
 - [ ] 完成上表运行时测试并回填测试状态/失败现象
 - [ ] 修复测试发现的问题并重新编译验证
-- [ ] `git push` 当前分支（需用户明确批准）
-- [ ] 创建 PR，目标分支 `core1.20.1`，PR 链接：待补充
-- [ ] PR 合并状态：待创建
+- [x] `git push` 当前分支
+- [x] 创建 PR，目标分支 `core1.20.1`，PR 链接：https://github.com/XColorful/CGC-Mixin-Addon/pull/1
+- [ ] PR 合并状态：待合并
 
 ## 审查反馈与待修改项
 

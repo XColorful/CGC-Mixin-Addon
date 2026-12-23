@@ -12,7 +12,9 @@
     "gui.InventoryScreenMixin",
     "shooter.LocalShooterShootMeleeMixin",
     "gui.AbstractContainerScreenMixin",
-    "gui.tooltip.ClientAttachmentTooltipMixin"
+    "gui.tooltip.ClientAttachmentTooltipMixin",
+    "ammo.GunHudBuilderMixin",
+    "ammo.LocalShooterShootAmmoMixin"
   ],
   "injectors": {
     "defaultRequire": 1

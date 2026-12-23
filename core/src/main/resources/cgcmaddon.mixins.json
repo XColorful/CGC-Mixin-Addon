@@ -6,7 +6,10 @@
   "mixins": [
     "shooter.LivingShooterShootMixin",
     "shooter.LivingShooterDrawMixin",
-    "shooter.LivingShooterShootReloadMixin"
+    "shooter.LivingShooterShootReloadMixin",
+    "ammo.DefaultGunActionMixin",
+    "ammo.DefaultGunAttackMixin",
+    "ammo.DefaultGunFireMixin"
   ],
   "injectors": {
     "defaultRequire": 1

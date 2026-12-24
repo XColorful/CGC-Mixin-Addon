@@ -6,6 +6,7 @@
 ## 基本信息
 
 - 分支：`fix/mixin-config-audit`（基于 `core1.20.1` 最新 `bd47a88 docs: clarify agent commit rule in ai-generation skill`）
+- PR：https://github.com/XColorful/CGC-Mixin-Addon/pull/2（已合并）
 - 基线：`core1.20.1`（`bd47a88`）；CGC 参考 `core1.20.1`（`f0991ebbb`）；同类修复参考 `CGC-Mixin-Mesh` 的 `fix/mixin-config-audit`（`8f5e76c`）
 - 范围：Mixin 放置与 Mixin 配置审计修复、`TODO.md` 只读核对
 - 运行时验证：**未执行**（仅编译与 jar 内容校验）

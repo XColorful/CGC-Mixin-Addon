@@ -59,6 +59,37 @@
 - 资源变更：仅修改 `core/src/main/resources/assets/cgcmaddon/lang/{en_us,zh_cn}.json` 的键名；未新增贴图/模型/音频资源。
 - 新增 AI 标记统计（相对 `HEAD` 的新增行）：`@PureAiGenerated` +209 处，`@NeedHumanReview` +208 处（`CgcmAddon` 原类注解已存在 `NeedHumanReview`，仅补 `PureAiGenerated`）；当前源码合计各 413 处。
 
+## 同类问题复查：目录结构与注册方式（2026-12-24）
+
+> 依据：用户在其他仓库的 `review: Inspect simple directory structure issue` 提交（GunLib `edcfdc8`、Overrider `a2cca72`、Tweaks `38db899`），对照 `CGC-Tactical-Addon` 与 CGC `core1.20.1` 结构自查 `forge-compat/src/main/java` 与 `core/src/main/java`。
+
+### 目录结构
+
+- `forge` / `forgeclient` 根层仅保留模组主类 `forge/CgcmAddonForge` 与 `forgeclient/CgcmAddonForgeClient`，无其他散落类；平台适配类均在子包中：
+  - `forge/init`：`ForgeCommandRegistry`、`ForgeCommonSetup`、`ForgeModConfigEvent`、`ForgeServerEvent`
+  - `forge/compat`：`ForgeCompatBootstrap`、`ForgeItemHandlerCapability` 与 `createstorage` / `curios` / `refit` / `sophisticated` 各 backend/inner
+  - `forgeclient/init`：`ForgeClientCommandRegistry`、`ForgeClientCompatBootstrap`、`ForgeClientEvent`、`ForgeClientKeyMappingRegistry`、`ForgeClientModEvent`
+  - `forgeclient/compat/sophisticated`：Sophisticated Storage 客户端 backend/inner
+- `core` 侧结构与既有约定一致：根包仅 `CgcmAddon`，共享逻辑在 `core.*`，客户端在 `client.*`；`core.mixin` 与 `client.mixin` 均登记于 core mixin 配置，`forge`/`forgeclient` 两侧 mixin 配置为空数组且无未登记平台 Mixin。
+- 结论：无目录结构残留问题，未移动任何类。
+
+### 注册方式
+
+- 平台事件/配置/按键/指令全部为装饰器注册（`@Mod.EventBusSubscriber` + `@SubscribeEvent`），未在模组主类中逐个手动注册监听器：
+  - `ForgeCommandRegistry`（`RegisterCommandsEvent`）、`ForgeClientCommandRegistry`（`RegisterClientCommandsEvent`）
+  - `ForgeClientKeyMappingRegistry`（`RegisterKeyMappingsEvent`，与 Tactical Addon `ForgeClientKeyMappingRegistry` 一致）
+  - `ForgeModConfigEvent`（`ModConfigEvent.Loading/Reloading`，按 CGC 模式校验 `modId` 与逻辑侧后转发）
+  - `ForgeServerEvent`（玩家登录/换维度/重生/登出）、`ForgeClientEvent`（容器前景渲染）、`ForgeClientModEvent`（客户端登出）
+  - `ForgeCommonSetup`（`FMLCommonSetupEvent` 仅 `enqueueWork` 转发 core `CommonSetup#onCommonSetup`）
+- 网络消息与游戏规则由 core `CommonSetup#onCommonSetup` 统一负责，平台侧仅转发，无重复注册；服务端/客户端配置由 core `CgcmConfig` / `CgcmClientConfig` 经 `CustomGun.getModConfigSpecBuilder()` 构建并 `buildAndRegister`，由 `CgcmAddon.init` / `client.CgcmAddon.init` 调用，与 CGC `ModConfig`/`ClientModConfig` 一致。
+- 事件处理器与兼容 backend 的接线沿用 CGC/Tactical 既有结构：`CoreEventHandlers`/`ClientEventHandlers` 在 core init 注册，`ForgeCompatBootstrap` / `ForgeClientCompatBootstrap` 在平台主类初始化时注入 backend。
+- 结论：注册方式已符合要求，无需修改；`@NeedHumanReview(todo = ...)` 在 Java 源码中为 `0` 处，未新增 AI 注解或资源文件。
+
+### 复查验证
+
+- 构建：`JAVA_HOME="E:/Software/Minecraft/JDK/jdk-17" JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8" ./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline` 退出码 `0`，`BUILD SUCCESSFUL`。
+- 静态检查：core 平台/兼容模组 import 为 `0`；Java 源码 `@NeedHumanReview(todo` 为 `0`；无新增资源文件。
+
 ## 未验证项
 
 - 未启动游戏客户端/专用服务端实机验证：网络握手（`ForgeNetworkAdapter`/`NetworkHandler`）、配置加载与重载、命令根别名、键位注册与 TAB+滚轮切枪、Sophisticated Storage 高亮、外部配件安装、三种外部弹药来源的扣除/写回。

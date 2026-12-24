@@ -6,6 +6,7 @@
 ## 基本信息
 
 - 分支：`fix/review-infrastructure`
+- PR：https://github.com/XColorful/CGC-Mixin-Addon/pull/3（待审查）
 - 基线：`core1.20.1`（`4b9d317 review: Inspect cross-version infrastructure usage`）
 - 参考：`D:\Github\CGC-Tactical-Addon`、`D:\Github\Custom-Gun-Continued`（`core1.20.1`）、`.claude/skills/ai-generation-convention/SKILL.md`、CGC `resource-location-usage-convention`
 - 范围：24 项 review todo、同类全局问题清理、基础设施收口

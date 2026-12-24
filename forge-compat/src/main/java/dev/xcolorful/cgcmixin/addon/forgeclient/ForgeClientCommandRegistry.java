@@ -9,7 +9,7 @@ import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@NeedHumanReview
+@NeedHumanReview(todo = "跟ForgeCommandRegistry一样")
 @PureAiGenerated
 @Mod.EventBusSubscriber(value = Dist.CLIENT, modid = CgcmAddon.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class ForgeClientCommandRegistry {

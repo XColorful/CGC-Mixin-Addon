@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@NeedHumanReview
+@NeedHumanReview(todo = "构造跟CGC一样的SendUtils，参考CGC Tactical Addon")
 @PureAiGenerated
 @Mixin(InventoryScreen.class)
 public abstract class InventoryScreenMixin {

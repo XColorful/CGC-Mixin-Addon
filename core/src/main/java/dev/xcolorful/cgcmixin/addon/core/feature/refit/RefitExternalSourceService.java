@@ -44,7 +44,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * 改装界面外部配件来源（随身精妙背包 / Create Storage 背包 / 附近通用容器）的服务端解析与安装。
  */
-@NeedHumanReview
+@NeedHumanReview(todo = "IItemHandler在CGC有IInventoryCapability封装，全部改用这个封装（不引入forge import）")
 @PureAiGenerated
 public final class RefitExternalSourceService {
 

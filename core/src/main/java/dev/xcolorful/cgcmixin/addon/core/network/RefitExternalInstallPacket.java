@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 /**
  * 客户端按来源定位器请求从外部来源安装配件。
  */
-@NeedHumanReview
+@NeedHumanReview(todo = "所有NetworkUtils封装的都要用NetworkUtils，比如RL")
 @PureAiGenerated
 public final class RefitExternalInstallPacket {
 

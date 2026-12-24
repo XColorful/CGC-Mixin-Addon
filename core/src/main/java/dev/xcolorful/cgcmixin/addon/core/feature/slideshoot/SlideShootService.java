@@ -9,7 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 /**
  * 滑铲开火：带有 {@code slide} 计分板标签的射手在射击前清零疾跑时间，跳过“疾跑中禁射”判定。
  */
-@NeedHumanReview
+@NeedHumanReview(todo = "所有tag都要提到api包下，并且不能直接裸core.api.xxxTag")
 @PureAiGenerated
 public final class SlideShootService {
 

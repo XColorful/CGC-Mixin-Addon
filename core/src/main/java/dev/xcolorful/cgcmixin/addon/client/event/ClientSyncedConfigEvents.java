@@ -12,7 +12,7 @@ import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@NeedHumanReview
+@NeedHumanReview(todo = "用跟ForgeClientModEvent一样的方式挂在，不要直接在core")
 @PureAiGenerated
 @Mod.EventBusSubscriber(modid = CgcmAddon.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class ClientSyncedConfigEvents {

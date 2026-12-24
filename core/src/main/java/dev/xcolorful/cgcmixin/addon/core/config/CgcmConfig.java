@@ -7,7 +7,7 @@ import net.minecraftforge.common.ForgeConfigSpec;
 /**
  * 服务端权威的游戏规则配置。
  */
-@NeedHumanReview
+@NeedHumanReview(todo = "改成跟CGC相同的config添加方式，可参考CGC Tactical Addon")
 @PureAiGenerated
 public final class CgcmConfig {
 

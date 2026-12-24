@@ -13,7 +13,8 @@ import java.util.function.Supplier;
 /**
  * 快速切枪请求：服务端将目标槽位与当前选中槽位交换，不改变选中槽位。
  */
-@NeedHumanReview
+@NeedHumanReview(todo = {"简单的可以改record，并且网络包用CGC的IMessage",
+        "模组内所有的inventory.selected都要改成CGC封装的InventoryUtils#getSelectedSlot"})
 @PureAiGenerated
 public final class SwitchGunPacket {
 

@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * 物品使用关系判定：枪械 ↔ 适用配件 / 匹配弹药 / 匹配弹药盒。
  */
-@NeedHumanReview
+@NeedHumanReview(todo = {"所有的IAmmoBoxGetter.fromItemStack或者IGunGetter，前面都得加@Nullable，这是标准起手", "gunStack这种命名方式全部改为gunItem, ammoItem等"})
 @PureAiGenerated
 public final class ItemRelationHelper {
 

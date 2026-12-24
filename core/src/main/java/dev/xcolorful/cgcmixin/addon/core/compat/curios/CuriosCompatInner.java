@@ -14,7 +14,7 @@ import java.util.function.Predicate;
 /**
  * 唯一直接链接 Curios 5.x API 的类，仅遍历装备槽位（不含外观槽位）。
  */
-@NeedHumanReview
+@NeedHumanReview(todo = "所有CGC没封装的forge类要么在forge侧挂监听/调用，core不留forge import，要么整个实现都放forge")
 @PureAiGenerated
 final class CuriosCompatInner {
 

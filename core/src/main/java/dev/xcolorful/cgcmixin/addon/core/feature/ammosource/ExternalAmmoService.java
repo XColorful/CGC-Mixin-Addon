@@ -21,7 +21,7 @@ import java.util.List;
  * 外部弹药来源统一查询与消耗入口。
  * 优先级：精妙系列 -> Create Storage -> Curios。
  */
-@NeedHumanReview
+@NeedHumanReview(todo = "所有LOGGER都统一从模组主类拿")
 @PureAiGenerated
 public final class ExternalAmmoService {
 

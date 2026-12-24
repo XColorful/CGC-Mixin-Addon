@@ -9,7 +9,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.server.ServerLifecycleHooks;
 
-@NeedHumanReview
+@NeedHumanReview(todo = "跟CGC的ForgeClientModConfigEvent一样实现")
 @PureAiGenerated
 @Mod.EventBusSubscriber(modid = CgcmAddon.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ServerConfigSyncEvents {

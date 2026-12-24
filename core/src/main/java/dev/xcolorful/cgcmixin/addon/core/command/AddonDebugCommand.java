@@ -30,7 +30,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
-    @NeedHumanReview
+    @NeedHumanReview(todo = "所有指令都改用CGC封装的dev.xcolorful.customgun.core.api.minecraft.command")
     @PureAiGenerated
 public final class AddonDebugCommand {
 

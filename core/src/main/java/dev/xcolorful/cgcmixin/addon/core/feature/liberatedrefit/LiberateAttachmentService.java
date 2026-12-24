@@ -34,7 +34,7 @@ import java.util.Set;
 /**
  * liberateAttachment 游戏规则服务端逻辑：解放目录构建、配件 ID 安装请求与原生改装/卸消息处理。
  */
-@NeedHumanReview
+@NeedHumanReview(todo = "模组所有ResourceLocation都得用var，这是RL使用规范")
 @PureAiGenerated
 public final class LiberateAttachmentService {
 

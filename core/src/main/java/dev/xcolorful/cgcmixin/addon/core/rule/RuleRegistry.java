@@ -10,7 +10,7 @@ import net.minecraft.world.level.GameRules;
 /**
  * Addon 自有游戏规则。必须在世界创建前完成注册。
  */
-@NeedHumanReview
+@NeedHumanReview(todo = "能在commonsetup或者专门的事件就不要再模组初始化（forge并行加载）的时候注册")
 @PureAiGenerated
 public final class RuleRegistry {
 

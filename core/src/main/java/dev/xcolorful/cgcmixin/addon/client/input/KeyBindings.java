@@ -13,7 +13,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
 
-@NeedHumanReview
+@NeedHumanReview(todo = "注册按键和按键实现都改成跟CGC一样的结构，参考CGC Tactical Addon")
 @PureAiGenerated
 @Mod.EventBusSubscriber(modid = CgcmAddon.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class KeyBindings {

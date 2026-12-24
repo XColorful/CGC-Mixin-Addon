@@ -22,7 +22,7 @@ import java.util.UUID;
 /**
  * 每 10 tick 检查一次携带的精妙背包内容，有变化时同步快照给客户端。
  */
-@NeedHumanReview
+@NeedHumanReview(todo = "所有事件能复用CGC封装的就用CGC的注册CoreEventHandlers/ClientEventHandlers监听流程，否则在forge侧挂监听，调用core的类")
 @PureAiGenerated
 @Mod.EventBusSubscriber(modid = CgcmAddon.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class SophisticatedBackpackSyncEvents {

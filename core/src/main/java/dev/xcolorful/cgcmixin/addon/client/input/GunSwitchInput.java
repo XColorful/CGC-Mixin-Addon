@@ -20,7 +20,7 @@ import java.util.Optional;
 /**
  * TAB + 滚轮快速切枪：按住按键时收集物品栏中的枪械列表，滚轮按列表循环请求服务端交换槽位。
  */
-@NeedHumanReview
+@NeedHumanReview(todo = "GunId全项目统一为gunLocation，并且非必要不使用optional而用@Nullable裸值")
 @PureAiGenerated
 public final class GunSwitchInput {
 

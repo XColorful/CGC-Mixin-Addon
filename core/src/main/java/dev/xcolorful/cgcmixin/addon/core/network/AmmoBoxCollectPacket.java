@@ -12,7 +12,7 @@ import java.util.function.Supplier;
 /**
  * 弹药盒批量收集请求：携带弹药盒所在槽位索引。
  */
-@NeedHumanReview
+@NeedHumanReview(todo = "所有的网络包都不要直接在这个目录下，跟CGC一样在包名归类")
 @PureAiGenerated
 public final class AmmoBoxCollectPacket {
 

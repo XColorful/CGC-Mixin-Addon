@@ -13,7 +13,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-@NeedHumanReview
+@NeedHumanReview(todo = "改用CGC同构的NetworkHandler结构（跨版本封装），写法参考CGC Tactical Addon")
 @PureAiGenerated
 public final class CgcmNetwork {
 

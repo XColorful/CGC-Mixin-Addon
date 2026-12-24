@@ -40,7 +40,7 @@ import java.util.function.Function;
 /**
  * 配件 Tooltip 属性差值：比较主手枪械在卸下同类型配件与安装悬停配件前后的结构化修饰缓存。
  */
-@NeedHumanReview
+@NeedHumanReview(todo = "建一个Tag类，已有的就引用CGC的常量，没有的再在Tag类里单独补，不要裸字符串；相应lang也要改")
 @PureAiGenerated
 public final class AttachmentTooltipDiffService {
 

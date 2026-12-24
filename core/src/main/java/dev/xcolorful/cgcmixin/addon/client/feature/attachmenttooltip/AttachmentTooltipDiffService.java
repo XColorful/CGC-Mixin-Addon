@@ -2,6 +2,7 @@ package dev.xcolorful.cgcmixin.addon.client.feature.attachmenttooltip;
 
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.addon.core.api.text.tooltip.AttachmentTooltipTag;
 import dev.xcolorful.customgun.core.api.entity.shooter.modifier.ShooterGunModifierCache;
 import dev.xcolorful.customgun.core.api.item.IAttachment;
 import dev.xcolorful.customgun.core.api.item.IGun;
@@ -30,17 +31,17 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.OptionalDouble;
 import java.util.function.Function;
 
 /**
  * 配件 Tooltip 属性差值：比较主手枪械在卸下同类型配件与安装悬停配件前后的结构化修饰缓存。
  */
-@NeedHumanReview(todo = "建一个Tag类，已有的就引用CGC的常量，没有的再在Tag类里单独补，不要裸字符串；相应lang也要改")
+@NeedHumanReview
 @PureAiGenerated
 public final class AttachmentTooltipDiffService {
 
@@ -64,19 +65,29 @@ public final class AttachmentTooltipDiffService {
     }
 
     private static final List<StatDescriptor> STATS = List.of(
-            floatStat("ads", "s", AttachmentModifierType.ADS, IAdsModifier::getValue),
-            intStat("rpm", "rpm", AttachmentModifierType.RPM, IRpmModifier::getValue),
-            floatStat("effective_range", "m", AttachmentModifierType.EFFECTIVE_RANGE, IEffectiveRangeModifier::getValue),
-            floatStat("weight", "kg", AttachmentModifierType.WEIGHT, IWeightModifier::getValue),
-            ratioStat("armor_ignore", AttachmentModifierType.ARMOR_IGNORE_PERCENT, IArmorIgnoreModifier::getValue),
-            ratioStat("aim_inaccuracy", AttachmentModifierType.AIM_INACCURACY, IAimInaccuracyModifier::getValue),
-            floatStat("sneak_inaccuracy", "", AttachmentModifierType.SNEAK_INACCURACY, ISneakInaccuracyModifier::getValue),
-            floatStat("prone_inaccuracy", "", AttachmentModifierType.PRONE_INACCURACY, IProneInaccuracyModifier::getValue),
-            floatStat("other_inaccuracy", "", AttachmentModifierType.OTHER_INACCURACY, IOtherInaccuracyModifier::getValue),
-            floatStat("bullet_speed", "m/s", AttachmentModifierType.BULLET_SPEED, IBulletSpeedModifier::getValue),
-            floatStat("headshot_multiplier", "", AttachmentModifierType.HEADSHOT_MULTIPLIER, IHeadshotMultiplierModifier::getValue),
-            intStat("pierce_count", "", AttachmentModifierType.PIERCE_COUNT, IPierceCountModifier::getValue),
-            floatStat("knockback_strength", "", AttachmentModifierType.KNOCKBACK_STRENGTH, IKnockbackStrengthModifier::getValue)
+            floatStat(AttachmentTooltipTag.ADS, "s", AttachmentModifierType.ADS, IAdsModifier::getValue),
+            intStat(AttachmentTooltipTag.RPM, "rpm", AttachmentModifierType.RPM, IRpmModifier::getValue),
+            floatStat(AttachmentTooltipTag.EFFECTIVE_RANGE, "m", AttachmentModifierType.EFFECTIVE_RANGE,
+                    IEffectiveRangeModifier::getValue),
+            floatStat(AttachmentTooltipTag.WEIGHT, "kg", AttachmentModifierType.WEIGHT, IWeightModifier::getValue),
+            ratioStat(AttachmentTooltipTag.ARMOR_IGNORE_PERCENT, AttachmentModifierType.ARMOR_IGNORE_PERCENT,
+                    IArmorIgnoreModifier::getValue),
+            ratioStat(AttachmentTooltipTag.AIM_INACCURACY, AttachmentModifierType.AIM_INACCURACY,
+                    IAimInaccuracyModifier::getValue),
+            floatStat(AttachmentTooltipTag.SNEAK_INACCURACY, "", AttachmentModifierType.SNEAK_INACCURACY,
+                    ISneakInaccuracyModifier::getValue),
+            floatStat(AttachmentTooltipTag.PRONE_INACCURACY, "", AttachmentModifierType.PRONE_INACCURACY,
+                    IProneInaccuracyModifier::getValue),
+            floatStat(AttachmentTooltipTag.OTHER_INACCURACY, "", AttachmentModifierType.OTHER_INACCURACY,
+                    IOtherInaccuracyModifier::getValue),
+            floatStat(AttachmentTooltipTag.BULLET_SPEED, "m/s", AttachmentModifierType.BULLET_SPEED,
+                    IBulletSpeedModifier::getValue),
+            floatStat(AttachmentTooltipTag.HEADSHOT_MULTIPLIER, "", AttachmentModifierType.HEADSHOT_MULTIPLIER,
+                    IHeadshotMultiplierModifier::getValue),
+            intStat(AttachmentTooltipTag.PIERCE_COUNT, "", AttachmentModifierType.PIERCE_COUNT,
+                    IPierceCountModifier::getValue),
+            floatStat(AttachmentTooltipTag.KNOCKBACK_STRENGTH, "", AttachmentModifierType.KNOCKBACK_STRENGTH,
+                    IKnockbackStrengthModifier::getValue)
     );
 
     private static <V> StatDescriptor floatStat(String key, String unit, AttachmentModifierType type,
@@ -116,8 +127,8 @@ public final class AttachmentTooltipDiffService {
             return lines;
         }
 
-        IGun gun = IGunGetter.fromItemStack(heldGun);
-        IAttachment attachment = IAttachmentGetter.fromItemStack(candidateAttachment);
+        @Nullable IGun gun = IGunGetter.fromItemStack(heldGun);
+        @Nullable IAttachment attachment = IAttachmentGetter.fromItemStack(candidateAttachment);
         if (gun == null || attachment == null) return lines;
 
         AttachmentCategory category = attachment.getAttachmentCategory(candidateAttachment);
@@ -125,10 +136,10 @@ public final class AttachmentTooltipDiffService {
         if (gunIndexInstance == null) return lines;
 
         ItemStack baselineGun = heldGun.copy();
-        IGun baselineGunApi = IGunGetter.fromItemStack(baselineGun);
+        @Nullable IGun baselineGunApi = IGunGetter.fromItemStack(baselineGun);
         if (baselineGunApi == null) return lines;
 
-        ItemStack oldSameType = baselineGunApi.getAttachment(baselineGun, category);
+        @Nullable ItemStack oldSameType = baselineGunApi.getAttachment(baselineGun, category);
         if (oldSameType != null && !oldSameType.isEmpty()) {
             baselineGunApi.removeAttachment(baselineGun, category);
         }
@@ -137,7 +148,7 @@ public final class AttachmentTooltipDiffService {
         ShooterGunModifierCache baselineCache = ShooterGunModifierCache.of(gunIndexInstance, baselineGunApi, baselineGun);
 
         ItemStack candidateGun = baselineGun.copy();
-        IGun candidateGunApi = IGunGetter.fromItemStack(candidateGun);
+        @Nullable IGun candidateGunApi = IGunGetter.fromItemStack(candidateGun);
         if (candidateGunApi == null) return lines;
         if (!candidateGunApi.installAttachment(candidateGun, candidateAttachment.copy())) return lines;
         ShooterGunModifierCache candidateCache = ShooterGunModifierCache.of(gunIndexInstance, candidateGunApi, candidateGun);
@@ -150,16 +161,16 @@ public final class AttachmentTooltipDiffService {
             double delta = candidateValue - baseValue;
             if (!Double.isFinite(delta) || Math.abs(delta) < EPSILON) continue;
 
-            OptionalDouble relative = OptionalDouble.empty();
+            @Nullable Double relativePercent = null;
             if (Math.abs(baseValue) > EPSILON) {
-                relative = OptionalDouble.of(delta / Math.abs(baseValue) * 100.0D);
+                relativePercent = delta / Math.abs(baseValue) * 100.0D;
             }
-            String formatted = formatDifference(stat, delta, relative);
+            String formatted = formatDifference(stat, delta, relativePercent);
             if (formatted == null) continue;
 
             int color = delta > 0 ? 0x55FF55 : 0xFF5555;
             MutableComponent line = Component.empty()
-                    .append(Component.translatable("tooltip.cgcmaddon.attachment." + stat.key())
+                    .append(Component.translatable(AttachmentTooltipTag.PREFIX + stat.key())
                             .withStyle(ChatFormatting.GRAY))
                     .append(Component.literal(" " + formatted)
                             .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(color))));
@@ -168,7 +179,7 @@ public final class AttachmentTooltipDiffService {
         return lines;
     }
 
-    private static String formatDifference(StatDescriptor stat, double delta, OptionalDouble relativePercent) {
+    private static String formatDifference(StatDescriptor stat, double delta, @Nullable Double relativePercent) {
         double scaled = stat.ratio() ? delta * 100.0D : delta;
         if (!Double.isFinite(scaled)) return null;
         if (scaled == 0.0D) scaled = 0.0D;
@@ -178,8 +189,8 @@ public final class AttachmentTooltipDiffService {
         builder.append(String.format(Locale.ROOT, "%." + stat.decimals() + "f", scaled));
         builder.append(stat.unit());
 
-        if (relativePercent.isPresent()) {
-            double percent = relativePercent.getAsDouble();
+        if (relativePercent != null) {
+            double percent = relativePercent;
             long rounded = Math.round(percent);
             if (Double.isFinite(percent) && rounded != 0L) {
                 builder.append(" (")

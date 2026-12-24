@@ -1,12 +1,12 @@
 package dev.xcolorful.cgcmixin.addon.core.compat.createstorage;
 
-import com.mojang.logging.LogUtils;
+import dev.xcolorful.cgcmixin.addon.CgcmAddon;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.customgun.CustomGun;
+import dev.xcolorful.customgun.core.api.minecraft.capability.IInventoryCapability;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.items.IItemHandler;
-import org.slf4j.Logger;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Predicate;
 
@@ -18,10 +18,9 @@ import java.util.function.Predicate;
 @PureAiGenerated
 public final class CreateStorageCompat {
 
-    private static final Logger LOGGER = LogUtils.getLogger();
     private static final String MOD_ID = "fxntstorage";
-    private static final String SUPPORTED_VERSION = "1.2.7";
 
+    private static volatile @Nullable CreateStorageCompatBackend backend;
     private static volatile Boolean supported;
     private static volatile boolean broken;
 
@@ -30,19 +29,21 @@ public final class CreateStorageCompat {
 
     @NeedHumanReview
     @PureAiGenerated
+    public static void registerBackend(CreateStorageCompatBackend backend) {
+        CreateStorageCompat.backend = backend;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
     public static boolean isInstalled() {
-        ModList modList = ModList.get();
-        return modList != null && modList.isLoaded(MOD_ID);
+        return CustomGun.getMcRegistry().isModLoaded(MOD_ID);
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public static boolean isVersionSupported() {
-        ModList modList = ModList.get();
-        if (modList == null) return false;
-        return modList.getModContainerById(MOD_ID)
-                .map(container -> SUPPORTED_VERSION.equals(container.getModInfo().getVersion().toString()))
-                .orElse(false);
+        CreateStorageCompatBackend current = backend;
+        return current != null && current.isVersionSupported();
     }
 
     @NeedHumanReview
@@ -54,11 +55,16 @@ public final class CreateStorageCompat {
         if (!isInstalled()) {
             resolved = false;
         } else {
-            try {
-                resolved = CreateStorageCompatInner.isAvailable();
-            } catch (LinkageError error) {
-                LOGGER.warn("[cgcmaddon] Create Storage API structure not supported; integration disabled", error);
+            CreateStorageCompatBackend current = backend;
+            if (current == null) {
                 resolved = false;
+            } else {
+                try {
+                    resolved = current.isAvailable();
+                } catch (LinkageError error) {
+                    CgcmAddon.LOGGER.warn("[cgcmaddon] Create Storage API structure not supported; integration disabled", error);
+                    resolved = false;
+                }
             }
         }
         supported = resolved;
@@ -76,12 +82,14 @@ public final class CreateStorageCompat {
      */
     @NeedHumanReview
     @PureAiGenerated
-    public static boolean visitBackpacks(Player player, Predicate<IItemHandler> visitor) {
+    public static boolean visitBackpacks(Player player, Predicate<IInventoryCapability> visitor) {
         if (player == null || visitor == null || !isUsable()) return false;
+        CreateStorageCompatBackend current = backend;
+        if (current == null) return false;
         try {
-            return CreateStorageCompatInner.visit(player, visitor, false);
+            return current.visit(player, visitor, false);
         } catch (LinkageError | RuntimeException error) {
-            LOGGER.warn("[cgcmaddon] Create Storage backpack read failed; skipping source", error);
+            CgcmAddon.LOGGER.warn("[cgcmaddon] Create Storage backpack read failed; skipping source", error);
             return false;
         }
     }
@@ -91,16 +99,18 @@ public final class CreateStorageCompat {
      */
     @NeedHumanReview
     @PureAiGenerated
-    public static boolean mutateBackpacks(Player player, Predicate<IItemHandler> visitor) {
+    public static boolean mutateBackpacks(Player player, Predicate<IInventoryCapability> visitor) {
         if (player == null || visitor == null || !isUsable()) return false;
+        CreateStorageCompatBackend current = backend;
+        if (current == null) return false;
         try {
-            return CreateStorageCompatInner.visit(player, visitor, true);
+            return current.visit(player, visitor, true);
         } catch (LinkageError error) {
             broken = true;
-            LOGGER.warn("[cgcmaddon] Create Storage backpack mutation failed; stopping request", error);
+            CgcmAddon.LOGGER.warn("[cgcmaddon] Create Storage backpack mutation failed; stopping request", error);
             throw error;
         } catch (RuntimeException error) {
-            LOGGER.warn("[cgcmaddon] Create Storage backpack mutation failed; stopping request", error);
+            CgcmAddon.LOGGER.warn("[cgcmaddon] Create Storage backpack mutation failed; stopping request", error);
             throw error;
         }
     }

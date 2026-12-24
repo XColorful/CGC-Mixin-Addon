@@ -3,8 +3,8 @@ package dev.xcolorful.cgcmixin.addon.client.feature.refit;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.addon.core.feature.refit.RefitExternalCandidate;
-import dev.xcolorful.cgcmixin.addon.core.network.CgcmNetwork;
-import dev.xcolorful.cgcmixin.addon.core.network.RefitSourceRefreshRequestPacket;
+import dev.xcolorful.cgcmixin.addon.core.network.message.refit.RefitSourceRefreshRequestPacket;
+import dev.xcolorful.cgcmixin.addon.core.util.SendUtils;
 import dev.xcolorful.customgun.client.api.gui.screen.refit.IGunRefitScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -55,8 +55,8 @@ public final class ClientRefitExternalState {
         for (int index = 0; index < first.size(); index++) {
             RefitExternalCandidate a = first.get(index);
             RefitExternalCandidate b = second.get(index);
-            if (!ItemStack.matches(a.displayStack(), b.displayStack())) return false;
-            if (!a.attachmentId().equals(b.attachmentId())) return false;
+            if (!ItemStack.matches(a.displayAttachmentItem(), b.displayAttachmentItem())) return false;
+            if (!a.attachmentLocation().equals(b.attachmentLocation())) return false;
             if (a.category() != b.category()) return false;
             if (!a.locator().equals(b.locator())) return false;
         }
@@ -82,7 +82,7 @@ public final class ClientRefitExternalState {
         }
         if (ticksUntilRefresh-- > 0) return;
         ticksUntilRefresh = REFRESH_INTERVAL_TICKS;
-        CgcmNetwork.sendToServer(new RefitSourceRefreshRequestPacket(++requestSequence));
+        SendUtils.sendMessageToServer(new RefitSourceRefreshRequestPacket(++requestSequence));
     }
 
     @NeedHumanReview

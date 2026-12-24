@@ -2,6 +2,7 @@ package dev.xcolorful.cgcmixin.addon.core.feature.slideshoot;
 
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.addon.core.api.entity.SlideShootTag;
 import dev.xcolorful.customgun.core.api.entity.shooter.ILivingShooterGetter;
 import dev.xcolorful.customgun.core.entity.LivingShooterSyncKey;
 import net.minecraft.world.entity.LivingEntity;
@@ -9,11 +10,9 @@ import net.minecraft.world.entity.LivingEntity;
 /**
  * 滑铲开火：带有 {@code slide} 计分板标签的射手在射击前清零疾跑时间，跳过“疾跑中禁射”判定。
  */
-@NeedHumanReview(todo = "所有tag都要提到api包下，并且不能直接裸core.api.xxxTag")
+@NeedHumanReview
 @PureAiGenerated
 public final class SlideShootService {
-
-    public static final String SLIDE_TAG = "slide";
 
     private SlideShootService() {
     }
@@ -21,7 +20,7 @@ public final class SlideShootService {
     @NeedHumanReview
     @PureAiGenerated
     public static boolean isSliding(LivingEntity shooter) {
-        return shooter != null && shooter.getTags().contains(SLIDE_TAG);
+        return shooter != null && shooter.getTags().contains(SlideShootTag.SLIDE);
     }
 
     /**

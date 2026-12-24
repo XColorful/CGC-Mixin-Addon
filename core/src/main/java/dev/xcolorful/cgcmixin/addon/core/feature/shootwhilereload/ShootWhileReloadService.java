@@ -12,6 +12,7 @@ import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import dev.xcolorful.customgun.core.entity.LivingShooterSyncKey;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * 服务端权威的换弹中断：射击通过全部校验后才结束换弹状态。
@@ -32,10 +33,10 @@ public final class ShootWhileReloadService {
         if (property == null || !property.reloadStateType.isReloading()) return false;
         if (property.currentGunItem == null) return false;
 
-        ItemStack gunStack = property.currentGunItem.get();
-        if (gunStack == null || gunStack.isEmpty()) return false;
-        IGun gun = IGunGetter.fromItemStack(gunStack);
-        return gun != null && !gun.useInventoryAmmo(gunStack);
+        @Nullable ItemStack gunItem = property.currentGunItem.get();
+        if (gunItem == null || gunItem.isEmpty()) return false;
+        @Nullable IGun gun = IGunGetter.fromItemStack(gunItem);
+        return gun != null && !gun.useInventoryAmmo(gunItem);
     }
 
     @NeedHumanReview

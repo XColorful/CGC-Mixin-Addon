@@ -2,8 +2,11 @@ package dev.xcolorful.cgcmixin.addon.client.config;
 
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.common.ForgeConfigSpec;
+import dev.xcolorful.cgcmixin.addon.core.api.config.ClientModConfigTag;
+import dev.xcolorful.customgun.core.api.config.IModConfigSpec;
+import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
+import dev.xcolorful.customgun.core.api.config.ModConfigType;
+import dev.xcolorful.customgun.CustomGun;
 
 import java.util.List;
 
@@ -14,64 +17,53 @@ import java.util.List;
 @PureAiGenerated
 public final class CgcmClientConfig {
 
-    public static final ForgeConfigSpec CLIENT_SPEC;
-    public static final ForgeConfigSpec.BooleanValue ENABLE_SHOOT_WHILE_RELOADING;
-    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> MELEE_WEAPON_LIST;
-    public static final ForgeConfigSpec.BooleanValue SHOW_ITEM_RELATION;
-    public static final ForgeConfigSpec.BooleanValue SHOW_ITEM_RELATION_IN_SOPHISTICATED_STORAGE;
-    public static final ForgeConfigSpec.BooleanValue ENABLE_ATTACHMENT_DETAIL;
-
-    static {
-        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
-        builder.push("Melee Setting");
-
-        MELEE_WEAPON_LIST = builder
-                .comment(
-                        "Guns in this list are treated as melee weapons.",
-                        "Firing is replaced with a melee action while not aiming."
-                )
-                .defineList(
-                        "MeleeWeaponList",
-                        List.of("tacz:type_82", "tacz:type_83"),
-                        entry -> entry instanceof String value && ResourceLocation.tryParse(value) != null
-                );
-
-        builder.pop();
-        builder.push("Gun Setting");
-
-        ENABLE_SHOOT_WHILE_RELOADING = builder
-                .comment(
-                        "Allow firing to interrupt a reload when the gun still contains fireable ammunition.",
-                        "Also requires the server-side enableShootWhileReloading policy."
-                )
-                .define("enableShootWhileReloading", true);
-
-        builder.pop();
-        builder.push("Attachment Setting");
-
-        ENABLE_ATTACHMENT_DETAIL = builder
-                .comment("Show detailed attachment stat changes for the gun held in the main hand.")
-                .define("enableAttachmentDetail", true);
-
-        builder.pop();
-        builder.push("Other Setting");
-
-        SHOW_ITEM_RELATION = builder
-                .comment("Highlight related items while hovering over an item in container screens.")
-                .define("enableShowItemRelation", true);
-
-        SHOW_ITEM_RELATION_IN_SOPHISTICATED_STORAGE = builder
-                .comment(
-                        "Highlight related items in Sophisticated Backpacks and Sophisticated Storage screens.",
-                        "This also requires enableShowItemRelation."
-                )
-                .define("enableShowItemRelationInSophisticatedStorage", true);
-
-        builder.pop();
-        CLIENT_SPEC = builder.build();
-    }
+    public static IModConfigSpec<Boolean> ENABLE_SHOOT_WHILE_RELOADING;
+    public static IModConfigSpec<List<String>> MELEE_WEAPON_LIST;
+    public static IModConfigSpec<Boolean> SHOW_ITEM_RELATION;
+    public static IModConfigSpec<Boolean> SHOW_ITEM_RELATION_IN_SOPHISTICATED_STORAGE;
+    public static IModConfigSpec<Boolean> ENABLE_ATTACHMENT_DETAIL;
 
     private CgcmClientConfig() {
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void init() {
+        IModConfigSpecBuilder builder = CustomGun.getModConfigSpecBuilder();
+        builder.startBuild(ClientModConfigTag.meleeSetting_path);
+
+        builder.addComments(ClientModConfigTag.meleeWeaponList_comment);
+        MELEE_WEAPON_LIST = builder.addConfig(
+                ClientModConfigTag.meleeWeaponList_path,
+                List.of("tacz:type_82", "tacz:type_83")
+        );
+
+        builder.finishBuild();
+        builder.startBuild(ClientModConfigTag.gunSetting_path);
+
+        builder.addComments(ClientModConfigTag.enableShootWhileReloading_comment);
+        ENABLE_SHOOT_WHILE_RELOADING = builder.addConfig(ClientModConfigTag.enableShootWhileReloading_path, true);
+
+        builder.finishBuild();
+        builder.startBuild(ClientModConfigTag.attachmentSetting_path);
+
+        builder.addComment(ClientModConfigTag.enableAttachmentDetail_comment);
+        ENABLE_ATTACHMENT_DETAIL = builder.addConfig(ClientModConfigTag.enableAttachmentDetail_path, true);
+
+        builder.finishBuild();
+        builder.startBuild(ClientModConfigTag.otherSetting_path);
+
+        builder.addComment(ClientModConfigTag.showItemRelation_comment);
+        SHOW_ITEM_RELATION = builder.addConfig(ClientModConfigTag.showItemRelation_path, true);
+
+        builder.addComments(ClientModConfigTag.showItemRelationInSophisticatedStorage_comment);
+        SHOW_ITEM_RELATION_IN_SOPHISTICATED_STORAGE = builder.addConfig(
+                ClientModConfigTag.showItemRelationInSophisticatedStorage_path,
+                true
+        );
+
+        builder.finishBuild();
+        builder.buildAndRegister(ModConfigType.CLIENT);
     }
 
     @NeedHumanReview

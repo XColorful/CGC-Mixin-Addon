@@ -1,17 +1,16 @@
 package dev.xcolorful.cgcmixin.addon.core.event;
 
-import dev.xcolorful.cgcmixin.addon.CgcmAddon;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.addon.core.compat.sophisticated.SophisticatedBackpacksCompat;
-import dev.xcolorful.cgcmixin.addon.core.network.CgcmNetwork;
-import dev.xcolorful.cgcmixin.addon.core.network.SophisticatedBackpackSyncPacket;
+import dev.xcolorful.cgcmixin.addon.core.network.message.backpack.SophisticatedBackpackSyncPacket;
+import dev.xcolorful.cgcmixin.addon.core.util.SendUtils;
+import dev.xcolorful.customgun.core.api.event.EventType;
+import dev.xcolorful.customgun.core.api.event.IEvent;
+import dev.xcolorful.customgun.core.api.event.IEventHandler;
+import dev.xcolorful.customgun.core.api.event.IServerPlayerTickEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,11 +21,11 @@ import java.util.UUID;
 /**
  * 每 10 tick 检查一次携带的精妙背包内容，有变化时同步快照给客户端。
  */
-@NeedHumanReview(todo = "所有事件能复用CGC封装的就用CGC的注册CoreEventHandlers/ClientEventHandlers监听流程，否则在forge侧挂监听，调用core的类")
+@NeedHumanReview
 @PureAiGenerated
-@Mod.EventBusSubscriber(modid = CgcmAddon.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
-public final class SophisticatedBackpackSyncEvents {
+public final class SophisticatedBackpackSyncEvents implements IEventHandler {
 
+    private static final SophisticatedBackpackSyncEvents INSTANCE = new SophisticatedBackpackSyncEvents();
     private static final int SYNC_INTERVAL_TICKS = 10;
     private static final Map<UUID, Integer> TICK_COUNTERS = new HashMap<>();
     private static final Map<UUID, List<ItemStack>> LAST_SNAPSHOTS = new HashMap<>();
@@ -36,10 +35,31 @@ public final class SophisticatedBackpackSyncEvents {
 
     @NeedHumanReview
     @PureAiGenerated
-    @SubscribeEvent
-    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
-        if (!(event.player instanceof ServerPlayer player)) return;
+    public static SophisticatedBackpackSyncEvents get() {
+        return INSTANCE;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Override
+    public String getEventHandlerName() {
+        return this.getClass().getName();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Override
+    public void handleEvent(EventType eventType, IEvent event) {
+        switch (eventType) {
+            case SERVER_PLAYER_TICK_EVENT -> onPlayerTick((IServerPlayerTickEvent) event);
+            default -> onReceiveWrongEvent(eventType);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static void onPlayerTick(IServerPlayerTickEvent event) {
+        if (!(event.getPlayer() instanceof ServerPlayer player)) return;
         if (!SophisticatedBackpacksCompat.isUsable()) return;
 
         int counter = TICK_COUNTERS.merge(player.getUUID(), 1, Integer::sum);
@@ -50,16 +70,14 @@ public final class SophisticatedBackpackSyncEvents {
         if (sameStacks(previous, current)) return;
 
         List<ItemStack> copies = new ArrayList<>(current.size());
-        for (ItemStack stack : current) copies.add(stack.copy());
+        for (ItemStack item : current) copies.add(item.copy());
         LAST_SNAPSHOTS.put(player.getUUID(), copies);
-        CgcmNetwork.sendToClient(player, new SophisticatedBackpackSyncPacket(copies));
+        SendUtils.sendMessageToPlayer(player, new SophisticatedBackpackSyncPacket(copies));
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    @SubscribeEvent
-    public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
-        UUID uuid = event.getEntity().getUUID();
+    public static void onPlayerLoggedOut(UUID uuid) {
         TICK_COUNTERS.remove(uuid);
         LAST_SNAPSHOTS.remove(uuid);
     }

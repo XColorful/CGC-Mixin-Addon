@@ -4,8 +4,8 @@ import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.addon.client.config.ClientSyncedConfig;
 import dev.xcolorful.cgcmixin.addon.core.feature.liberatedrefit.LiberateAttachmentService;
-import dev.xcolorful.cgcmixin.addon.core.network.CgcmNetwork;
-import dev.xcolorful.cgcmixin.addon.core.network.LiberateAttachmentInstallPacket;
+import dev.xcolorful.cgcmixin.addon.core.network.message.refit.LiberateAttachmentInstallPacket;
+import dev.xcolorful.cgcmixin.addon.core.util.SendUtils;
 import dev.xcolorful.customgun.client.api.sound.attachment.AttachmentSoundType;
 import dev.xcolorful.customgun.client.sound.SoundPlayManager;
 import dev.xcolorful.customgun.core.api.item.IAttachment;
@@ -13,6 +13,7 @@ import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.attachment.AttachmentCategory;
 import dev.xcolorful.customgun.core.api.item.attachment.IAttachmentGetter;
 import dev.xcolorful.customgun.core.util.InventoryUtils;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
@@ -44,13 +45,15 @@ public final class LiberatedRefitClientService {
     @PureAiGenerated
     public static void onCandidatePressed(ItemStack candidate, Inventory inventory, AttachmentCategory category) {
         if (candidate == null || candidate.isEmpty() || category == null) return;
-        IAttachment iAttachment = IAttachmentGetter.fromItemStack(candidate);
+        @Nullable IAttachment iAttachment = IAttachmentGetter.fromItemStack(candidate);
         if (iAttachment == null) return;
         if (iAttachment.getAttachmentCategory(candidate) != category) return;
+        var attachmentLocation = iAttachment.getAttachmentLocation(candidate);
+        if (attachmentLocation == null) return;
 
         SoundPlayManager.get().playerRefitSound(candidate, inventory.player, AttachmentSoundType.INSTALL_SOUND);
-        CgcmNetwork.sendToServer(new LiberateAttachmentInstallPacket(
-                iAttachment.getAttachmentLocation(candidate),
+        SendUtils.sendMessageToServer(new LiberateAttachmentInstallPacket(
+                attachmentLocation,
                 InventoryUtils.getSelectedSlot(inventory),
                 category
         ));

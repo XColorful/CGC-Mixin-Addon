@@ -1,6 +1,6 @@
 package dev.xcolorful.cgcmixin.addon.core.feature.ammosource.sophisticated;
 
-import com.mojang.logging.LogUtils;
+import dev.xcolorful.cgcmixin.addon.CgcmAddon;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.addon.client.compat.sophisticated.ClientSophisticatedBackpackCache;
@@ -10,13 +10,11 @@ import dev.xcolorful.customgun.core.api.item.IAmmo;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.ammo.IAmmoGetter;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
+import dev.xcolorful.customgun.core.api.minecraft.capability.IInventoryCapability;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.items.IItemHandler;
-import org.slf4j.Logger;
-
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * 玩家携带的精妙背包中的兼容弹药来源。
@@ -25,7 +23,6 @@ import java.util.List;
 @PureAiGenerated
 public final class SophisticatedBackpacksAmmoSource implements ExternalAmmoSource {
 
-    private static final Logger LOGGER = LogUtils.getLogger();
     public static final SophisticatedBackpacksAmmoSource INSTANCE = new SophisticatedBackpacksAmmoSource();
 
     private SophisticatedBackpacksAmmoSource() {
@@ -33,7 +30,7 @@ public final class SophisticatedBackpacksAmmoSource implements ExternalAmmoSourc
 
     @Override
     public boolean hasAmmo(LivingEntity livingEntity, ItemStack gunItem) {
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null || !SophisticatedBackpacksCompat.isUsable()) return false;
 
         if (livingEntity.level().isClientSide) {
@@ -52,7 +49,7 @@ public final class SophisticatedBackpacksAmmoSource implements ExternalAmmoSourc
 
     @Override
     public int countAmmo(LivingEntity livingEntity, ItemStack gunItem) {
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null || !SophisticatedBackpacksCompat.isUsable()) return 0;
 
         if (livingEntity.level().isClientSide) {
@@ -77,7 +74,7 @@ public final class SophisticatedBackpacksAmmoSource implements ExternalAmmoSourc
         if (livingEntity.level().isClientSide || !(livingEntity instanceof Player player)) {
             return new ConsumeResult(0, false);
         }
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null || !SophisticatedBackpacksCompat.isUsable()) return new ConsumeResult(0, false);
 
         int[] consumed = {0};
@@ -87,16 +84,17 @@ public final class SophisticatedBackpacksAmmoSource implements ExternalAmmoSourc
                 return consumed[0] >= requested;
             });
         } catch (LinkageError | RuntimeException error) {
-            LOGGER.warn("[cgcmaddon] Sophisticated backpack ammo mutation failed after {} confirmed rounds; stopping request",
+            CgcmAddon.LOGGER.warn(
+                    "[cgcmaddon] Sophisticated backpack ammo mutation failed after {} confirmed rounds; stopping request",
                     consumed[0], error);
             return new ConsumeResult(consumed[0], true);
         }
         return new ConsumeResult(consumed[0], false);
     }
 
-    private static boolean containsAmmo(IItemHandler handler, IGun iGun, ItemStack gunItem, boolean[] found) {
-        for (int slot = 0; slot < handler.getSlots(); slot++) {
-            ItemStack stack = handler.getStackInSlot(slot);
+    private static boolean containsAmmo(IInventoryCapability handler, IGun iGun, ItemStack gunItem, boolean[] found) {
+        for (int slot = 0; slot < handler.getContainerSize(); slot++) {
+            ItemStack stack = handler.getItemReadOnly(slot);
             if (!stack.isEmpty() && iGun.hasMatchedAmmo(gunItem, stack)) {
                 found[0] = true;
                 return true;
@@ -105,10 +103,10 @@ public final class SophisticatedBackpacksAmmoSource implements ExternalAmmoSourc
         return false;
     }
 
-    private static long countInHandler(IItemHandler handler, IGun iGun, ItemStack gunItem) {
+    private static long countInHandler(IInventoryCapability handler, IGun iGun, ItemStack gunItem) {
         long count = 0;
-        for (int slot = 0; slot < handler.getSlots(); slot++) {
-            ItemStack stack = handler.getStackInSlot(slot);
+        for (int slot = 0; slot < handler.getContainerSize(); slot++) {
+            ItemStack stack = handler.getItemReadOnly(slot);
             if (!stack.isEmpty()) {
                 count += Math.max(0, iGun.getMatchedAmmoCount(gunItem, stack));
             }
@@ -116,17 +114,17 @@ public final class SophisticatedBackpacksAmmoSource implements ExternalAmmoSourc
         return count;
     }
 
-    private static void consumeHandler(IItemHandler handler, IGun iGun, ItemStack gunItem, int requested,
-                                       int[] consumed) {
-        for (int slot = 0; slot < handler.getSlots() && consumed[0] < requested; slot++) {
-            ItemStack snapshot = handler.getStackInSlot(slot);
+    private static void consumeHandler(IInventoryCapability handler, IGun iGun, ItemStack gunItem,
+                                       int requested, int[] consumed) {
+        for (int slot = 0; slot < handler.getContainerSize() && consumed[0] < requested; slot++) {
+            ItemStack snapshot = handler.getItemReadOnly(slot);
             if (snapshot.isEmpty() || !iGun.hasMatchedAmmo(gunItem, snapshot)) continue;
 
             int remaining = requested - consumed[0];
             ItemStack extracted = handler.extractItem(slot, Math.max(1, snapshot.getCount()), false);
             if (extracted.isEmpty()) continue;
 
-            IAmmo iAmmo = IAmmoGetter.fromItemStack(extracted);
+            @Nullable IAmmo iAmmo = IAmmoGetter.fromItemStack(extracted);
             if (iAmmo == null) {
                 handler.insertItem(slot, extracted, false);
                 continue;
@@ -140,7 +138,9 @@ public final class SophisticatedBackpacksAmmoSource implements ExternalAmmoSourc
             int taken = iAmmo.consumeAmmo(extracted, Math.min(count, remaining));
             ItemStack remain = handler.insertItem(slot, extracted, false);
             if (!remain.isEmpty()) {
-                LOGGER.warn("[cgcmaddon] can't fully insert ammo item after extraction in Sophisticated backpack slot {}", slot);
+                CgcmAddon.LOGGER.warn(
+                        "[cgcmaddon] can't fully insert ammo item after extraction in Sophisticated backpack slot {}",
+                        slot);
             }
             if (taken > 0) consumed[0] += Math.min(remaining, taken);
         }

@@ -7,8 +7,8 @@ import dev.xcolorful.cgcmixin.addon.client.feature.refit.ClientRefitExternalStat
 import dev.xcolorful.cgcmixin.addon.client.feature.refit.RefitDisplayEntry;
 import dev.xcolorful.cgcmixin.addon.client.gui.LiberatedAttachmentSlot;
 import dev.xcolorful.cgcmixin.addon.core.feature.refit.RefitExternalCandidate;
-import dev.xcolorful.cgcmixin.addon.core.network.CgcmNetwork;
-import dev.xcolorful.cgcmixin.addon.core.network.RefitExternalInstallPacket;
+import dev.xcolorful.cgcmixin.addon.core.network.message.refit.RefitExternalInstallPacket;
+import dev.xcolorful.cgcmixin.addon.core.util.SendUtils;
 import dev.xcolorful.customgun.client.animation.screen.RefitScreenTransformState;
 import dev.xcolorful.customgun.client.api.minecraft.texture.CustomTexture;
 import dev.xcolorful.customgun.client.api.sound.attachment.AttachmentSoundType;
@@ -26,11 +26,11 @@ import dev.xcolorful.customgun.core.api.item.attachment.IAttachmentGetter;
 import dev.xcolorful.customgun.core.network.message.shooter.C2SMessageShooterRefit_install;
 import dev.xcolorful.customgun.core.network.message.shooter.C2SMessageShooterRefit_unload;
 import dev.xcolorful.customgun.core.util.InventoryUtils;
-import dev.xcolorful.customgun.core.util.SendUtils;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -63,7 +63,7 @@ public abstract class GunRefitScreenLiberateMixin extends NoBackgroundScreen {
 
         SoundPlayManager.get().playerRefitSound(attachmentItem, localPlayer, AttachmentSoundType.UNINSTALL_SOUND);
         int selectSlot = InventoryUtils.getSelectedSlot(inventory);
-        SendUtils.sendMessageToServer(new C2SMessageShooterRefit_unload(selectSlot,
+        dev.xcolorful.customgun.core.util.SendUtils.sendMessageToServer(new C2SMessageShooterRefit_unload(selectSlot,
                 RefitScreenTransformState.get().getCurrentTransformType()));
         ci.cancel();
     }
@@ -157,7 +157,7 @@ public abstract class GunRefitScreenLiberateMixin extends NoBackgroundScreen {
         List<RefitDisplayEntry> entries = new ArrayList<>();
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
             ItemStack stack = inventory.getItem(slot);
-            IAttachment iAttachment = IAttachmentGetter.fromItemStack(stack);
+            @Nullable IAttachment iAttachment = IAttachmentGetter.fromItemStack(stack);
             if (iAttachment == null) continue;
             if (iAttachment.getAttachmentCategory(stack) != currentCategory) continue;
             if (!iGun.canInstallAttachment(gunItem, stack)) continue;
@@ -165,7 +165,7 @@ public abstract class GunRefitScreenLiberateMixin extends NoBackgroundScreen {
         }
         for (RefitExternalCandidate candidate : externalCandidates) {
             if (candidate.category() != currentCategory) continue;
-            if (!iGun.canInstallAttachment(gunItem, candidate.displayStack())) continue;
+            if (!iGun.canInstallAttachment(gunItem, candidate.displayAttachmentItem())) continue;
             entries.add(new RefitDisplayEntry(-1, candidate));
         }
 
@@ -185,7 +185,7 @@ public abstract class GunRefitScreenLiberateMixin extends NoBackgroundScreen {
             if (entry.isExternal()) {
                 RefitExternalCandidate candidate = entry.external();
                 this.addRenderableWidget(new LiberatedAttachmentSlot(
-                        currentX, currentY, candidate.displayStack(),
+                        currentX, currentY, candidate.displayAttachmentItem(),
                         button -> this.cgcmaddon$sendExternalInstall(candidate, localPlayer, inventory, currentCategory)
                 ));
             } else {
@@ -218,15 +218,15 @@ public abstract class GunRefitScreenLiberateMixin extends NoBackgroundScreen {
         ItemStack attachmentItem = inventory.getItem(slotIndex);
         SoundPlayManager.get().playerRefitSound(attachmentItem, localPlayer, AttachmentSoundType.INSTALL_SOUND);
         int selectSlot = InventoryUtils.getSelectedSlot(inventory);
-        SendUtils.sendMessageToServer(new C2SMessageShooterRefit_install(slotIndex, selectSlot, category));
+        dev.xcolorful.customgun.core.util.SendUtils.sendMessageToServer(new C2SMessageShooterRefit_install(slotIndex, selectSlot, category));
     }
 
     private void cgcmaddon$sendExternalInstall(RefitExternalCandidate candidate, LocalPlayer localPlayer,
                                                Inventory inventory, AttachmentCategory category) {
-        SoundPlayManager.get().playerRefitSound(candidate.displayStack(), localPlayer, AttachmentSoundType.INSTALL_SOUND);
+        SoundPlayManager.get().playerRefitSound(candidate.displayAttachmentItem(), localPlayer, AttachmentSoundType.INSTALL_SOUND);
         int selectSlot = InventoryUtils.getSelectedSlot(inventory);
-        CgcmNetwork.sendToServer(new RefitExternalInstallPacket(
-                candidate.attachmentId(),
+        SendUtils.sendMessageToServer(new RefitExternalInstallPacket(
+                candidate.attachmentLocation(),
                 category,
                 candidate.locator().kind(),
                 candidate.locator().ordinal(),

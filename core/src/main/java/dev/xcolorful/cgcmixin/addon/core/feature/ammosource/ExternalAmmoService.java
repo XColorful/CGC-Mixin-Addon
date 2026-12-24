@@ -1,6 +1,6 @@
 package dev.xcolorful.cgcmixin.addon.core.feature.ammosource;
 
-import com.mojang.logging.LogUtils;
+import dev.xcolorful.cgcmixin.addon.CgcmAddon;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.addon.core.feature.ammosource.createstorage.CreateStorageAmmoSource;
@@ -13,7 +13,6 @@ import dev.xcolorful.customgun.core.developer.PlannedRefactor;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
-import org.slf4j.Logger;
 
 import java.util.List;
 
@@ -21,11 +20,9 @@ import java.util.List;
  * 外部弹药来源统一查询与消耗入口。
  * 优先级：精妙系列 -> Create Storage -> Curios。
  */
-@NeedHumanReview(todo = "所有LOGGER都统一从模组主类拿")
+@NeedHumanReview
 @PureAiGenerated
 public final class ExternalAmmoService {
-
-    private static final Logger LOGGER = LogUtils.getLogger();
 
     private ExternalAmmoService() {
     }
@@ -42,7 +39,7 @@ public final class ExternalAmmoService {
             try {
                 if (source.hasAmmo(livingEntity, gunItem)) return true;
             } catch (LinkageError | RuntimeException error) {
-                LOGGER.warn("[cgcmaddon] external ammo source read failed", error);
+                CgcmAddon.LOGGER.warn("[cgcmaddon] external ammo source read failed", error);
             }
         }
         return false;
@@ -57,7 +54,7 @@ public final class ExternalAmmoService {
             try {
                 total += Math.max(0, source.countAmmo(livingEntity, gunItem));
             } catch (LinkageError | RuntimeException error) {
-                LOGGER.warn("[cgcmaddon] external ammo source count failed", error);
+                CgcmAddon.LOGGER.warn("[cgcmaddon] external ammo source count failed", error);
             }
             if (total >= Integer.MAX_VALUE) return Integer.MAX_VALUE;
         }
@@ -77,7 +74,7 @@ public final class ExternalAmmoService {
             try {
                 result = source.consumeAmmo(livingEntity, gunItem, remaining);
             } catch (LinkageError | RuntimeException error) {
-                LOGGER.warn("[cgcmaddon] external ammo source mutation failed; stopping request", error);
+                CgcmAddon.LOGGER.warn("[cgcmaddon] external ammo source mutation failed; stopping request", error);
                 break;
             }
 

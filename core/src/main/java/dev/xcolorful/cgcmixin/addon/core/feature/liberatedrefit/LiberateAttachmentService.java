@@ -34,7 +34,7 @@ import java.util.Set;
 /**
  * liberateAttachment 游戏规则服务端逻辑：解放目录构建、配件 ID 安装请求与原生改装/卸消息处理。
  */
-@NeedHumanReview(todo = "模组所有ResourceLocation都得用var，这是RL使用规范")
+@NeedHumanReview
 @PureAiGenerated
 public final class LiberateAttachmentService {
 
@@ -72,14 +72,14 @@ public final class LiberateAttachmentService {
         List<ItemStack> candidates = new ArrayList<>();
         Set<ResourceLocation> seen = new HashSet<>();
         for (Map.Entry<ResourceLocation, AttachmentIndexInstance> entry : entries) {
-            ResourceLocation location = entry.getKey();
+            var location = entry.getKey();
             AttachmentIndexInstance instance = entry.getValue();
             if (location == null || instance == null || !seen.add(location)) continue;
             if (instance.getPojo().getHideInGame()) continue;
             if (instance.getPojo().getAttachmentCategory() != category) continue;
 
             ItemStack candidate = buildAttachmentItem(location, category);
-            IAttachment iAttachment = IAttachmentGetter.fromItemStack(candidate);
+            @Nullable IAttachment iAttachment = IAttachmentGetter.fromItemStack(candidate);
             if (iAttachment == null || iAttachment.getAttachmentCategory(candidate) != category) continue;
             if (!iGun.canInstallAttachment(gunItem, candidate)) continue;
             candidates.add(candidate);
@@ -89,9 +89,12 @@ public final class LiberateAttachmentService {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static void installFromId(ServerPlayer player, ResourceLocation attachmentId, int gunSlotIndex,
+    public static void installFromId(ServerPlayer player,
+                                     ResourceLocation attachmentLocation,
+                                     int gunSlotIndex,
                                      AttachmentCategory category) {
-        if (player == null || attachmentId == null || category == null || category == AttachmentCategory.NONE) return;
+        if (player == null || attachmentLocation == null || category == null
+                || category == AttachmentCategory.NONE) return;
         if (!isEnabled(player)) return;
 
         Inventory inventory = player.getInventory();
@@ -103,11 +106,11 @@ public final class LiberateAttachmentService {
         ILivingShooter iLivingShooter = ILivingShooterGetter.cgc$fromLivingEntity(player);
         if (!iLivingShooter.cgc$canRefit()) return;
 
-        @Nullable AttachmentIndexInstance instance = ResourceApi.getAttachmentIndexInstance(attachmentId);
+        @Nullable AttachmentIndexInstance instance = ResourceApi.getAttachmentIndexInstance(attachmentLocation);
         if (instance == null || instance.getPojo().getHideInGame()) return;
         if (instance.getPojo().getAttachmentCategory() != category) return;
 
-        ItemStack candidate = buildAttachmentItem(attachmentId, category);
+        ItemStack candidate = buildAttachmentItem(attachmentLocation, category);
         @Nullable IAttachment iAttachment = IAttachmentGetter.fromItemStack(candidate);
         if (iAttachment == null || iAttachment.getAttachmentCategory(candidate) != category) return;
         if (!iGun.canInstallAttachment(gunItem, candidate)) return;

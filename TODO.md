@@ -1,6 +1,6 @@
 # TODO
 
-TaCZ addon（基线为 TaCZ 1.2.0-hotfix2）功能统计与 CGC 接入评估。
+CGC Mixin Addon（上游基线：TaCZ addon 1.2.0-hotfix2）功能统计与 CGC 接入评估。
 
 状态说明：
 

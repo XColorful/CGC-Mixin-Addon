@@ -30,5 +30,5 @@
 **结论：不适用。**
 
 - 该层完全服务于 TaCZ 多版本（1.1.8 / 1.2.0）的类结构差异与 Mixin 能力探测，不存在可直接迁移到 CGC 的功能实体。
-- CGC Mixin Addon 编译依赖为 `customgun [26.12.42,)`（见 `CGC-Mixin-Addon/gradle.properties` 的 `customgun_version_range` / `customgun_maven`）；CGC 本身已是跨版本重构后的统一架构，不需要 TaCZ 的版本适配层。
+- CGC Mixin Addon 编译依赖为 `customgun [26.12.42,)`（见本仓库根目录的 `gradle.properties` 的 `customgun_version_range` / `customgun_maven`）；CGC 本身已是跨版本重构后的统一架构，不需要 TaCZ 的版本适配层。
 - 迁移到 CGC 后是否需要针对 CGC 版本做类似能力探测，属于另一个设计问题，不在本清单范围内。

@@ -14,8 +14,6 @@ public final class ClientSyncedConfigEvents {
     private ClientSyncedConfigEvents() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onLoggingOut() {
         ClientSyncedConfig.resetToSafeDefaults();
         GunSwitchInput.reset();

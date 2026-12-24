@@ -29,16 +29,12 @@ public abstract class LocalShooterShootReloadMixin extends LocalShooterAspect {
         super(null, null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = TARGET_SHOOT, at = @At("HEAD"))
     private void cgcmaddon$beforeShoot(CallbackInfoReturnable<ShootResult> cir) {
         this.cgcmaddon$interruptReloadForCurrentShot =
                 ClientShootWhileReloadService.canInterruptForImmediateShot(this.localShooter);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = TARGET_SHOOT,
             at = @At(
@@ -51,8 +47,6 @@ public abstract class LocalShooterShootReloadMixin extends LocalShooterAspect {
         return property.clientStateLock(operation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "_shouldForceDisableShoot()Z",
             at = @At(
@@ -65,8 +59,6 @@ public abstract class LocalShooterShootReloadMixin extends LocalShooterAspect {
         return stateType.isReloading();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(
             method = TARGET_SHOOT,
             at = @At(
@@ -81,8 +73,6 @@ public abstract class LocalShooterShootReloadMixin extends LocalShooterAspect {
         this.cgcmaddon$interruptReloadForCurrentShot = false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = TARGET_SHOOT, at = @At("RETURN"))
     private void cgcmaddon$afterShoot(CallbackInfoReturnable<ShootResult> cir) {
         this.cgcmaddon$interruptReloadForCurrentShot = false;

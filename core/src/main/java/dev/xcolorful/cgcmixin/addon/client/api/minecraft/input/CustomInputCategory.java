@@ -38,36 +38,26 @@ public enum CustomInputCategory implements ICustomInputCategory {
         this.categoryLang = Component.translatable(this.registryLocation.getPath());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getTagName() {
         return this.tagName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getCategoryName() {
         return this.categoryName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getRegistryName() {
         return this.registryName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ResourceLocation getRegistryLocation() {
         return this.registryLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Component getCategoryLang() {
         return this.categoryLang;
@@ -76,8 +66,6 @@ public enum CustomInputCategory implements ICustomInputCategory {
     private static final Map<String, ICustomInputCategory> CATEGORIES = new HashMap<>();
 
     @ApiStatus.Internal
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerInputCategory(ICustomInputCategory category) {
         CATEGORIES.put(category.getTagName(), category);
         CATEGORIES.put(category.getCategoryName(), category);
@@ -90,14 +78,10 @@ public enum CustomInputCategory implements ICustomInputCategory {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ICustomInputCategory fromString(String name) {
         return name != null ? CATEGORIES.get(name) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String toString() {
         return this.categoryName;

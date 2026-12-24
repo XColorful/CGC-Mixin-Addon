@@ -13,14 +13,10 @@ import net.minecraft.commands.Commands;
 @PureAiGenerated
 public class ClientCommand {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(get(CommandArg.CLIENT_ROOT));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get(String rootName) {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal(rootName);
         root.then(ClientDebugCommand.get());

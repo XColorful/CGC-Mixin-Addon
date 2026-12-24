@@ -15,8 +15,6 @@ public class ForgeCommandRegistry {
 
     private static final CommandRegistry COMMAND_REGISTRY = CommandRegistry.get();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onServerCommandsRegister(RegisterCommandsEvent event) {
         COMMAND_REGISTRY.registerServerCommands(event.getDispatcher());

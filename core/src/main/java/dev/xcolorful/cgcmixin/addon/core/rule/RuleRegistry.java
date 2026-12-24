@@ -22,8 +22,6 @@ public final class RuleRegistry {
     private RuleRegistry() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void bootstrap() {
         // 触发类初始化并完成游戏规则注册
     }

@@ -17,14 +17,10 @@ public final class FastSwapService {
     private FastSwapService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean serverPolicyEnabled() {
         return CgcmConfig.enableFastSwapGun();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean clientPolicyEnabled() {
         return ClientSyncedConfig.enableFastSwapGun();
     }
@@ -32,8 +28,6 @@ public final class FastSwapService {
     /**
      * 直接结束收枪动画状态机，不做收枪等待。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static void skipPutAwayAnimation(LuaAnimStateMachine stateMachine) {
         if (stateMachine == null) return;

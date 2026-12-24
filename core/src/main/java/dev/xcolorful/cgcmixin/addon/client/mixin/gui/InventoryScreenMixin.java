@@ -23,8 +23,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(InventoryScreen.class)
 public abstract class InventoryScreenMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
     private void cgcmaddon$collectAmmoBox(Slot slot, int slotId, int mouseButton, ClickType clickType, CallbackInfo ci) {
         if (!Screen.hasShiftDown() || mouseButton != 1 || slot == null) return;

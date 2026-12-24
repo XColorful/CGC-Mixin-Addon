@@ -13,15 +13,11 @@ import dev.xcolorful.customgun.core.api.event.IEventHandler;
 @PureAiGenerated
 public class CoreEventHandlers {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(ICustomEventRegister customEventRegister) {
         register(customEventRegister, SophisticatedBackpackSyncEvents.get(),
                 EventType.SERVER_PLAYER_TICK_EVENT, EventPriority.NORMAL, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register(ICustomEventRegister customEventRegister, IEventHandler eventHandler,
                                 EventType eventType, EventPriority priority, boolean receiveCanceled) {
         if (customEventRegister.register(eventHandler, eventType, priority, receiveCanceled)) {

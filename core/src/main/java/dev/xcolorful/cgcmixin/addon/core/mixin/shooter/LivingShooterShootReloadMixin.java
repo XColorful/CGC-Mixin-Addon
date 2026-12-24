@@ -31,8 +31,6 @@ public abstract class LivingShooterShootReloadMixin extends LivingShooterAspect 
         super(null, null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = TARGET_SHOOT, at = @At("HEAD"))
     private void cgcmaddon$beginReloadInterruptShot(Supplier<Float> pitch, Supplier<Float> yaw,
                                                     long clientFromBaseToCurrentTimeMs, float chargeProgress,
@@ -41,8 +39,6 @@ public abstract class LivingShooterShootReloadMixin extends LivingShooterAspect 
                 ShootWhileReloadService.canInterruptForImmediateServerShot(this.livingShooter);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "_shouldForceDisableShoot()Z",
             at = @At(
@@ -55,8 +51,6 @@ public abstract class LivingShooterShootReloadMixin extends LivingShooterAspect 
         return stateType.isReloading();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(
             method = TARGET_SHOOT,
             at = @At(
@@ -73,8 +67,6 @@ public abstract class LivingShooterShootReloadMixin extends LivingShooterAspect 
         this.cgcmaddon$interruptReloadForCurrentShot = false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = TARGET_SHOOT, at = @At("RETURN"))
     private void cgcmaddon$finishReloadInterruptShot(Supplier<Float> pitch, Supplier<Float> yaw,
                                                      long clientFromBaseToCurrentTimeMs, float chargeProgress,

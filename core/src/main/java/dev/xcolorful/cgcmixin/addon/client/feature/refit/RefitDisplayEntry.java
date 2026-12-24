@@ -11,8 +11,6 @@ import dev.xcolorful.cgcmixin.addon.core.feature.refit.RefitExternalCandidate;
 @PureAiGenerated
 public record RefitDisplayEntry(int playerSlot, RefitExternalCandidate external) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isExternal() {
         return external != null;
     }

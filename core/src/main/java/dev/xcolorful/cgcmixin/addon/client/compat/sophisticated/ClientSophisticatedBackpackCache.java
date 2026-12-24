@@ -20,8 +20,6 @@ public final class ClientSophisticatedBackpackCache {
     private ClientSophisticatedBackpackCache() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(List<ItemStack> received) {
         List<ItemStack> copies = new ArrayList<>(received.size());
         for (ItemStack stack : received) {
@@ -31,21 +29,15 @@ public final class ClientSophisticatedBackpackCache {
         initialized = true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         stacks = List.of();
         initialized = false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isInitialized() {
         return initialized;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<ItemStack> getStacks() {
         return stacks;
     }

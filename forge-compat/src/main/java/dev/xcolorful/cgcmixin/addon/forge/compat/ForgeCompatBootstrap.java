@@ -18,8 +18,6 @@ public final class ForgeCompatBootstrap {
     private ForgeCompatBootstrap() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init() {
         CuriosCompat.registerBackend(new ForgeCuriosCompatBackend());
         CreateStorageCompat.registerBackend(new ForgeCreateStorageCompatBackend());

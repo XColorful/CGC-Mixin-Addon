@@ -15,8 +15,6 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
 @Mod.EventBusSubscriber(modid = CgcmAddon.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ForgeModConfigEvent {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onLoadingConfig(ModConfigEvent.Loading event) {
         var config = event.getConfig();
@@ -25,8 +23,6 @@ public class ForgeModConfigEvent {
         ServerConfigSyncEvents.onLoadingConfig(ModConfigTypeHelper.convert(config.getType()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onReloadingConfig(ModConfigEvent.Reloading event) {
         var config = event.getConfig();

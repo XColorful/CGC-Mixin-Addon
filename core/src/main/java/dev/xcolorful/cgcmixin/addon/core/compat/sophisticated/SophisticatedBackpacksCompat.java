@@ -30,20 +30,14 @@ public final class SophisticatedBackpacksCompat {
     private SophisticatedBackpacksCompat() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerBackend(SophisticatedBackpacksCompatBackend backend) {
         SophisticatedBackpacksCompat.backend = backend;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isInstalled() {
         return CustomGun.getMcRegistry().isModLoaded(MOD_ID);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isSupported() {
         Boolean cached = supported;
         if (cached != null) return cached;
@@ -68,8 +62,6 @@ public final class SophisticatedBackpacksCompat {
         return resolved;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isUsable() {
         return isInstalled() && isSupported() && !broken;
     }
@@ -77,8 +69,6 @@ public final class SophisticatedBackpacksCompat {
     /**
      * 只读遍历玩家携带的精妙背包物品栏；读取失败时安全降级。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean visitInventoryBackpacks(Player player, Predicate<IInventoryCapability> visitor) {
         if (player == null || visitor == null || !isUsable()) return false;
         SophisticatedBackpacksCompatBackend current = backend;
@@ -94,8 +84,6 @@ public final class SophisticatedBackpacksCompat {
     /**
      * 变更遍历玩家携带的精妙背包物品栏；失败向上抛出，由调用方保留已确认数量并停止请求。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean mutateInventoryBackpacks(Player player, Predicate<IInventoryCapability> visitor) {
         if (player == null || visitor == null || !isUsable()) return false;
         SophisticatedBackpacksCompatBackend current = backend;
@@ -112,8 +100,6 @@ public final class SophisticatedBackpacksCompat {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<ItemStack> collectInventoryStacks(Player player) {
         List<ItemStack> stacks = new ArrayList<>();
         visitInventoryBackpacks(player, handler -> {

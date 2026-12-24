@@ -27,8 +27,6 @@ public final class AmmoBoxCollectService {
     private AmmoBoxCollectService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void collect(ServerPlayer player, int inventorySlot) {
         Inventory inventory = player.getInventory();
         if (inventorySlot < 0 || inventorySlot >= inventory.getContainerSize()) return;

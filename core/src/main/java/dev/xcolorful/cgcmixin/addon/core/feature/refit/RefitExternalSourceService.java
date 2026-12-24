@@ -51,22 +51,16 @@ public final class RefitExternalSourceService {
     private RefitExternalSourceService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerContainerResolver(RefitContainerResolver resolver) {
         containerResolver = resolver;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void handleRefreshRequest(ServerPlayer player, int requestId) {
         if (player == null) return;
         LAST_REQUEST_IDS.put(player.getUUID(), requestId);
         sendSnapshot(player, requestId);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void sendSnapshot(ServerPlayer player, int requestId) {
         List<RefitExternalCandidate> candidates;
         try {
@@ -78,8 +72,6 @@ public final class RefitExternalSourceService {
         SendUtils.sendMessageToPlayer(player, new RefitSourceSnapshotPacket(requestId, candidates));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<RefitExternalCandidate> collectCandidates(ServerPlayer player) {
         ItemStack gunItem = player.getMainHandItem();
         @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
@@ -195,8 +187,6 @@ public final class RefitExternalSourceService {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void install(ServerPlayer player,
                                ResourceLocation expectedAttachmentLocation,
                                AttachmentCategory expectedCategory,

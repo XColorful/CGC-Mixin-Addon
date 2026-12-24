@@ -21,8 +21,6 @@ public class CgcmAddon {
     protected static boolean initialized;
     protected static McSide mcSide = McSide.CLIENT;
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init(McSide mcSide, INetworkAdapter networkAdapter) {
         if (initialized) return;
 
@@ -34,8 +32,6 @@ public class CgcmAddon {
         initialized = true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static McSide getMcSide() {
         return mcSide;
     }

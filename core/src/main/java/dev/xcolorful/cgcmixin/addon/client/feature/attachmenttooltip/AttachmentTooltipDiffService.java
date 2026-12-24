@@ -50,8 +50,6 @@ public final class AttachmentTooltipDiffService {
     private AttachmentTooltipDiffService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public record DiffLine(Component text, int color) {
     }
 
@@ -119,8 +117,6 @@ public final class AttachmentTooltipDiffService {
     /**
      * @return 需要追加到配件 Tooltip 的差值行；无法计算或没有差异时返回空列表
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<DiffLine> calculate(ItemStack heldGun, ItemStack candidateAttachment) {
         List<DiffLine> lines = new ArrayList<>();
         if (heldGun == null || heldGun.isEmpty() || candidateAttachment == null || candidateAttachment.isEmpty()) {

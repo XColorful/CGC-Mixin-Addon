@@ -11,15 +11,9 @@ import java.util.function.Predicate;
 @PureAiGenerated
 public interface SophisticatedBackpacksCompatBackend {
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean isAvailable();
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean visitInventoryBackpacks(Player player, Predicate<IInventoryCapability> visitor);
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean mutateInventoryBackpacks(Player player, Predicate<IInventoryCapability> visitor);
 }

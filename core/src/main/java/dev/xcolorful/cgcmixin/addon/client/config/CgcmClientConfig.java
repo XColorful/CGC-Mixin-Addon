@@ -26,8 +26,6 @@ public final class CgcmClientConfig {
     private CgcmClientConfig() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init() {
         IModConfigSpecBuilder builder = CustomGun.getModConfigSpecBuilder();
         builder.startBuild(ClientModConfigTag.meleeSetting_path);
@@ -66,26 +64,18 @@ public final class CgcmClientConfig {
         builder.buildAndRegister(ModConfigType.CLIENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean enableShootWhileReloading() {
         return ENABLE_SHOOT_WHILE_RELOADING.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean enableAttachmentDetail() {
         return ENABLE_ATTACHMENT_DETAIL.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean showItemRelation() {
         return SHOW_ITEM_RELATION.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean showItemRelationInSophisticatedStorage() {
         return SHOW_ITEM_RELATION.get() && SHOW_ITEM_RELATION_IN_SOPHISTICATED_STORAGE.get();
     }

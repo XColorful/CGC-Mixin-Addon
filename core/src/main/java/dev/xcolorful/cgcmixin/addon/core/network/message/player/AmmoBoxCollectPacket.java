@@ -17,22 +17,16 @@ import java.util.function.Consumer;
 @PureAiGenerated
 public record AmmoBoxCollectPacket(int index) implements IMessage<AmmoBoxCollectPacket> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         var message = this;
         buffer.writeVarInt(message.index);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static AmmoBoxCollectPacket decode(FriendlyByteBuf buffer) {
         return new AmmoBoxCollectPacket(buffer.readVarInt());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         var message = this;

@@ -20,8 +20,6 @@ public abstract class LocalShooterShootMixin extends LocalShooterAspect {
         super(null, null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "shoot()Ldev/xcolorful/customgun/core/api/entity/ShootResult;", at = @At("HEAD"))
     private void cgcmaddon$prepareSlideShot(CallbackInfoReturnable<ShootResult> cir) {
         SlideShootService.prepareClientShot(this.localShooter);

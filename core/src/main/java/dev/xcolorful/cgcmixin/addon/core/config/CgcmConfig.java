@@ -23,8 +23,6 @@ public final class CgcmConfig {
     private CgcmConfig() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init() {
         IModConfigSpecBuilder builder = CustomGun.getModConfigSpecBuilder();
         builder.startBuild(ModConfigTag.gameplay_path);
@@ -45,26 +43,18 @@ public final class CgcmConfig {
         builder.buildAndRegister(ModConfigType.COMMON);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean enableFastSwapGun() {
         return ENABLE_FAST_SWAP_GUN.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean enableContainerReader() {
         return ENABLE_CONTAINER_READER.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int containerScanRadius() {
         return CONTAINER_SCAN_RADIUS.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean enableShootWhileReloading() {
         return ENABLE_SHOOT_WHILE_RELOADING.get();
     }

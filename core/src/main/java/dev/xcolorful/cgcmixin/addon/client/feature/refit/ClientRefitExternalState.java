@@ -30,14 +30,10 @@ public final class ClientRefitExternalState {
     private ClientRefitExternalState() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<RefitExternalCandidate> getCandidates() {
         return candidates;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(int requestId, List<RefitExternalCandidate> received) {
         if (requestId != 0 && requestId < lastAcceptedRequestId) return;
         if (requestId > lastAcceptedRequestId) lastAcceptedRequestId = requestId;
@@ -63,8 +59,6 @@ public final class ClientRefitExternalState {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void tick() {
         Minecraft mc = Minecraft.getInstance();
         Screen screen = mc.screen;
@@ -85,8 +79,6 @@ public final class ClientRefitExternalState {
         SendUtils.sendMessageToServer(new RefitSourceRefreshRequestPacket(++requestSequence));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         candidates = List.of();
         requestSequence = 0;

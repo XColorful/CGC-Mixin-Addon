@@ -11,11 +11,7 @@ import java.util.function.Predicate;
 @PureAiGenerated
 public interface CuriosCompatBackend {
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean isAvailable();
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean visitHandlers(LivingEntity entity, Predicate<IInventoryCapability> visitor);
 }

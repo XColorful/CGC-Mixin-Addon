@@ -40,8 +40,6 @@ public abstract class AbstractContainerScreenMixin {
     @Unique
     private boolean cgcmaddon$isSophisticatedStorageScreen;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "render", at = @At("HEAD"))
     private void cgcmaddon$captureRelationHoveredSlot(GuiGraphics guiGraphics, int mouseX, int mouseY,
                                                       float partialTick, CallbackInfo ci) {
@@ -62,8 +60,6 @@ public abstract class AbstractContainerScreenMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderSlot", at = @At("RETURN"))
     private void cgcmaddon$renderRelationHighlight(GuiGraphics guiGraphics, Slot slot, CallbackInfo ci) {
         if (this.cgcmaddon$isSophisticatedStorageScreen) return;

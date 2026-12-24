@@ -24,8 +24,6 @@ public record SophisticatedBackpackSyncPacket(List<ItemStack> stacks) implements
 
     private static final int MAX_STACKS = 1024;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         var message = this;
@@ -37,8 +35,6 @@ public record SophisticatedBackpackSyncPacket(List<ItemStack> stacks) implements
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SophisticatedBackpackSyncPacket decode(FriendlyByteBuf buffer) {
         int size = Math.min(MAX_STACKS, buffer.readVarInt());
         List<ItemStack> items = new ArrayList<>(size);
@@ -49,8 +45,6 @@ public record SophisticatedBackpackSyncPacket(List<ItemStack> stacks) implements
         return new SophisticatedBackpackSyncPacket(items);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         var message = this;

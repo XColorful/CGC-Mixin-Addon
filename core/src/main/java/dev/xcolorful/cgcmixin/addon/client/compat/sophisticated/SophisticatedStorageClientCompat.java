@@ -23,21 +23,15 @@ public final class SophisticatedStorageClientCompat {
     private SophisticatedStorageClientCompat() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerBackend(SophisticatedStorageClientBackend backend) {
         SophisticatedStorageClientCompat.backend = backend;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isLoaded() {
         return CustomGun.getMcRegistry().isModLoaded("sophisticatedbackpacks")
                 || CustomGun.getMcRegistry().isModLoaded("sophisticatedstorage");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isSupported() {
         Boolean cached = supported;
         if (cached != null) return cached;
@@ -61,14 +55,10 @@ public final class SophisticatedStorageClientCompat {
         return resolved;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isUsable() {
         return isLoaded() && isSupported() && !broken;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isStorageScreen(AbstractContainerScreen<?> screen) {
         if (screen == null || !isUsable()) return false;
         SophisticatedStorageClientBackend current = backend;
@@ -81,8 +71,6 @@ public final class SophisticatedStorageClientCompat {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void renderItemRelations(AbstractContainerScreen<?> screen, GuiGraphics graphics) {
         if (screen == null || graphics == null || !isUsable()
                 || !CgcmClientConfig.showItemRelationInSophisticatedStorage()) {

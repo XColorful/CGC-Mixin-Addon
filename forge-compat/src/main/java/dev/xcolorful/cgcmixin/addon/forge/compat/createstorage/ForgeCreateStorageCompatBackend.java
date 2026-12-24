@@ -16,15 +16,11 @@ public class ForgeCreateStorageCompatBackend implements CreateStorageCompatBacke
     private static final String MOD_ID = "fxntstorage";
     private static final String SUPPORTED_VERSION = "1.2.7";
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean isAvailable() {
         return ForgeCreateStorageCompatInner.isAvailable();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean isVersionSupported() {
         ModList modList = ModList.get();
@@ -33,8 +29,6 @@ public class ForgeCreateStorageCompatBackend implements CreateStorageCompatBacke
         return container != null && SUPPORTED_VERSION.equals(container.getModInfo().getVersion().toString());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean visit(Player player, Predicate<IInventoryCapability> visitor, boolean mutate) {
         return ForgeCreateStorageCompatInner.visit(player, visitor, mutate);

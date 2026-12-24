@@ -20,8 +20,6 @@ public abstract class LocalShooterDrawMixin extends LocalShooterAspect {
         super(null, null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "draw(Lnet/minecraft/world/item/ItemStack;)V", at = @At("HEAD"))
     private void cgcmaddon$fastSwapDrawStart(ItemStack lastItem, CallbackInfo ci) {
         if (FastSwapService.clientPolicyEnabled() && this.localShooterProperty != null) {

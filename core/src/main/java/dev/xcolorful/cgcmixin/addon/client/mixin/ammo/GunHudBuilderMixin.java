@@ -16,8 +16,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = _GunHudBuilder.class, remap = false)
 public abstract class GunHudBuilderMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "getMessage",
             at = @At(

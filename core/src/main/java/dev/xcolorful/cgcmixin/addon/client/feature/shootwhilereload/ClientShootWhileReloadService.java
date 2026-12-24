@@ -32,8 +32,6 @@ public final class ClientShootWhileReloadService {
     private ClientShootWhileReloadService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean canInterruptForImmediateShot(LocalPlayer player) {
         if (!CgcmClientConfig.enableShootWhileReloading()
                 || !ClientSyncedConfig.enableShootWhileReloading()) {
@@ -57,8 +55,6 @@ public final class ClientShootWhileReloadService {
         return gun.getMagAmmoCountWithBarrel(gunItem, gunIndexInstance.getGunData().getBoltType()) > 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean playLocalReloadInterruptAnimation(LocalPlayer player) {
         if (player == null) return false;
         ILivingShooter iLivingShooter = ILivingShooterGetter.cgc$fromLivingEntity(player);

@@ -33,21 +33,15 @@ public final class SophisticatedBackpackSyncEvents implements IEventHandler {
     private SophisticatedBackpackSyncEvents() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SophisticatedBackpackSyncEvents get() {
         return INSTANCE;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return this.getClass().getName();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
@@ -56,8 +50,6 @@ public final class SophisticatedBackpackSyncEvents implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onPlayerTick(IServerPlayerTickEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player)) return;
         if (!SophisticatedBackpacksCompat.isUsable()) return;
@@ -75,8 +67,6 @@ public final class SophisticatedBackpackSyncEvents implements IEventHandler {
         SendUtils.sendMessageToPlayer(player, new SophisticatedBackpackSyncPacket(copies));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onPlayerLoggedOut(UUID uuid) {
         TICK_COUNTERS.remove(uuid);
         LAST_SNAPSHOTS.remove(uuid);

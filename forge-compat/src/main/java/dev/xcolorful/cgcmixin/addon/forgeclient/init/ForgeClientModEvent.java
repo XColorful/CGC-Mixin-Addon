@@ -14,8 +14,6 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(value = Dist.CLIENT, modid = CgcmAddon.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ForgeClientModEvent {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onClientLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         ClientSyncedConfigEvents.onLoggingOut();

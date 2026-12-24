@@ -30,8 +30,6 @@ final class ForgeCreateStorageCompatInner {
     private ForgeCreateStorageCompatInner() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean isAvailable() {
         return BackpackContainer.class != null
                 && BackpackItem.class != null
@@ -39,8 +37,6 @@ final class ForgeCreateStorageCompatInner {
                 && BackpackSlotLayout.SlotSection.class != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean visit(Player player, Predicate<IInventoryCapability> visitor, boolean mutate) {
         Set<ItemStack> seen = Collections.newSetFromMap(new IdentityHashMap<>());
         for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
@@ -78,17 +74,11 @@ final class ForgeCreateStorageCompatInner {
         return stopped[0];
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @FunctionalInterface
     private interface StackWriter {
-        @NeedHumanReview
-        @PureAiGenerated
         void write(int slot);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean visitBackpackItem(Player player, ItemStack backpackItem, StackWriter writer, int slot,
                                              Predicate<IInventoryCapability> visitor, boolean mutate) {
         if (backpackItem.isEmpty() || !(backpackItem.getItem() instanceof BackpackItem)) return false;

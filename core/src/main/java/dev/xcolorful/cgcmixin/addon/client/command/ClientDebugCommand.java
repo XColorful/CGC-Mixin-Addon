@@ -18,16 +18,12 @@ public final class ClientDebugCommand {
     private ClientDebugCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal(CommandArg.DEBUG)
                 .then(Commands.literal(CommandArg.STATUS)
                         .executes(context -> status(context.getSource())));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int status(CommandSourceStack source) {
         String message = "cgcmaddon client status"
                 + " synced{fastSwap=" + ClientSyncedConfig.enableFastSwapGun()

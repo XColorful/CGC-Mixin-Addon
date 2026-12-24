@@ -29,20 +29,14 @@ public final class LiberatedRefitClientService {
     private LiberatedRefitClientService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isLiberated() {
         return ClientSyncedConfig.liberateAttachment();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<ItemStack> getCandidates(IGun iGun, ItemStack gunItem, AttachmentCategory category) {
         return LiberateAttachmentService.buildCandidates(iGun, gunItem, category);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onCandidatePressed(ItemStack candidate, Inventory inventory, AttachmentCategory category) {
         if (candidate == null || candidate.isEmpty() || category == null) return;
         @Nullable IAttachment iAttachment = IAttachmentGetter.fromItemStack(candidate);

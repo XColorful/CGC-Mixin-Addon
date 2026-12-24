@@ -23,8 +23,6 @@ final class ForgeSophisticatedBackpacksCompatInner {
     private ForgeSophisticatedBackpacksCompatInner() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean isAvailable() {
         return PlayerInventoryProvider.class != null
                 && BackpackContext.Item.class != null
@@ -32,8 +30,6 @@ final class ForgeSophisticatedBackpacksCompatInner {
                 && InventoryHandler.class != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean visitInventoryBackpacks(Player player, Predicate<IInventoryCapability> visitor) {
         boolean[] stopped = {false};
         PlayerInventoryProvider.get().runOnBackpacks(player, (backpack, handlerName, identifier, slot) -> {
@@ -51,8 +47,6 @@ final class ForgeSophisticatedBackpacksCompatInner {
         return stopped[0];
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean mutateInventoryBackpacks(Player player, Predicate<IInventoryCapability> visitor) {
         boolean[] stopped = {false};
         PlayerInventoryProvider.get().runOnBackpacks(player, (backpack, handlerName, identifier, slot) -> {

@@ -12,8 +12,6 @@ import dev.xcolorful.customgun.core.api.event.ICustomEventRegister;
 @PureAiGenerated
 public class ClientEventHandlers {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(ICustomEventRegister customEventRegister) {
         CoreEventHandlers.register(customEventRegister, ClientEvent.get(),
                 EventType.CLIENT_TICK_EVENT, EventPriority.NORMAL, false);

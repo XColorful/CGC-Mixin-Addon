@@ -23,20 +23,14 @@ final class ForgeSophisticatedStorageClientInner {
     private ForgeSophisticatedStorageClientInner() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean isAvailable() {
         return StorageScreenBase.class != null && StorageContainerMenuBase.class != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean isStorageScreen(AbstractContainerScreen<?> screen) {
         return screen instanceof StorageScreenBase<?>;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void renderItemRelations(AbstractContainerScreen<?> screen, GuiGraphics graphics) {
         if (!(screen instanceof StorageScreenBase<?>)) return;
 
@@ -56,8 +50,6 @@ final class ForgeSophisticatedStorageClientInner {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean shouldCheckSlot(AbstractContainerScreen<?> screen, AbstractContainerMenu menu,
                                            Slot slot, Slot hoveredSlot) {
         if (slot == hoveredSlot || !slot.isActive() || !slot.hasItem()) return false;
@@ -65,16 +57,12 @@ final class ForgeSophisticatedStorageClientInner {
         return !isInaccessibleStorageSlot(menu, slot.index);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isSlotInsideScreen(AbstractContainerScreen<?> screen, Slot slot) {
         return slot.x >= 0 && slot.y >= 0
                 && slot.x + 16 <= screen.getXSize()
                 && slot.y + 16 <= screen.getYSize();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isInaccessibleStorageSlot(AbstractContainerMenu menu, int slotIndex) {
         return menu instanceof StorageContainerMenuBase<?> storageMenu
                 && storageMenu.isStorageInventorySlot(slotIndex)

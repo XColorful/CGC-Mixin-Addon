@@ -52,8 +52,6 @@ public abstract class GunRefitScreenLiberateMixin extends NoBackgroundScreen {
         super(Component.empty());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "_onUnloadButtonPress", at = @At("HEAD"), cancellable = true)
     private void cgcmaddon$allowUnloadWhenInventoryFull(LocalPlayer localPlayer, Inventory inventory,
                                                         AttachmentCategorySlot button, CallbackInfo ci) {
@@ -68,8 +66,6 @@ public abstract class GunRefitScreenLiberateMixin extends NoBackgroundScreen {
         ci.cancel();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "_addInventoryAttachmentButtons", at = @At("HEAD"), cancellable = true)
     private void cgcmaddon$addAttachmentButtons(LocalPlayer localPlayer, IGun iGun, ItemStack gunItem,
                                                 CallbackInfo ci) {

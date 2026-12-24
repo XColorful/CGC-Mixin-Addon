@@ -44,14 +44,10 @@ public final class LiberateAttachmentService {
     private LiberateAttachmentService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isEnabled(ServerPlayer player) {
         return player != null && player.level().getGameRules().getBoolean(RuleRegistry.LIBERATE_ATTACHMENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ItemStack buildAttachmentItem(ResourceLocation location, AttachmentCategory category) {
         return AttachmentBuilder.create(ModItems.ATTACHMENT.get())
                 .setProperty(AttachmentProperty.ATTACHMENT_LOCATION, ResourceLocation.class, location)
@@ -62,8 +58,6 @@ public final class LiberateAttachmentService {
     /**
      * 从当前公共配件索引构建某类别的兼容候选配件。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<ItemStack> buildCandidates(IGun iGun, ItemStack gunItem, AttachmentCategory category) {
         List<Map.Entry<ResourceLocation, AttachmentIndexInstance>> entries =
                 new ArrayList<>(ResourceApi.getAllAttachmentIndexInstance());
@@ -87,8 +81,6 @@ public final class LiberateAttachmentService {
         return candidates;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void installFromId(ServerPlayer player,
                                      ResourceLocation attachmentLocation,
                                      int gunSlotIndex,
@@ -130,8 +122,6 @@ public final class LiberateAttachmentService {
     /**
      * 原生安装消息的服务端包装：解放模式下拒绝虚拟槽位安装并刷新界面；否则执行原生安装流程。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void handleNativeInstall(ServerPlayer player, int attachmentSlotIndex, int gunSlotIndex,
                                            AttachmentCategory expectedCategory) {
         if (player == null) return;
@@ -174,8 +164,6 @@ public final class LiberateAttachmentService {
     /**
      * 原生卸配件消息的服务端处理（解放模式下同样由 Addon 完成）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void handleNativeUnload(ServerPlayer player, int gunSlotIndex, AttachmentCategory category) {
         if (player == null || category == null) return;
 

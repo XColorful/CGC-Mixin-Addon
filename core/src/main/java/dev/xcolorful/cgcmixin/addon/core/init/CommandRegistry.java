@@ -12,8 +12,6 @@ public class CommandRegistry {
 
     private static final CommandRegistry INSTANCE = new CommandRegistry();
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static CommandRegistry get() {
         return INSTANCE;
     }
@@ -21,8 +19,6 @@ public class CommandRegistry {
     private CommandRegistry() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void registerServerCommands(CommandDispatcher<CommandSourceStack> dispatcher) {
         ServerCommand.register(dispatcher);
     }

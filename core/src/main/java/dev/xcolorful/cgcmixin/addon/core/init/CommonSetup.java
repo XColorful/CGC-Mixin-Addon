@@ -11,8 +11,6 @@ public class CommonSetup {
 
     private static final CommonSetup INSTANCE = new CommonSetup();
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static CommonSetup get() {
         return INSTANCE;
     }
@@ -20,8 +18,6 @@ public class CommonSetup {
     private CommonSetup() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void onCommonSetup() {
         NetworkHandler.get().registerMessages();
         RuleRegistry.bootstrap();

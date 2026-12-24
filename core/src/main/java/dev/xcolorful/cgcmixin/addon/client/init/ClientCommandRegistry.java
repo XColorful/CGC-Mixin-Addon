@@ -12,8 +12,6 @@ public class ClientCommandRegistry {
 
     private static final ClientCommandRegistry INSTANCE = new ClientCommandRegistry();
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ClientCommandRegistry get() {
         return INSTANCE;
     }
@@ -21,8 +19,6 @@ public class ClientCommandRegistry {
     private ClientCommandRegistry() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void registerClientCommands(CommandDispatcher<CommandSourceStack> dispatcher) {
         ClientCommand.register(dispatcher);
     }

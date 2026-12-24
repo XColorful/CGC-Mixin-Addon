@@ -15,8 +15,6 @@ public final class ServerEvent {
     private ServerEvent() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void sendServerConfig(ServerPlayer player) {
         SendUtils.sendMessageToPlayer(player, new ServerFeatureConfigSyncPacket(
                 CgcmConfig.enableFastSwapGun(),

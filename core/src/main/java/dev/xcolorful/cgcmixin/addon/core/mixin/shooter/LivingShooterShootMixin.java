@@ -22,8 +22,6 @@ public abstract class LivingShooterShootMixin extends LivingShooterAspect {
         super(null, null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(
             method = "shoot(Ljava/util/function/Supplier;Ljava/util/function/Supplier;JF)Ldev/xcolorful/customgun/core/api/entity/ShootResult;",
             at = @At("HEAD")

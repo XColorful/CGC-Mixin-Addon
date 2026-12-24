@@ -9,15 +9,9 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 @PureAiGenerated
 public interface SophisticatedStorageClientBackend {
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean isAvailable();
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean isStorageScreen(AbstractContainerScreen<?> screen);
 
-    @NeedHumanReview
-    @PureAiGenerated
     void renderItemRelations(AbstractContainerScreen<?> screen, GuiGraphics graphics);
 }

@@ -12,15 +12,11 @@ public final class ServerConfigSyncEvents {
     private ServerConfigSyncEvents() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onLoadingConfig(ModConfigType type) {
         if (type != ModConfigType.COMMON) return;
         syncPlayers();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onReloadingConfig(ModConfigType type) {
         if (type != ModConfigType.COMMON) return;
         syncPlayers();

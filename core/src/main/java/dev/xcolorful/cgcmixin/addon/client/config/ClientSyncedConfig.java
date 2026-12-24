@@ -17,34 +17,24 @@ public final class ClientSyncedConfig {
     private ClientSyncedConfig() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(boolean fastSwapGun, boolean shootWhileReloading, boolean liberateAttachment) {
         enableFastSwapGun = fastSwapGun;
         enableShootWhileReloading = shootWhileReloading;
         ClientSyncedConfig.liberateAttachment = liberateAttachment;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean liberateAttachment() {
         return liberateAttachment;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean enableFastSwapGun() {
         return enableFastSwapGun;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean enableShootWhileReloading() {
         return enableShootWhileReloading;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void resetToSafeDefaults() {
         enableFastSwapGun = false;
         enableShootWhileReloading = false;

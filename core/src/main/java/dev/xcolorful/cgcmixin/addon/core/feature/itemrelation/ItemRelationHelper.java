@@ -24,8 +24,6 @@ public final class ItemRelationHelper {
     private ItemRelationHelper() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean areRelated(ItemStack first, ItemStack second) {
         try {
             return isRelatedToGun(first, second) || isRelatedToGun(second, first);

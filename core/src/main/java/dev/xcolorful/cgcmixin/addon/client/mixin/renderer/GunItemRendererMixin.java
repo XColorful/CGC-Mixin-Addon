@@ -21,8 +21,6 @@ public abstract class GunItemRendererMixin {
     @Shadow
     public abstract LuaAnimStateMachine<?> getStateMachine(ItemStack gunItem);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getPutAwayTime", at = @At("HEAD"), cancellable = true)
     private void cgcmaddon$fastSwapPutAwayTime(ItemStack gunItem, CallbackInfoReturnable<Long> cir) {
         if (FastSwapService.clientPolicyEnabled()) {
@@ -30,8 +28,6 @@ public abstract class GunItemRendererMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "tryExit", at = @At("HEAD"), cancellable = true)
     private void cgcmaddon$fastSwapSkipPutAway(ItemStack gunItem, long putAwayTime, CallbackInfo ci) {
         if (!FastSwapService.clientPolicyEnabled()) return;

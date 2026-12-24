@@ -12,8 +12,6 @@ public final class ForgeClientCompatBootstrap {
     private ForgeClientCompatBootstrap() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init() {
         SophisticatedStorageClientCompat.registerBackend(new ForgeSophisticatedStorageClientBackend());
     }

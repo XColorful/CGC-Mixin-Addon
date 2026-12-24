@@ -36,8 +36,6 @@ public abstract class ClientAttachmentTooltipMixin {
     @Unique
     private List<AttachmentTooltipDiffService.DiffLine> cgcmaddon$diffLines = List.of();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "<init>", at = @At("TAIL"))
     private void cgcmaddon$computeAttributeDifferences(AttachmentTooltip tooltip, CallbackInfo ci) {
         this.cgcmaddon$diffLines = List.of();
@@ -64,16 +62,12 @@ public abstract class ClientAttachmentTooltipMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getHeight(Lnet/minecraft/client/gui/Font;)I", at = @At("RETURN"), cancellable = true)
     private void cgcmaddon$addAttributeDiffHeight(Font font, CallbackInfoReturnable<Integer> cir) {
         if (this.cgcmaddon$diffLines.isEmpty()) return;
         cir.setReturnValue(cir.getReturnValue() + this.cgcmaddon$diffLines.size() * AbstractTooltipPart.textLineHeight);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderText", at = @At("RETURN"))
     private void cgcmaddon$renderAttributeDiffLines(int startX, int startY, CallbackInfo ci) {
         if (this.cgcmaddon$diffLines.isEmpty()) return;

@@ -27,14 +27,10 @@ import dev.xcolorful.customgun.core.api.event.IEventHandler;
 @PureAiGenerated
 public final class SwitchGunKey extends InputKey implements IEventHandler {
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static final class SwitchGunKeyHolder {
         private static final SwitchGunKey INSTANCE = new SwitchGunKey();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SwitchGunKey get() {
         return SwitchGunKeyHolder.INSTANCE;
     }
@@ -43,8 +39,6 @@ public final class SwitchGunKey extends InputKey implements IEventHandler {
         super(CustomInputKey.SWITCH_GUN);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     protected IKeyMapping createKeyMapping(IKeyMapping.Creator creator) {
         return creator.create(this.key.getCategoryLang().getString(),
@@ -57,15 +51,11 @@ public final class SwitchGunKey extends InputKey implements IEventHandler {
 
     public static final String _MANAGER_NAME = String.format("%s:%s", CgcmAddon.MOD_ID, SwitchGunKey.class.getSimpleName());
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getManagerName() {
         return _MANAGER_NAME;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean registerEventHandler() {
         ICustomEventRegister customEventRegister = CustomGun.getEventRegister();
@@ -73,8 +63,6 @@ public final class SwitchGunKey extends InputKey implements IEventHandler {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean unregisterEventHandler() {
         ICustomEventRegister customEventRegister = CustomGun.getEventRegister();
@@ -82,15 +70,11 @@ public final class SwitchGunKey extends InputKey implements IEventHandler {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return this.getClass().getName();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
@@ -99,8 +83,6 @@ public final class SwitchGunKey extends InputKey implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void onKeyInput(IInputKeyManager inputKeyManager, IInputKeyEvent event) {
         if (InputAction.of(event.getAction()) == InputAction.PRESS) {
@@ -108,14 +90,10 @@ public final class SwitchGunKey extends InputKey implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void onMouseInput(IInputKeyManager inputKeyManager, IMouseButtonEvent event) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void onMouseScrolling(IMouseScrollingEvent event) {
         if (GunSwitchInput.switchGun(event.getScrollDeltaY())) {
             event.setCanceled(true);

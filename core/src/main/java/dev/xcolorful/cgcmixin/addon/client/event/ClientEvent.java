@@ -23,21 +23,15 @@ public final class ClientEvent implements IEventHandler {
     private ClientEvent() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ClientEvent get() {
         return INSTANCE;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return this.getClass().getName();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
@@ -47,8 +41,6 @@ public final class ClientEvent implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onItemTooltip(IItemTooltipEvent event) {
         @Nullable IAmmoBox ammoBox = IAmmoBoxGetter.fromItemStack(event.getItemStack());
         if (ammoBox != null) {

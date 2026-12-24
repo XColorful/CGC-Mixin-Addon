@@ -17,8 +17,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = LocalShooterShoot.class, remap = false)
 public abstract class LocalShooterShootAmmoMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "_doShoot",
             at = @At(

@@ -36,8 +36,6 @@ public final class AddonDebugCommand {
     private AddonDebugCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal(CommandArg.DEBUG)
                 .requires(CommandLevel.hasPermission(2))
@@ -71,8 +69,6 @@ public final class AddonDebugCommand {
                                                                 CommandArgument.getBool(context, CommandArg.INFINITE))))))));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int status(CommandContext<CommandSourceStack> context)
             throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
@@ -93,8 +89,6 @@ public final class AddonDebugCommand {
         return 1;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int sync(CommandContext<CommandSourceStack> context)
             throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
@@ -106,8 +100,6 @@ public final class AddonDebugCommand {
         return 1;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int slide(CommandContext<CommandSourceStack> context)
             throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
@@ -125,8 +117,6 @@ public final class AddonDebugCommand {
         return 1;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int giveAmmo(CommandContext<CommandSourceStack> context, int count)
             throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
@@ -148,8 +138,6 @@ public final class AddonDebugCommand {
         return 1;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int giveAmmoBox(CommandContext<CommandSourceStack> context,
                                    int count, int level, boolean infinite)
             throws CommandSyntaxException {
@@ -178,8 +166,6 @@ public final class AddonDebugCommand {
         return 1;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void giveItem(ServerPlayer player, ItemStack item) {
         if (!player.addItem(item)) {
             player.drop(item, false);

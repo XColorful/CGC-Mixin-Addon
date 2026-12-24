@@ -14,14 +14,10 @@ import org.jetbrains.annotations.NotNull;
 @ApiStatus.Internal
 public class SendUtils {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T extends IMessage<?>> void sendMessageToPlayer(@NotNull ServerPlayer player, T message) {
         NetworkHandler.get().sendToPlayer(player, message);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T extends IMessage<?>> void sendMessageToAllPlayers(T message) {
         NetworkHandler.get().sendToAllPlayers(message);
     }
@@ -29,8 +25,6 @@ public class SendUtils {
     /**
      * 将 Message 发给该实体周围的 {@link ServerPlayer}，不包括实体自己
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T extends IMessage<?>> void sendMessageToNearbyPlayers(@NotNull Entity centerEntity, T message) {
         NetworkHandler.get().sendToTrackingEntity(centerEntity, message);
     }
@@ -38,14 +32,10 @@ public class SendUtils {
     /**
      * 将 Message 发给该实体周围的 {@link ServerPlayer}，如果实体本身是{@link ServerPlayer}，则也会发送给自己
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T extends IMessage<?>> void sendMessageToNearbyPlayersAndSelf(@NotNull Entity centerEntity, T message) {
         NetworkHandler.get().sendToTrackingEntityAndSelf(centerEntity, message);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T extends IMessage<?>> void sendMessageToServer(T message) {
         NetworkHandler.get().sendToServer(message);
     }

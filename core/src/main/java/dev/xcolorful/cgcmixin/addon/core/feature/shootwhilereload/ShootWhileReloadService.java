@@ -24,8 +24,6 @@ public final class ShootWhileReloadService {
     private ShootWhileReloadService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean canInterruptForImmediateServerShot(LivingEntity shooter) {
         if (!CgcmConfig.enableShootWhileReloading() || shooter == null) return false;
         ILivingShooter iLivingShooter = ILivingShooterGetter.cgc$fromLivingEntity(shooter);
@@ -39,8 +37,6 @@ public final class ShootWhileReloadService {
         return gun != null && !gun.useInventoryAmmo(gunItem);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void commitReloadCancellation(LivingEntity shooter) {
         if (shooter == null) return;
         ILivingShooter iLivingShooter = ILivingShooterGetter.cgc$fromLivingEntity(shooter);

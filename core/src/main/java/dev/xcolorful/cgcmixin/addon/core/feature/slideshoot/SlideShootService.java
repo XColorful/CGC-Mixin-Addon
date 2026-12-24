@@ -17,8 +17,6 @@ public final class SlideShootService {
     private SlideShootService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isSliding(LivingEntity shooter) {
         return shooter != null && shooter.getTags().contains(SlideShootTag.SLIDE);
     }
@@ -26,8 +24,6 @@ public final class SlideShootService {
     /**
      * 服务端：在射击校验前清零权威的疾跑时间。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void prepareServerShot(LivingEntity shooter) {
         if (!isSliding(shooter)) return;
         ILivingShooterGetter.cgc$fromLivingEntity(shooter).cgc$getShooterProperty().sprintTimeS = 0f;
@@ -36,8 +32,6 @@ public final class SlideShootService {
     /**
      * 客户端：清零同步的疾跑时间，保证客户端预判与服务端判定一致。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void prepareClientShot(LivingEntity shooter) {
         if (!isSliding(shooter)) return;
         LivingShooterSyncKey.SPRINT_TIME_KEY.setValue(shooter, 0f);

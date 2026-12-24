@@ -10,8 +10,6 @@ import org.jetbrains.annotations.Nullable;
 @PureAiGenerated
 public interface RefitContainerResolver {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable
     IInventoryCapability resolve(BlockEntity blockEntity);
 }

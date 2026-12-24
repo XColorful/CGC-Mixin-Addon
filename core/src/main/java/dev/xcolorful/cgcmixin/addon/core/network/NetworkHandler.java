@@ -29,22 +29,16 @@ public final class NetworkHandler extends dev.xcolorful.customgun.core.network.N
         super(adapter);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @ApiStatus.Internal
     public static void initialize(INetworkAdapter adapter) {
         INSTANCE = new NetworkHandler(adapter);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @ApiStatus.Internal
     public static NetworkHandler get() {
         return INSTANCE;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void registerMessages() {
         adapter.registerMessage(ID_COUNT.getAndIncrement(), ServerFeatureConfigSyncPacket.class,

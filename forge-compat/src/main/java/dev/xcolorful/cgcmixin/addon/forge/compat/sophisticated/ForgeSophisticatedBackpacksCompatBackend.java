@@ -12,22 +12,16 @@ import java.util.function.Predicate;
 @PureAiGenerated
 public class ForgeSophisticatedBackpacksCompatBackend implements SophisticatedBackpacksCompatBackend {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean isAvailable() {
         return ForgeSophisticatedBackpacksCompatInner.isAvailable();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean visitInventoryBackpacks(Player player, Predicate<IInventoryCapability> visitor) {
         return ForgeSophisticatedBackpacksCompatInner.visitInventoryBackpacks(player, visitor);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean mutateInventoryBackpacks(Player player, Predicate<IInventoryCapability> visitor) {
         return ForgeSophisticatedBackpacksCompatInner.mutateInventoryBackpacks(player, visitor);

@@ -19,22 +19,16 @@ import java.util.function.Consumer;
 @PureAiGenerated
 public record SwitchGunPacket(int slot) implements IMessage<SwitchGunPacket> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         var message = this;
         buffer.writeVarInt(message.slot);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SwitchGunPacket decode(FriendlyByteBuf buffer) {
         return new SwitchGunPacket(buffer.readVarInt());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         var message = this;

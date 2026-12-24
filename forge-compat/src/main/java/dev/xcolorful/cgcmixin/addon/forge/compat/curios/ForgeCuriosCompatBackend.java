@@ -12,15 +12,11 @@ import java.util.function.Predicate;
 @PureAiGenerated
 public class ForgeCuriosCompatBackend implements CuriosCompatBackend {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean isAvailable() {
         return ForgeCuriosCompatInner.isAvailable();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean visitHandlers(LivingEntity entity, Predicate<IInventoryCapability> visitor) {
         return ForgeCuriosCompatInner.visitHandlers(entity, visitor);

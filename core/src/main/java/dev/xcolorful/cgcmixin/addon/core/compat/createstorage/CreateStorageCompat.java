@@ -27,27 +27,19 @@ public final class CreateStorageCompat {
     private CreateStorageCompat() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerBackend(CreateStorageCompatBackend backend) {
         CreateStorageCompat.backend = backend;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isInstalled() {
         return CustomGun.getMcRegistry().isModLoaded(MOD_ID);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isVersionSupported() {
         CreateStorageCompatBackend current = backend;
         return current != null && current.isVersionSupported();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isSupported() {
         Boolean cached = supported;
         if (cached != null) return cached;
@@ -71,8 +63,6 @@ public final class CreateStorageCompat {
         return resolved;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isUsable() {
         return isInstalled() && isVersionSupported() && isSupported() && !broken;
     }
@@ -80,8 +70,6 @@ public final class CreateStorageCompat {
     /**
      * 只读遍历玩家物品栏与 Curios 槽位中的随身背包物品栏；读取失败时安全降级。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean visitBackpacks(Player player, Predicate<IInventoryCapability> visitor) {
         if (player == null || visitor == null || !isUsable()) return false;
         CreateStorageCompatBackend current = backend;
@@ -97,8 +85,6 @@ public final class CreateStorageCompat {
     /**
      * 变更遍历；失败向上抛出，由调用方保留已确认数量并停止请求。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean mutateBackpacks(Player player, Predicate<IInventoryCapability> visitor) {
         if (player == null || visitor == null || !isUsable()) return false;
         CreateStorageCompatBackend current = backend;

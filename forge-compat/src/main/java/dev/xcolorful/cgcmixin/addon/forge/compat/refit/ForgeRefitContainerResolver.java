@@ -15,8 +15,6 @@ import org.jetbrains.annotations.Nullable;
 @PureAiGenerated
 public final class ForgeRefitContainerResolver implements RefitContainerResolver {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     @Nullable
     public IInventoryCapability resolve(BlockEntity blockEntity) {

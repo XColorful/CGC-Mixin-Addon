@@ -12,8 +12,6 @@ public class CgcmAddon {
 
     protected static boolean initialized;
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init() {
         if (initialized) return;
 

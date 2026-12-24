@@ -29,14 +29,10 @@ public final class GunSwitchInput {
     private GunSwitchInput() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         storedGunLocations = List.of();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void storeGunList() {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.screen != null || minecraft.player == null) return;
@@ -57,8 +53,6 @@ public final class GunSwitchInput {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean switchGun(double scrollDeltaY) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.screen != null || !SwitchGunKey.get().getKeyMapping().get().isDown()) return false;
@@ -101,8 +95,6 @@ public final class GunSwitchInput {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable ResourceLocation getGunLocation(ItemStack gunItem) {
         if (gunItem.isEmpty()) return null;
         @Nullable IGun gun = IGunGetter.fromItemStack(gunItem);

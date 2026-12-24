@@ -15,8 +15,6 @@ public class ClientKeyMappingRegistry {
 
     private static final ClientKeyMappingRegistry INSTANCE = new ClientKeyMappingRegistry();
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ClientKeyMappingRegistry get() {
         return INSTANCE;
     }
@@ -24,15 +22,11 @@ public class ClientKeyMappingRegistry {
     private ClientKeyMappingRegistry() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void registerKeyMappings(Consumer<KeyMapping> register) {
         // player
         register.accept(SwitchGunKey.get().getKeyMapping().get());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @ApiStatus.AvailableSince("1.21.10")
     public void registerInputCategories(Consumer<String> register) { // Consumer<KeyMapping.Category> register
         register.accept(ClientInputCategory.PLAYER);

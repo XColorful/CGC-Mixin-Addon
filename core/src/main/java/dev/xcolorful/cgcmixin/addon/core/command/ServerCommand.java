@@ -11,15 +11,11 @@ import net.minecraft.commands.Commands;
 @PureAiGenerated
 public class ServerCommand {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(get(CommandArg.MOD_ID));
         dispatcher.register(get(CommandArg.MOD_ID_OLD1));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get(String rootName) {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal(rootName);
         root.then(AddonDebugCommand.get());

@@ -15,8 +15,6 @@ public class ForgeCommonSetup {
 
     private static final CommonSetup COMMON_SETUP = CommonSetup.get();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(COMMON_SETUP::onCommonSetup);

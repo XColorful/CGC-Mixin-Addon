@@ -11,15 +11,9 @@ import java.util.function.Predicate;
 @PureAiGenerated
 public interface CreateStorageCompatBackend {
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean isAvailable();
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean isVersionSupported();
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean visit(Player player, Predicate<IInventoryCapability> visitor, boolean mutate);
 }

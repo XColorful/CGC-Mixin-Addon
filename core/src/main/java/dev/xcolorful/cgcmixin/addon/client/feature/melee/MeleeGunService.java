@@ -20,8 +20,6 @@ public final class MeleeGunService {
     private MeleeGunService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isMeleeGun(ItemStack gunItem) {
         if (gunItem.isEmpty()) return false;
         @Nullable IGun gun = IGunGetter.fromItemStack(gunItem);

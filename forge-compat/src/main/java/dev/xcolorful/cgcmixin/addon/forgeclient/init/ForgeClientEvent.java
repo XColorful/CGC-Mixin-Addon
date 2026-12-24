@@ -14,8 +14,6 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(value = Dist.CLIENT, modid = CgcmAddon.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ForgeClientEvent {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void renderSophisticatedItemRelations(ContainerScreenEvent.Render.Foreground event) {
         SophisticatedStorageClientCompat.renderItemRelations(event.getContainerScreen(), event.getGuiGraphics());

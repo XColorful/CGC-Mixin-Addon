@@ -17,22 +17,16 @@ import java.util.function.Consumer;
 @PureAiGenerated
 public record RefitSourceRefreshRequestPacket(int requestId) implements IMessage<RefitSourceRefreshRequestPacket> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         var message = this;
         buffer.writeVarInt(message.requestId);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static RefitSourceRefreshRequestPacket decode(FriendlyByteBuf buffer) {
         return new RefitSourceRefreshRequestPacket(buffer.readVarInt());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         var message = this;

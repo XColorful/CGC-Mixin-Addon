@@ -22,16 +22,12 @@ final class ForgeCuriosCompatInner {
     private ForgeCuriosCompatInner() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean isAvailable() {
         return CuriosApi.class != null
                 && ICuriosItemHandler.class != null
                 && ICurioStacksHandler.class != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean visitHandlers(LivingEntity entity, Predicate<IInventoryCapability> visitor) {
         var inventory = CuriosApi.getCuriosInventory(entity).resolve();
         if (inventory.isEmpty()) return false;

@@ -27,20 +27,14 @@ public final class CuriosCompat {
     private CuriosCompat() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerBackend(CuriosCompatBackend backend) {
         CuriosCompat.backend = backend;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isInstalled() {
         return CustomGun.getMcRegistry().isModLoaded(MOD_ID);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isSupported() {
         Boolean cached = supported;
         if (cached != null) return cached;
@@ -64,8 +58,6 @@ public final class CuriosCompat {
         return resolved;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isUsable() {
         return isInstalled() && isSupported() && !linkageBroken;
     }
@@ -73,8 +65,6 @@ public final class CuriosCompat {
     /**
      * 只读遍历；链接失败时安全降级为不可用。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean visitHandlers(LivingEntity entity, Predicate<IInventoryCapability> visitor) {
         if (entity == null || visitor == null || !isUsable()) return false;
         CuriosCompatBackend current = backend;
@@ -93,8 +83,6 @@ public final class CuriosCompat {
     /**
      * 变更遍历；链接失败向上抛出，由调用方保留已确认数量并停止请求。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean mutateHandlers(LivingEntity entity, Predicate<IInventoryCapability> visitor) {
         if (entity == null || visitor == null || !isUsable()) return false;
         CuriosCompatBackend current = backend;

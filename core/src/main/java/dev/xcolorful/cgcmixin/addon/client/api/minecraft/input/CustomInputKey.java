@@ -36,36 +36,26 @@ public enum CustomInputKey implements ICustomInputKey {
         this.categoryLang = Component.translatable(this.registryLocation.getPath());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getTagName() {
         return this.tagName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getCategoryName() {
         return this.categoryName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getRegistryName() {
         return this.registryName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ResourceLocation getRegistryLocation() {
         return this.registryLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Component getCategoryLang() {
         return this.categoryLang;
@@ -74,8 +64,6 @@ public enum CustomInputKey implements ICustomInputKey {
     private static final Map<String, ICustomInputKey> INPUT_KEYS = new HashMap<>();
 
     @ApiStatus.Internal
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerInputKey(ICustomInputKey key) {
         INPUT_KEYS.put(key.getTagName(), key);
         INPUT_KEYS.put(key.getCategoryName(), key);
@@ -88,14 +76,10 @@ public enum CustomInputKey implements ICustomInputKey {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ICustomInputKey fromString(String name) {
         return name != null ? INPUT_KEYS.get(name) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String toString() {
         return this.categoryName;

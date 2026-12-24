@@ -1,5 +1,5 @@
 {
-  "package": "dev.xcolorful.cgcmixin.addon.forgeclient.mixin",
+  "package": "dev.xcolorful.cgcmixin.addon.client.mixin",
   "minVersion": "0.8",
   "compatibilityLevel": "JAVA_17",
   "refmap": "cgcmaddon.refmap.json",

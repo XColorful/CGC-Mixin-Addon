@@ -1,14 +1,14 @@
 package dev.xcolorful.cgcmixin.addon.core.feature.refit;
 
-import com.mojang.logging.LogUtils;
+import dev.xcolorful.cgcmixin.addon.CgcmAddon;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.addon.core.compat.createstorage.CreateStorageCompat;
 import dev.xcolorful.cgcmixin.addon.core.compat.sophisticated.SophisticatedBackpacksCompat;
 import dev.xcolorful.cgcmixin.addon.core.config.CgcmConfig;
 import dev.xcolorful.cgcmixin.addon.core.feature.liberatedrefit.LiberateAttachmentService;
-import dev.xcolorful.cgcmixin.addon.core.network.CgcmNetwork;
-import dev.xcolorful.cgcmixin.addon.core.network.RefitSourceSnapshotPacket;
+import dev.xcolorful.cgcmixin.addon.core.network.message.refit.RefitSourceSnapshotPacket;
+import dev.xcolorful.cgcmixin.addon.core.util.SendUtils;
 import dev.xcolorful.customgun.core.api.entity.ILivingShooter;
 import dev.xcolorful.customgun.core.api.entity.shooter.ILivingShooterGetter;
 import dev.xcolorful.customgun.core.api.item.IAttachment;
@@ -16,23 +16,18 @@ import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.attachment.AttachmentCategory;
 import dev.xcolorful.customgun.core.api.item.attachment.IAttachmentGetter;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
+import dev.xcolorful.customgun.core.api.minecraft.capability.IInventoryCapability;
 import dev.xcolorful.customgun.core.entity.shooter.modifier.ShooterGunModifierManager;
 import dev.xcolorful.customgun.core.network.message.shooter.S2CMessageShooterRefit_refresh;
-import dev.xcolorful.customgun.core.util.SendUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.wrapper.InvWrapper;
 import org.jetbrains.annotations.Nullable;
-import org.slf4j.Logger;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -44,41 +39,39 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * 改装界面外部配件来源（随身精妙背包 / Create Storage 背包 / 附近通用容器）的服务端解析与安装。
  */
-@NeedHumanReview(todo = "IItemHandler在CGC有IInventoryCapability封装，全部改用这个封装（不引入forge import）")
+@NeedHumanReview
 @PureAiGenerated
 public final class RefitExternalSourceService {
 
-    private static final Logger LOGGER = LogUtils.getLogger();
     public static final int MAX_CANDIDATES = 256;
 
     private static final Map<UUID, Integer> LAST_REQUEST_IDS = new ConcurrentHashMap<>();
+    private static volatile RefitContainerResolver containerResolver;
 
     private RefitExternalSourceService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
+    public static void registerContainerResolver(RefitContainerResolver resolver) {
+        containerResolver = resolver;
+    }
+
     public static void handleRefreshRequest(ServerPlayer player, int requestId) {
         if (player == null) return;
         LAST_REQUEST_IDS.put(player.getUUID(), requestId);
         sendSnapshot(player, requestId);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void sendSnapshot(ServerPlayer player, int requestId) {
         List<RefitExternalCandidate> candidates;
         try {
             candidates = collectCandidates(player);
         } catch (RuntimeException | LinkageError error) {
-            LOGGER.warn("[cgcmaddon] failed to collect refit external candidates", error);
+            CgcmAddon.LOGGER.warn("[cgcmaddon] failed to collect refit external candidates", error);
             candidates = List.of();
         }
-        CgcmNetwork.sendToClient(player, new RefitSourceSnapshotPacket(requestId, candidates));
+        SendUtils.sendMessageToPlayer(player, new RefitSourceSnapshotPacket(requestId, candidates));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<RefitExternalCandidate> collectCandidates(ServerPlayer player) {
         ItemStack gunItem = player.getMainHandItem();
         @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
@@ -111,18 +104,18 @@ public final class RefitExternalSourceService {
                 ? candidates.subList(0, MAX_CANDIDATES) : candidates);
     }
 
-    private static void collectFromHandler(IItemHandler handler, ItemStack gunItem, IGun iGun,
+    private static void collectFromHandler(IInventoryCapability handler, ItemStack gunItem, IGun iGun,
                                            int kind, int ordinal, String key,
                                            List<RefitExternalCandidate> candidates) {
-        for (int slot = 0; slot < handler.getSlots() && candidates.size() < MAX_CANDIDATES; slot++) {
-            ItemStack stack = handler.getStackInSlot(slot);
+        for (int slot = 0; slot < handler.getContainerSize() && candidates.size() < MAX_CANDIDATES; slot++) {
+            ItemStack stack = handler.getItemReadOnly(slot);
             if (stack.isEmpty()) continue;
 
             @Nullable IAttachment iAttachment = IAttachmentGetter.fromItemStack(stack);
             if (iAttachment == null) continue;
-            ResourceLocation attachmentId = iAttachment.getAttachmentLocation(stack);
+            var attachmentLocation = iAttachment.getAttachmentLocation(stack);
             AttachmentCategory category = iAttachment.getAttachmentCategory(stack);
-            if (attachmentId == null || category == null || category == AttachmentCategory.NONE) continue;
+            if (attachmentLocation == null || category == null || category == AttachmentCategory.NONE) continue;
             if (!iGun.canInstallAttachment(gunItem, stack)) continue;
 
             ItemStack simulated = handler.extractItem(slot, 1, true);
@@ -130,7 +123,7 @@ public final class RefitExternalSourceService {
 
             candidates.add(new RefitExternalCandidate(
                     stack.copy(),
-                    attachmentId,
+                    attachmentLocation,
                     category,
                     new RefitSourceLocator(kind, ordinal, key, slot)
             ));
@@ -157,11 +150,11 @@ public final class RefitExternalSourceService {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity == null) continue;
 
-            IItemHandler handler;
+            IInventoryCapability handler;
             try {
                 handler = resolveBlockHandler(blockEntity);
             } catch (RuntimeException | LinkageError error) {
-                LOGGER.warn("[cgcmaddon] unreadable nearby container at {}", pos, error);
+                CgcmAddon.LOGGER.warn("[cgcmaddon] unreadable nearby container at {}", pos, error);
                 continue;
             }
             if (handler == null) continue;
@@ -172,14 +165,9 @@ public final class RefitExternalSourceService {
     }
 
     @Nullable
-    private static IItemHandler resolveBlockHandler(BlockEntity blockEntity) {
-        var capability = blockEntity.getCapability(ForgeCapabilities.ITEM_HANDLER, null);
-        IItemHandler handler = capability.orElse(null);
-        if (handler != null) return handler;
-        if (blockEntity instanceof Container container) {
-            return new InvWrapper(container);
-        }
-        return null;
+    private static IInventoryCapability resolveBlockHandler(BlockEntity blockEntity) {
+        var resolver = containerResolver;
+        return resolver == null ? null : resolver.resolve(blockEntity);
     }
 
     private static String encodeKey(Level level, BlockPos pos) {
@@ -199,12 +187,12 @@ public final class RefitExternalSourceService {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static void install(ServerPlayer player, ResourceLocation expectedAttachmentId,
-                               AttachmentCategory expectedCategory, RefitSourceLocator locator,
+    public static void install(ServerPlayer player,
+                               ResourceLocation expectedAttachmentLocation,
+                               AttachmentCategory expectedCategory,
+                               RefitSourceLocator locator,
                                int gunSlotIndex) {
-        if (player == null || expectedAttachmentId == null || expectedCategory == null || locator == null) return;
+        if (player == null || expectedAttachmentLocation == null || expectedCategory == null || locator == null) return;
 
         if (LiberateAttachmentService.isEnabled(player)) {
             refreshScreen(player);
@@ -231,17 +219,17 @@ public final class RefitExternalSourceService {
             installed = switch (locator.kind()) {
                 case RefitSourceLocator.KIND_SOPHISTICATED_BACKPACK ->
                         installFromCarriedSophisticated(player, locator, gunItem, iGun, gunSlotIndex,
-                                expectedAttachmentId, expectedCategory);
+                                expectedAttachmentLocation, expectedCategory);
                 case RefitSourceLocator.KIND_CREATE_STORAGE_BACKPACK ->
                         installFromCarriedCreateStorage(player, locator, gunItem, iGun, gunSlotIndex,
-                                expectedAttachmentId, expectedCategory);
+                                expectedAttachmentLocation, expectedCategory);
                 case RefitSourceLocator.KIND_NEARBY_BLOCK ->
                         installFromNearbyBlock(player, locator, gunItem, iGun, gunSlotIndex,
-                                expectedAttachmentId, expectedCategory);
+                                expectedAttachmentLocation, expectedCategory);
                 default -> false;
             };
         } catch (RuntimeException | LinkageError error) {
-            LOGGER.error("[cgcmaddon] refit external install failed; stopping without retry", error);
+            CgcmAddon.LOGGER.error("[cgcmaddon] refit external install failed; stopping without retry", error);
         }
 
         refreshScreen(player);
@@ -250,14 +238,15 @@ public final class RefitExternalSourceService {
 
     private static boolean installFromCarriedSophisticated(ServerPlayer player, RefitSourceLocator locator,
                                                            ItemStack gunItem, IGun iGun, int gunSlotIndex,
-                                                           ResourceLocation expectedId, AttachmentCategory expectedCategory) {
+                                                           ResourceLocation expectedAttachmentLocation,
+                                                           AttachmentCategory expectedCategory) {
         int[] ordinal = {0};
         boolean[] installed = {false};
         SophisticatedBackpacksCompat.mutateInventoryBackpacks(player, handler -> {
             int current = ordinal[0]++;
             if (current != locator.ordinal()) return false;
             installed[0] = installFromHandler(handler, locator.slot(), player, gunItem, iGun, gunSlotIndex,
-                    expectedId, expectedCategory);
+                    expectedAttachmentLocation, expectedCategory);
             return true;
         });
         return installed[0];
@@ -265,14 +254,15 @@ public final class RefitExternalSourceService {
 
     private static boolean installFromCarriedCreateStorage(ServerPlayer player, RefitSourceLocator locator,
                                                            ItemStack gunItem, IGun iGun, int gunSlotIndex,
-                                                           ResourceLocation expectedId, AttachmentCategory expectedCategory) {
+                                                           ResourceLocation expectedAttachmentLocation,
+                                                           AttachmentCategory expectedCategory) {
         int[] ordinal = {0};
         boolean[] installed = {false};
         CreateStorageCompat.mutateBackpacks(player, handler -> {
             int current = ordinal[0]++;
             if (current != locator.ordinal()) return false;
             installed[0] = installFromHandler(handler, locator.slot(), player, gunItem, iGun, gunSlotIndex,
-                    expectedId, expectedCategory);
+                    expectedAttachmentLocation, expectedCategory);
             return true;
         });
         return installed[0];
@@ -280,7 +270,8 @@ public final class RefitExternalSourceService {
 
     private static boolean installFromNearbyBlock(ServerPlayer player, RefitSourceLocator locator,
                                                   ItemStack gunItem, IGun iGun, int gunSlotIndex,
-                                                  ResourceLocation expectedId, AttachmentCategory expectedCategory) {
+                                                  ResourceLocation expectedAttachmentLocation,
+                                                  AttachmentCategory expectedCategory) {
         if (!CgcmConfig.enableContainerReader()) return false;
         Level level = player.level();
         BlockPos pos = parseKey(level, locator.key());
@@ -297,25 +288,26 @@ public final class RefitExternalSourceService {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity == null) return false;
 
-        IItemHandler handler = resolveBlockHandler(blockEntity);
+        IInventoryCapability handler = resolveBlockHandler(blockEntity);
         if (handler == null) return false;
 
         boolean installed = installFromHandler(handler, locator.slot(), player, gunItem, iGun, gunSlotIndex,
-                expectedId, expectedCategory);
+                expectedAttachmentLocation, expectedCategory);
         if (installed) blockEntity.setChanged();
         return installed;
     }
 
-    private static boolean installFromHandler(IItemHandler handler, int slot, ServerPlayer player,
+    private static boolean installFromHandler(IInventoryCapability handler, int slot, ServerPlayer player,
                                               ItemStack gunItem, IGun iGun, int gunSlotIndex,
-                                              ResourceLocation expectedId, AttachmentCategory expectedCategory) {
-        if (slot < 0 || slot >= handler.getSlots()) return false;
+                                              ResourceLocation expectedAttachmentLocation,
+                                              AttachmentCategory expectedCategory) {
+        if (slot < 0 || slot >= handler.getContainerSize()) return false;
 
-        ItemStack expectedStack = handler.getStackInSlot(slot).copy();
+        ItemStack expectedStack = handler.getItemReadOnly(slot).copy();
         if (expectedStack.isEmpty()) return false;
         @Nullable IAttachment iAttachment = IAttachmentGetter.fromItemStack(expectedStack);
         if (iAttachment == null) return false;
-        if (!expectedId.equals(iAttachment.getAttachmentLocation(expectedStack))) return false;
+        if (!expectedAttachmentLocation.equals(iAttachment.getAttachmentLocation(expectedStack))) return false;
 
         AttachmentCategory category = iAttachment.getAttachmentCategory(expectedStack);
         if (category != expectedCategory) return false;
@@ -368,17 +360,18 @@ public final class RefitExternalSourceService {
         player.inventoryMenu.broadcastChanges();
     }
 
-    private static void returnExtracted(IItemHandler handler, int slot, ItemStack extracted, ServerPlayer player) {
+    private static void returnExtracted(IInventoryCapability handler, int slot, ItemStack extracted,
+                                        ServerPlayer player) {
         ItemStack remain = handler.insertItem(slot, extracted, false);
         if (!remain.isEmpty()) {
-            LOGGER.warn("[cgcmaddon] can't fully return extracted attachment to refit source slot {}", slot);
+            CgcmAddon.LOGGER.warn("[cgcmaddon] can't fully return extracted attachment to refit source slot {}", slot);
             player.drop(remain, false);
         }
     }
 
     private static void refreshScreen(ServerPlayer player) {
         player.inventoryMenu.broadcastChanges();
-        SendUtils.sendMessageToPlayer(player, new S2CMessageShooterRefit_refresh());
+        dev.xcolorful.customgun.core.util.SendUtils.sendMessageToPlayer(player, new S2CMessageShooterRefit_refresh());
         int requestId = LAST_REQUEST_IDS.getOrDefault(player.getUUID(), 0);
         sendSnapshot(player, requestId);
     }

@@ -1,66 +1,51 @@
 package dev.xcolorful.cgcmixin.addon.client.event;
 
-import dev.xcolorful.cgcmixin.addon.CgcmAddon;
+import dev.xcolorful.cgcmixin.addon.client.feature.refit.ClientRefitExternalState;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.addon.client.compat.sophisticated.SophisticatedStorageClientCompat;
-import dev.xcolorful.cgcmixin.addon.client.feature.refit.ClientRefitExternalState;
-import dev.xcolorful.cgcmixin.addon.client.input.GunSwitchInput;
+import dev.xcolorful.cgcmixin.addon.core.api.text.tooltip.AmmoBoxTooltipTag;
+import dev.xcolorful.customgun.client.api.event.IItemTooltipEvent;
+import dev.xcolorful.customgun.core.api.event.EventType;
+import dev.xcolorful.customgun.core.api.event.IEvent;
+import dev.xcolorful.customgun.core.api.event.IEventHandler;
+import dev.xcolorful.customgun.core.api.item.IAmmoBox;
 import dev.xcolorful.customgun.core.api.item.ammobox.IAmmoBoxGetter;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.client.event.ContainerScreenEvent;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.InputEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import org.jetbrains.annotations.Nullable;
 
 @NeedHumanReview
 @PureAiGenerated
-@Mod.EventBusSubscriber(modid = CgcmAddon.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
-public final class ClientEvent {
+public final class ClientEvent implements IEventHandler {
+
+    private static final ClientEvent INSTANCE = new ClientEvent();
 
     private ClientEvent() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    @SubscribeEvent
-    public static void storeGunList(InputEvent.Key event) {
-        GunSwitchInput.storeGunList(event);
+    public static ClientEvent get() {
+        return INSTANCE;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    @SubscribeEvent
-    public static void switchGun(InputEvent.MouseScrollingEvent event) {
-        GunSwitchInput.switchGun(event);
+    @Override
+    public String getEventHandlerName() {
+        return this.getClass().getName();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    @SubscribeEvent
-    public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase == TickEvent.Phase.END) {
-            ClientRefitExternalState.tick();
+    @Override
+    public void handleEvent(EventType eventType, IEvent event) {
+        switch (eventType) {
+            case CLIENT_TICK_EVENT -> ClientRefitExternalState.tick();
+            case ITEM_TOOLTIP_EVENT -> onItemTooltip((IItemTooltipEvent) event);
+            default -> onReceiveWrongEvent(eventType);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    @SubscribeEvent
-    public static void renderSophisticatedItemRelations(ContainerScreenEvent.Render.Foreground event) {
-        SophisticatedStorageClientCompat.renderItemRelations(event);
-    }
-
-    @NeedHumanReview
-    @PureAiGenerated
-    @SubscribeEvent
-    public static void onItemTooltip(ItemTooltipEvent event) {
-        if (IAmmoBoxGetter.fromItemStack(event.getItemStack()) != null) {
-            event.getToolTip().add(Component.translatable("tooltip.cgcmaddon.ammo_box").withStyle(ChatFormatting.GRAY));
+    private static void onItemTooltip(IItemTooltipEvent event) {
+        @Nullable IAmmoBox ammoBox = IAmmoBoxGetter.fromItemStack(event.getItemStack());
+        if (ammoBox != null) {
+            event.getToolTip().add(Component.translatable(
+                    AmmoBoxTooltipTag.PREFIX + AmmoBoxTooltipTag.AMMO_BOX).withStyle(ChatFormatting.GRAY));
         }
     }
 }

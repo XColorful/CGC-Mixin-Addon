@@ -20,6 +20,14 @@
 
 ## 手动测试
 
+### 基础设施重构（`fix/review-infrastructure`）
+
+- [ ] 客户端与专用服务端启动无配置、网络、命令、键位或兼容 backend 注册异常
+- [ ] `/cgcmaddon debug status` 与旧根别名 `/taczaddon debug status` 均可用；客户端 `/cgcmaddonclient debug status` 正常
+- [ ] 键位界面在 `CGC Mixin Addon` 分类下显示 `Quick swap gun`/`快速切枪`，TAB + 滚轮快速切枪与滚动取消正常
+- [ ] 配置文件按原键名生成/读取；修改服务端配置并 `/reload` 后客户端收到同步；断开重连后客户端状态重置为安全默认值
+- [ ] 精妙存储界面高亮、改装界面外部配件来源安装、Curios/Create Storage/精妙背包弹药扣除与写回在已安装对应模组时正常
+
 ### F11 配件 Tooltip 属性差值（`790a57b`）
 
 - [ ] 同类别替换与空槽位安装两种基线都计算正确

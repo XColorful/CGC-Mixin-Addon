@@ -21,8 +21,6 @@ public abstract class LivingShooterDrawMixin extends LivingShooterAspect {
         super(null, null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "draw(Ljava/util/function/Supplier;)V", at = @At("HEAD"))
     private void cgcmaddon$fastSwapDrawStart(Supplier<net.minecraft.world.item.ItemStack> gunItemSupplier, CallbackInfo ci) {
         if (FastSwapService.serverPolicyEnabled() && this.shooterProperty != null) {

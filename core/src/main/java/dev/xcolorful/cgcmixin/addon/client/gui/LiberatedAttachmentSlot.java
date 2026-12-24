@@ -28,8 +28,6 @@ public class LiberatedAttachmentSlot extends Button implements IStackTooltip {
         this.stack = stack.copy();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ItemStack getStack() {
         return stack;
     }

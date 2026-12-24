@@ -1,28 +1,29 @@
 package dev.xcolorful.cgcmixin.addon.core.event;
 
-import dev.xcolorful.cgcmixin.addon.CgcmAddon;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.addon.core.config.CgcmConfig;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.config.ModConfigEvent;
-import net.minecraftforge.server.ServerLifecycleHooks;
+import dev.xcolorful.customgun.CustomGun;
+import dev.xcolorful.customgun.core.api.config.ModConfigType;
 
-@NeedHumanReview(todo = "跟CGC的ForgeClientModConfigEvent一样实现")
+@NeedHumanReview
 @PureAiGenerated
-@Mod.EventBusSubscriber(modid = CgcmAddon.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ServerConfigSyncEvents {
 
     private ServerConfigSyncEvents() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    @SubscribeEvent
-    public static void onCommonConfigReloaded(ModConfigEvent.Reloading event) {
-        if (event.getConfig().getSpec() != CgcmConfig.COMMON_SPEC) return;
-        var server = ServerLifecycleHooks.getCurrentServer();
+    public static void onLoadingConfig(ModConfigType type) {
+        if (type != ModConfigType.COMMON) return;
+        syncPlayers();
+    }
+
+    public static void onReloadingConfig(ModConfigType type) {
+        if (type != ModConfigType.COMMON) return;
+        syncPlayers();
+    }
+
+    private static void syncPlayers() {
+        var server = CustomGun.getMinecraftServer();
         if (server == null) return;
         server.getPlayerList().getPlayers().forEach(ServerEvent::sendServerConfig);
     }

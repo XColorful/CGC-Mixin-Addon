@@ -3,8 +3,8 @@ package dev.xcolorful.cgcmixin.addon.client.feature.refit;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.addon.core.feature.refit.RefitExternalCandidate;
-import dev.xcolorful.cgcmixin.addon.core.network.CgcmNetwork;
-import dev.xcolorful.cgcmixin.addon.core.network.RefitSourceRefreshRequestPacket;
+import dev.xcolorful.cgcmixin.addon.core.network.message.refit.RefitSourceRefreshRequestPacket;
+import dev.xcolorful.cgcmixin.addon.core.util.SendUtils;
 import dev.xcolorful.customgun.client.api.gui.screen.refit.IGunRefitScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -30,14 +30,10 @@ public final class ClientRefitExternalState {
     private ClientRefitExternalState() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<RefitExternalCandidate> getCandidates() {
         return candidates;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(int requestId, List<RefitExternalCandidate> received) {
         if (requestId != 0 && requestId < lastAcceptedRequestId) return;
         if (requestId > lastAcceptedRequestId) lastAcceptedRequestId = requestId;
@@ -55,16 +51,14 @@ public final class ClientRefitExternalState {
         for (int index = 0; index < first.size(); index++) {
             RefitExternalCandidate a = first.get(index);
             RefitExternalCandidate b = second.get(index);
-            if (!ItemStack.matches(a.displayStack(), b.displayStack())) return false;
-            if (!a.attachmentId().equals(b.attachmentId())) return false;
+            if (!ItemStack.matches(a.displayAttachmentItem(), b.displayAttachmentItem())) return false;
+            if (!a.attachmentLocation().equals(b.attachmentLocation())) return false;
             if (a.category() != b.category()) return false;
             if (!a.locator().equals(b.locator())) return false;
         }
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void tick() {
         Minecraft mc = Minecraft.getInstance();
         Screen screen = mc.screen;
@@ -82,11 +76,9 @@ public final class ClientRefitExternalState {
         }
         if (ticksUntilRefresh-- > 0) return;
         ticksUntilRefresh = REFRESH_INTERVAL_TICKS;
-        CgcmNetwork.sendToServer(new RefitSourceRefreshRequestPacket(++requestSequence));
+        SendUtils.sendMessageToServer(new RefitSourceRefreshRequestPacket(++requestSequence));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         candidates = List.of();
         requestSequence = 0;

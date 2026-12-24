@@ -1,112 +1,104 @@
 package dev.xcolorful.cgcmixin.addon.client.input;
 
+import dev.xcolorful.cgcmixin.addon.client.input.player.SwitchGunKey;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.addon.core.network.CgcmNetwork;
-import dev.xcolorful.cgcmixin.addon.core.network.SwitchGunPacket;
+import dev.xcolorful.cgcmixin.addon.core.network.message.player.SwitchGunPacket;
+import dev.xcolorful.cgcmixin.addon.core.util.SendUtils;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.client.event.InputEvent;
-import org.lwjgl.glfw.GLFW;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * TAB + 滚轮快速切枪：按住按键时收集物品栏中的枪械列表，滚轮按列表循环请求服务端交换槽位。
  */
-@NeedHumanReview(todo = "GunId全项目统一为gunLocation，并且非必要不使用optional而用@Nullable裸值")
+@NeedHumanReview
 @PureAiGenerated
 public final class GunSwitchInput {
 
-    private static List<String> storedGunIds = List.of();
+    private static List<ResourceLocation> storedGunLocations = List.of();
 
     private GunSwitchInput() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
-        storedGunIds = List.of();
+        storedGunLocations = List.of();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static void storeGunList(InputEvent.Key event) {
+    public static void storeGunList() {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.screen != null
-                || event.getKey() != KeyBindings.SWITCH_GUN_KEY.getKey().getValue()
-                || event.getAction() != GLFW.GLFW_PRESS
-                || minecraft.player == null) {
-            return;
-        }
+        if (minecraft.screen != null || minecraft.player == null) return;
 
-        ItemStack heldGun = minecraft.player.getMainHandItem();
-        if (IGunGetter.fromItemStack(heldGun) == null) return;
+        ItemStack heldGunItem = minecraft.player.getMainHandItem();
+        @Nullable IGun heldGun = IGunGetter.fromItemStack(heldGunItem);
+        if (heldGun == null) return;
 
-        ArrayList<String> gunIds = new ArrayList<>();
+        ArrayList<ResourceLocation> gunLocations = new ArrayList<>();
         Inventory inventory = minecraft.player.getInventory();
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-            getGunId(inventory.getItem(slot)).ifPresent(gunIds::add);
+            @Nullable var gunLocation = getGunLocation(inventory.getItem(slot));
+            if (gunLocation != null) gunLocations.add(gunLocation);
         }
 
-        if (gunIds.size() > 1) {
-            storedGunIds = List.copyOf(gunIds);
+        if (gunLocations.size() > 1) {
+            storedGunLocations = List.copyOf(gunLocations);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static void switchGun(InputEvent.MouseScrollingEvent event) {
+    public static boolean switchGun(double scrollDeltaY) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.screen != null || !KeyBindings.SWITCH_GUN_KEY.isDown()) return;
+        if (minecraft.screen != null || !SwitchGunKey.get().getKeyMapping().get().isDown()) return false;
 
         LocalPlayer player = minecraft.player;
-        if (player == null) return;
+        if (player == null) return false;
 
-        ItemStack heldGun = player.getMainHandItem();
-        if (IGunGetter.fromItemStack(heldGun) == null) return;
+        ItemStack heldGunItem = player.getMainHandItem();
+        @Nullable IGun heldGun = IGunGetter.fromItemStack(heldGunItem);
+        if (heldGun == null) return false;
 
-        String currentGunId = getGunId(heldGun).orElse(null);
-        if (currentGunId == null) return;
+        @Nullable var currentGunLocation = getGunLocation(heldGunItem);
+        if (currentGunLocation == null) return false;
 
-        List<String> gunIds = storedGunIds;
-        if (gunIds.size() <= 1) return;
+        List<ResourceLocation> gunLocations = storedGunLocations;
+        if (gunLocations.size() <= 1) return false;
 
-        int targetIndex = gunIds.lastIndexOf(currentGunId);
-        if (targetIndex < 0) return;
+        int targetIndex = gunLocations.lastIndexOf(currentGunLocation);
+        if (targetIndex < 0) return false;
 
-        boolean forward = event.getScrollDelta() < 0.0D;
+        boolean forward = scrollDeltaY < 0.0D;
         targetIndex = forward
-                ? (targetIndex + 1) % gunIds.size()
-                : (targetIndex - 1 + gunIds.size()) % gunIds.size();
+                ? (targetIndex + 1) % gunLocations.size()
+                : (targetIndex - 1 + gunLocations.size()) % gunLocations.size();
 
         int targetSlot = -1;
         Inventory inventory = player.getInventory();
         for (int index = 0; index < inventory.getContainerSize(); index++) {
             int slot = forward ? index : inventory.getContainerSize() - 1 - index;
-            if (getGunId(inventory.getItem(slot)).filter(gunIds.get(targetIndex)::equals).isPresent()) {
+            @Nullable var gunLocation = getGunLocation(inventory.getItem(slot));
+            if (gunLocations.get(targetIndex).equals(gunLocation)) {
                 targetSlot = slot;
                 break;
             }
         }
 
-        if (targetSlot < 0) return;
+        if (targetSlot < 0) return false;
 
-        CgcmNetwork.sendToServer(new SwitchGunPacket(targetSlot));
-        event.setCanceled(true);
+        SendUtils.sendMessageToServer(new SwitchGunPacket(targetSlot));
+        return true;
     }
 
-    private static Optional<String> getGunId(ItemStack itemStack) {
-        if (itemStack.isEmpty()) return Optional.empty();
-        IGun gun = IGunGetter.fromItemStack(itemStack);
-        if (gun == null) return Optional.empty();
-        var location = gun.getGunLocation(itemStack);
-        return location == null ? Optional.empty() : Optional.of(location.toString());
+    private static @Nullable ResourceLocation getGunLocation(ItemStack gunItem) {
+        if (gunItem.isEmpty()) return null;
+        @Nullable IGun gun = IGunGetter.fromItemStack(gunItem);
+        if (gun == null) return null;
+        return gun.getGunLocation(gunItem);
     }
 }

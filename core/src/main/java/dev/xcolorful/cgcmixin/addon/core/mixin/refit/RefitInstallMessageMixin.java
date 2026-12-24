@@ -26,8 +26,6 @@ public abstract class RefitInstallMessageMixin {
     @Shadow @Final private int gunSlotIndex;
     @Shadow @Final private AttachmentCategory attachmentCategory;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(
             method = "handle(Ljava/util/function/Consumer;Ldev/xcolorful/customgun/core/api/network/message/IMessage$NetworkContext;)V",
             at = @At("HEAD"),

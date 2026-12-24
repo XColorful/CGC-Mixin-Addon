@@ -21,8 +21,6 @@ public abstract class AnimateGeoItemRendererMixin {
     @Shadow
     public abstract LuaAnimStateMachine<?> getStateMachine(ItemStack itemStack);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getPutAwayTime", at = @At("HEAD"), cancellable = true)
     private void cgcmaddon$fastSwapPutAwayTime(ItemStack stack, CallbackInfoReturnable<Long> cir) {
         if (FastSwapService.clientPolicyEnabled()) {
@@ -30,8 +28,6 @@ public abstract class AnimateGeoItemRendererMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "tryExit", at = @At("HEAD"), cancellable = true)
     private void cgcmaddon$fastSwapSkipPutAway(ItemStack itemStack, long putAwayTime, CallbackInfo ci) {
         if (!FastSwapService.clientPolicyEnabled()) return;

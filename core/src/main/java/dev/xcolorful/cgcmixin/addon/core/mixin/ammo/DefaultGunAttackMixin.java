@@ -17,8 +17,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = _DefaultGunAttack.class, remap = false)
 public abstract class DefaultGunAttackMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "shooterFire",
             at = @At(

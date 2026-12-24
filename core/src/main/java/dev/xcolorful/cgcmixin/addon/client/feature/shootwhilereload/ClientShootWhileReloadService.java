@@ -18,6 +18,7 @@ import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
 
@@ -31,8 +32,6 @@ public final class ClientShootWhileReloadService {
     private ClientShootWhileReloadService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean canInterruptForImmediateShot(LocalPlayer player) {
         if (!CgcmClientConfig.enableShootWhileReloading()
                 || !ClientSyncedConfig.enableShootWhileReloading()) {
@@ -44,27 +43,26 @@ public final class ClientShootWhileReloadService {
         ReloadState reloadState = iLivingShooter.cgc$getSynReloadState();
         if (reloadState == null || !reloadState.getStateType().isReloading()) return false;
 
-        ItemStack gunStack = player.getMainHandItem();
-        IGun gun = IGunGetter.fromItemStack(gunStack);
-        if (gun == null || gun.useInventoryAmmo(gunStack)) return false;
+        ItemStack gunItem = player.getMainHandItem();
+        @Nullable IGun gun = IGunGetter.fromItemStack(gunItem);
+        if (gun == null || gun.useInventoryAmmo(gunItem)) return false;
 
-        var gunLocation = gun.getGunLocation(gunStack);
+        @Nullable var gunLocation = gun.getGunLocation(gunItem);
+        if (gunLocation == null) return false;
         var gunIndexInstance = dev.xcolorful.customgun.core.api.resource.ResourceApi.getGunIndexInstance(gunLocation);
         if (gunIndexInstance == null) return false;
 
-        return gun.getMagAmmoCountWithBarrel(gunStack, gunIndexInstance.getGunData().getBoltType()) > 0;
+        return gun.getMagAmmoCountWithBarrel(gunItem, gunIndexInstance.getGunData().getBoltType()) > 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean playLocalReloadInterruptAnimation(LocalPlayer player) {
         if (player == null) return false;
         ILivingShooter iLivingShooter = ILivingShooterGetter.cgc$fromLivingEntity(player);
         ReloadState reloadState = iLivingShooter.cgc$getSynReloadState();
         if (reloadState == null || !reloadState.getStateType().isReloading()) return false;
 
-        ItemStack gunStack = player.getMainHandItem();
-        GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(gunStack);
+        ItemStack gunItem = player.getMainHandItem();
+        @Nullable GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(gunItem);
         if (display == null) return false;
         LuaAnimStateMachine<GunAnimStateContext> stateMachine = display.getAnimStateMachine();
         if (stateMachine == null || !stateMachine.isInitialized()) return false;

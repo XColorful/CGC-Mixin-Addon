@@ -21,8 +21,6 @@ public abstract class LocalShooterShootMeleeMixin extends LocalShooterAspect {
         super(null, null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "shoot()Ldev/xcolorful/customgun/core/api/entity/ShootResult;", at = @At("HEAD"), cancellable = true)
     private void cgcmaddon$interceptMeleeGunShoot(CallbackInfoReturnable<ShootResult> cir) {
         if (!MeleeGunService.isMeleeGun(this.localShooter.getMainHandItem())) return;

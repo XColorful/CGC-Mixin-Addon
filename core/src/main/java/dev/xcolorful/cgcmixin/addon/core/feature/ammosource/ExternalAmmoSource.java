@@ -12,16 +12,10 @@ import net.minecraft.world.item.ItemStack;
 @PureAiGenerated
 public interface ExternalAmmoSource {
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean hasAmmo(LivingEntity livingEntity, ItemStack gunItem);
 
-    @NeedHumanReview
-    @PureAiGenerated
     int countAmmo(LivingEntity livingEntity, ItemStack gunItem);
 
-    @NeedHumanReview
-    @PureAiGenerated
     ConsumeResult consumeAmmo(LivingEntity livingEntity, ItemStack gunItem, int requested);
 
     record ConsumeResult(int consumed, boolean stop) {

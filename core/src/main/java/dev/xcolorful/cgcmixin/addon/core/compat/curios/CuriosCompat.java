@@ -1,12 +1,12 @@
 package dev.xcolorful.cgcmixin.addon.core.compat.curios;
 
-import com.mojang.logging.LogUtils;
+import dev.xcolorful.cgcmixin.addon.CgcmAddon;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.addon.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.customgun.CustomGun;
+import dev.xcolorful.customgun.core.api.minecraft.capability.IInventoryCapability;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.items.IItemHandlerModifiable;
-import org.slf4j.Logger;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Predicate;
 
@@ -18,24 +18,23 @@ import java.util.function.Predicate;
 @PureAiGenerated
 public final class CuriosCompat {
 
-    private static final Logger LOGGER = LogUtils.getLogger();
     private static final String MOD_ID = "curios";
 
+    private static volatile @Nullable CuriosCompatBackend backend;
     private static volatile Boolean supported;
     private static volatile boolean linkageBroken;
 
     private CuriosCompat() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static boolean isInstalled() {
-        ModList modList = ModList.get();
-        return modList != null && modList.isLoaded(MOD_ID);
+    public static void registerBackend(CuriosCompatBackend backend) {
+        CuriosCompat.backend = backend;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
+    public static boolean isInstalled() {
+        return CustomGun.getMcRegistry().isModLoaded(MOD_ID);
+    }
+
     public static boolean isSupported() {
         Boolean cached = supported;
         if (cached != null) return cached;
@@ -43,19 +42,22 @@ public final class CuriosCompat {
         if (!isInstalled()) {
             resolved = false;
         } else {
-            try {
-                resolved = CuriosCompatInner.isAvailable();
-            } catch (LinkageError error) {
-                breakLinkage(error);
+            CuriosCompatBackend current = backend;
+            if (current == null) {
                 resolved = false;
+            } else {
+                try {
+                    resolved = current.isAvailable();
+                } catch (LinkageError error) {
+                    breakLinkage(error);
+                    resolved = false;
+                }
             }
         }
         supported = resolved;
         return resolved;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isUsable() {
         return isInstalled() && isSupported() && !linkageBroken;
     }
@@ -63,17 +65,17 @@ public final class CuriosCompat {
     /**
      * 只读遍历；链接失败时安全降级为不可用。
      */
-    @NeedHumanReview
-    @PureAiGenerated
-    public static boolean visitHandlers(LivingEntity entity, Predicate<IItemHandlerModifiable> visitor) {
+    public static boolean visitHandlers(LivingEntity entity, Predicate<IInventoryCapability> visitor) {
         if (entity == null || visitor == null || !isUsable()) return false;
+        CuriosCompatBackend current = backend;
+        if (current == null) return false;
         try {
-            return CuriosCompatInner.visitHandlers(entity, visitor);
+            return current.visitHandlers(entity, visitor);
         } catch (LinkageError error) {
             breakLinkage(error);
             return false;
         } catch (RuntimeException error) {
-            LOGGER.warn("[cgcmaddon] Curios read failed; skipping Curios ammo source", error);
+            CgcmAddon.LOGGER.warn("[cgcmaddon] Curios read failed; skipping Curios ammo source", error);
             return false;
         }
     }
@@ -81,12 +83,12 @@ public final class CuriosCompat {
     /**
      * 变更遍历；链接失败向上抛出，由调用方保留已确认数量并停止请求。
      */
-    @NeedHumanReview
-    @PureAiGenerated
-    public static boolean mutateHandlers(LivingEntity entity, Predicate<IItemHandlerModifiable> visitor) {
+    public static boolean mutateHandlers(LivingEntity entity, Predicate<IInventoryCapability> visitor) {
         if (entity == null || visitor == null || !isUsable()) return false;
+        CuriosCompatBackend current = backend;
+        if (current == null) return false;
         try {
-            return CuriosCompatInner.visitHandlers(entity, visitor);
+            return current.visitHandlers(entity, visitor);
         } catch (LinkageError error) {
             breakLinkage(error);
             throw error;
@@ -95,7 +97,7 @@ public final class CuriosCompat {
 
     private static void breakLinkage(Throwable error) {
         if (!linkageBroken) {
-            LOGGER.warn("[cgcmaddon] Curios API unavailable; Curios ammo source disabled for this session", error);
+            CgcmAddon.LOGGER.warn("[cgcmaddon] Curios API unavailable; Curios ammo source disabled for this session", error);
         }
         linkageBroken = true;
     }

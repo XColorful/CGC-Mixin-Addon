@@ -10,12 +10,12 @@ import dev.xcolorful.customgun.core.api.resource.ResourceApi;
 import dev.xcolorful.customgun.core.api.resource.ResourceTag;
 import dev.xcolorful.customgun.core.config.SyncConfig;
 import dev.xcolorful.customgun.core.resource.instance.data.AmmoIndexInstance;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * 弹药盒批量收集：把玩家物品栏中所有可用于该弹药盒的弹药移入弹药盒。
@@ -27,14 +27,12 @@ public final class AmmoBoxCollectService {
     private AmmoBoxCollectService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void collect(ServerPlayer player, int inventorySlot) {
         Inventory inventory = player.getInventory();
         if (inventorySlot < 0 || inventorySlot >= inventory.getContainerSize()) return;
 
-        ItemStack ammoBox = inventory.getItem(inventorySlot);
-        IAmmoBox box = IAmmoBoxGetter.fromItemStack(ammoBox);
+        ItemStack ammoBoxItem = inventory.getItem(inventorySlot);
+        @Nullable IAmmoBox box = IAmmoBoxGetter.fromItemStack(ammoBoxItem);
         if (box == null) return;
 
         boolean collected = false;
@@ -42,7 +40,7 @@ public final class AmmoBoxCollectService {
             if (index == inventorySlot) continue;
             ItemStack slotItem = inventory.getItem(index);
             if (slotItem.isEmpty()) continue;
-            if (collectFromStack(box, ammoBox, slotItem, index, inventory)) {
+            if (collectFromStack(box, ammoBoxItem, slotItem, index, inventory)) {
                 collected = true;
             }
         }
@@ -58,39 +56,39 @@ public final class AmmoBoxCollectService {
         }
     }
 
-    private static boolean collectFromStack(IAmmoBox box, ItemStack ammoBox, ItemStack slotItem,
+    private static boolean collectFromStack(IAmmoBox box, ItemStack ammoBoxItem, ItemStack slotItem,
                                             int slotIndex, Inventory inventory) {
         if (slotItem.getItem() instanceof IAmmoBox) return false;
-        IAmmo ammo = IAmmoGetter.fromItemStack(slotItem);
+        @Nullable IAmmo ammo = IAmmoGetter.fromItemStack(slotItem);
         if (ammo == null) return false;
 
         // 全类型创造弹药盒不能存入
-        if (box.isAlmightyAmmo(ammoBox) && box.hasInfiniteFeed(ammoBox)) return false;
+        if (box.isAlmightyAmmo(ammoBoxItem) && box.hasInfiniteFeed(ammoBoxItem)) return false;
 
-        ResourceLocation slotAmmoLocation = ammo.getAmmoLocation(slotItem);
+        @Nullable var slotAmmoLocation = ammo.getAmmoLocation(slotItem);
         if (slotAmmoLocation == null || ResourceTag.NULL_LOCATION.equals(slotAmmoLocation)) return false;
 
-        ResourceLocation boxAmmoLocation = box.getAmmoLocation(ammoBox);
+        @Nullable var boxAmmoLocation = box.getAmmoLocation(ammoBoxItem);
         if (boxAmmoLocation == null || ResourceTag.NULL_LOCATION.equals(boxAmmoLocation)) {
-            box.setAmmoLocation(ammoBox, slotAmmoLocation);
+            box.setAmmoLocation(ammoBoxItem, slotAmmoLocation);
             boxAmmoLocation = slotAmmoLocation;
         } else if (!boxAmmoLocation.equals(slotAmmoLocation)) {
             return false;
         }
 
-        if (box.hasInfiniteFeed(ammoBox)) {
-            if (box.getAmmoCount(ammoBox) == Integer.MAX_VALUE) return false;
-            box.setAmmoCount(ammoBox, Integer.MAX_VALUE);
+        if (box.hasInfiniteFeed(ammoBoxItem)) {
+            if (box.getAmmoCount(ammoBoxItem) == Integer.MAX_VALUE) return false;
+            box.setAmmoCount(ammoBoxItem, Integer.MAX_VALUE);
             return true;
         }
 
-        AmmoIndexInstance ammoIndexInstance = ResourceApi.getAmmoIndexInstance(boxAmmoLocation);
+        @Nullable AmmoIndexInstance ammoIndexInstance = ResourceApi.getAmmoIndexInstance(boxAmmoLocation);
         if (ammoIndexInstance == null) return false;
 
-        int boxAmmoCount = box.getAmmoCount(ammoBox);
+        int boxAmmoCount = box.getAmmoCount(ammoBoxItem);
         long maxSize = (long) ammoIndexInstance.getPojo().getMaxStackSize()
                 * SyncConfig.AMMO_BOX_STACK_SIZE.get()
-                * (box.getBoxLevel(ammoBox) + 1L);
+                * (box.getBoxLevel(ammoBoxItem) + 1L);
         int needCount = (int) Math.min(Integer.MAX_VALUE, maxSize - boxAmmoCount);
         if (needCount <= 0) return false;
 
@@ -99,7 +97,7 @@ public final class AmmoBoxCollectService {
         if (taken.isEmpty()) return false;
 
         inventory.setItem(slotIndex, slotItem.isEmpty() ? ItemStack.EMPTY : slotItem);
-        box.setAmmoCount(ammoBox, boxAmmoCount + taken.getCount());
+        box.setAmmoCount(ammoBoxItem, boxAmmoCount + taken.getCount());
         return true;
     }
 }
